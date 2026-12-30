@@ -1,12 +1,72 @@
 /* sea */
-.sea .ray{position:absolute;top:-10%;height:78%;width:14vmax;background:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,0));transform:skewX(-18deg);animation:rayf 5s ease-in-out infinite alternate;pointer-events:none}
-.sea .weed{position:absolute;pointer-events:none;transform-origin:50% 100%;animation:sway2 3.2s ease-in-out infinite}
-.sea .weed svg{display:block;width:100%}
-.sea .lid{transform-origin:12px 60px;transition:transform .7s cubic-bezier(.34,1.56,.64,1)}
-.sea .on .lid{transform:rotate(-34deg)}
-.sea .pearl,.sea .glow{opacity:0;transform:scale(.3);transform-origin:60px 64px;transition:opacity .4s .15s,transform .5s .15s}
-.sea .on .pearl{opacity:1;transform:none}
+/* light, far water */
+.sea .ray{position:absolute;top:-10%;height:80%;width:14vmax;background:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,0));transform:skewX(-18deg);animation:rayf 5s ease-in-out infinite alternate;pointer-events:none}
+.sea .surf{position:absolute;left:-10%;top:0;width:120%;height:7%;pointer-events:none;animation:sea-surf 7s ease-in-out infinite alternate}
+.sea .school{position:absolute;left:0;pointer-events:none;animation:sea-cross linear infinite}
+.sea .school.back{animation-direction:reverse}
+.sea .school.back svg{transform:scaleX(-1)}
+.sea .school svg{display:block;width:100%}
+.sea .sand{height:30%}
+.sea .hills{height:44%}
+.sea .ship{opacity:.5}
+.sea .weed .in{transform-origin:50% 100%;animation:sway 4.2s ease-in-out infinite;animation-delay:var(--dl,0s)}
+/* shells */
+.sea .lo,.sea .lc{transition:transform .55s cubic-bezier(.34,1.5,.64,1),opacity .2s}
+.sea .lo{transform-origin:60px 80px;transform:scale(.9,.2);opacity:0}
+.sea .lc{transform-origin:60px 80px}
+.sea .on .lo{transform:none;opacity:1}
+.sea .on .lc{transform:scale(.94,.15);opacity:0}
+.sea .pearl,.sea .glow{opacity:0;transform:scale(.3);transform-origin:60px 72px;transition:opacity .3s,transform .5s cubic-bezier(.34,1.6,.64,1)}
+.sea .on .pearl{opacity:1;transform:none;transition-delay:.12s}
 .sea .on .glow{transform:none;animation:halo 1.6s ease-in-out infinite}
-.sea .fishy .in{animation:bob 3.2s ease-in-out infinite;animation-delay:var(--dl,0s)}
-.sea .dir svg{display:block;width:100%}
-.sea .spout{transform-origin:150px 24px;animation:spout .9s ease-in-out infinite}
+/* swimmers */
+.sea .swim .in,.sea .fishy .in{animation:bob 3.2s ease-in-out infinite;animation-delay:var(--dl,0s)}
+.sea .dir{position:relative}
+.sea .dir svg{display:block;width:100%;height:auto;overflow:visible}
+.sea .tail{animation:sea-wag .7s ease-in-out infinite alternate}
+.sea .fin{animation:sea-fin .9s ease-in-out infinite alternate}
+.sea .fin2{animation:sea-fin .35s ease-in-out infinite alternate}
+.sea .arm{animation:sea-arm 1.9s ease-in-out infinite alternate}
+.sea .flip1{animation:sea-paddle 1.1s ease-in-out infinite alternate}
+.sea .flip2{animation:sea-paddle 1.1s -.5s ease-in-out infinite alternate}
+.sea .spout{transform-origin:132px 28px;animation:spout .9s ease-in-out infinite}
+/* friends */
+.sea .octo{color:#a66bff}
+.sea .octo .k{transition:color .5s}
+.sea .crab .leg{animation:sea-leg .34s ease-in-out infinite alternate}
+.sea .claw{transform-origin:34px 62px;animation:sea-claw 1.7s ease-in-out infinite alternate}
+.sea .snap .claw{animation-duration:.18s}
+.sea .walker .in{animation:sea-walk 17s ease-in-out infinite alternate}
+.sea .jelly .in{animation:sea-jelly 3.4s ease-in-out infinite}
+.sea .aura{opacity:0;transform-origin:60px 46px;transition:opacity .4s}
+.sea .lights .aura{animation:halo .7s ease-in-out infinite}
+/* the train and its home */
+.sea .mum{z-index:4}
+.sea .baby{z-index:3}
+.sea .wait .in{animation:sea-wait 1.5s ease-in-out infinite;animation-delay:var(--dl,0s)}
+.sea .wait::before{content:"";position:absolute;inset:-22%;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,0) 68%);animation:rayf 1.1s ease-in-out infinite alternate}
+.sea .castle .lit,.sea .castle .peek{opacity:0;transition:opacity .4s}
+.sea .castle .peek{transform:scale(.2);transition:opacity .2s,transform .5s cubic-bezier(.34,1.7,.5,1)}
+.sea .castle .win.in-home .peek{opacity:1;transform:none}
+.sea .castle.ready .door{opacity:1;animation:sea-door .9s ease-in-out infinite alternate}
+.sea .castle.ready .win .lit,.sea .castle .win.in-home .lit{opacity:1}
+.sea .halo{position:absolute;left:50%;top:78%;width:92%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,240,150,.95),rgba(255,226,120,0) 68%);opacity:0;pointer-events:none;z-index:-1}
+.sea .ready .halo{animation:gpulse 1.1s ease-in-out infinite}
+.sea .parade{position:absolute;left:0;top:0;z-index:5}
+.sea .parade svg{display:block;width:100%;height:auto;overflow:visible}
+.sea .parade>div{position:absolute;left:0;top:0;width:100%;height:100%}
+.sea .parade .bobber{animation:bob 2.4s ease-in-out infinite}
+@media (orientation:portrait){.sea .sand{height:36%}.sea .surf{height:4%}.sea .walker .in{animation:sea-walk2 9s ease-in-out infinite alternate}.sea .hills{height:47%}}
+@keyframes sea-surf{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+@keyframes sea-cross{from{transform:translateX(-40vmin)}to{transform:translateX(calc(100vw + 10vmin))}}
+@keyframes sea-wag{from{transform:scaleX(1) rotate(-5deg)}to{transform:scaleX(.72) rotate(5deg)}}
+@keyframes sea-fin{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+@keyframes sea-arm{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes sea-paddle{from{transform:rotate(-14deg)}to{transform:rotate(22deg)}}
+@keyframes sea-leg{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes sea-claw{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+@keyframes sea-walk{0%,8%{transform:translateX(0)}42%,54%{transform:translateX(26vw)}88%,100%{transform:translateX(52vw)}}
+@keyframes sea-walk2{0%,15%{transform:translateX(0)}85%,100%{transform:translateX(16vw)}}
+@keyframes sea-jelly{0%,100%{transform:translateY(2vmin) scale(1.04,.96)}50%{transform:translateY(-2vmin) scale(.95,1.05)}}
+@keyframes sea-wait{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-2vmin) rotate(6deg)}}
+@keyframes sea-door{from{opacity:.86}to{opacity:1}}

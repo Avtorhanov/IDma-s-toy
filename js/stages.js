@@ -66,7 +66,10 @@ function unglow(h){if(h._g){h._g.remove();h._g=null}h.p.classList.remove('near')
 function dragStage(c){let ci=0,cur=null,dr=null,cands=[];const won=[];const RR=()=>(c.R||15)*U(),hp=h=>box(h.p._k,h.f[0],h.f[1]);
   const st={kind:'drag',miss:0,lock:true,selfHint:true,
     begin(){c.items.forEach(it=>it.p.classList.add('dragit','t'));if(c.begin)c.begin();later(present,c.delay||700)},
-    down(e,x,y){const p=e.target.closest('.dragit');if(!p)return false;if(dr)return true;if(st.lock||!cur||p!==cur.p){press(p._s);wiggle(p._k,400);SFX.tick();return true}
+    down(e,x,y){const p=e.target.closest('.dragit');if(!p)return false;if(dr)return true;
+      /* the child may take any thing that is left, not only the one on offer */
+      if(!st.lock&&cur&&p!==cur.p){const k=c.items.findIndex((it,j)=>j>ci&&it.p===p);if(k>0){[c.items[ci],c.items[k]]=[c.items[k],c.items[ci]];cur.p.classList.remove('cur');cands.forEach(unglow);offer()}}
+      if(st.lock||!cur||p!==cur.p){press(p._s);wiggle(p._k,400);SFX.tick();return true}
       p.getAnimations().forEach(a=>{if(a._ret){a.cancel()}});
       const [ox,oy]=tl(p);dr={id:e.pointerId,sx:x,sy:y,ox,oy};p.classList.add('dragging');SFX.pick();buzz(12);if(c.onPick)c.onPick(cur);return true},
     move(e,x,y){if(!dr||e.pointerId!==dr.id)return;const p=cur.p;p.style.translate=`${(dr.ox+x-dr.sx).toFixed(1)}px ${(dr.oy+y-dr.sy).toFixed(1)}px`;lastAct=Date.now();
@@ -80,8 +83,9 @@ function dragStage(c){let ci=0,cur=null,dr=null,cands=[];const won=[];const RR=(
     hint(){if(!cur||dr||st.lock)return;const [x0,y0]=box(cur.p._k),[x1,y1]=hp(cur.home),r=cur.p._k.getBoundingClientRect();demoDrag(x0,y0,x1,y1,cur.p._k.innerHTML,r.width);gPoint(x1,y1)},
     end(){cands.forEach(unglow);c.items.forEach(it=>it.p.classList.remove('cur','dragging'))}};
   st.dragging=()=>!!dr;
-  function present(){if(ST!==st)return;cur=c.items[ci];cands=[cur.home];if(c.choices>1){const o=c.homes.filter(h=>h!==cur.home);while(o.length&&cands.length<c.choices)cands.push(o.splice(Math.floor(Math.random()*o.length),1)[0])}
-    cands.forEach(glow);cur.p.classList.add('cur');st.lock=false;const [x,y]=box(cur.p._k);lookAt(x,y,1500);SFX.boing(1.3);hopS(cur.p._s);lastAct=Date.now();if(ci===0)later(()=>{if(ST===st&&!dr)st.hint()},900)}
+  function offer(){cur=c.items[ci];cands=[cur.home];if(c.choices>1){const o=c.homes.filter(h=>h!==cur.home);while(o.length&&cands.length<c.choices)cands.push(o.splice(Math.floor(Math.random()*o.length),1)[0])}
+    cands.forEach(glow);cur.p.classList.add('cur');if(c.onOffer)c.onOffer(cur)}
+  function present(){if(ST!==st)return;offer();st.lock=false;const [x,y]=box(cur.p._k);lookAt(x,y,1500);SFX.boing(1.3);hopS(cur.p._s);lastAct=Date.now();if(ci===0)later(()=>{if(ST===st&&!dr)st.hint()},900)}
   function back(p){const [ox,oy]=tl(p);if(!ox&&!oy)return;SFX.boop();p.style.translate='0px 0px';const a=p.animate([{translate:`${ox}px ${oy}px`},{translate:'0px 0px'}],{duration:520,easing:'cubic-bezier(.34,1.4,.64,1)'});a._ret=1}
   function win(it,h,px,py){const p=it.p,[hx,hy]=hp(h),[ox,oy]=tl(p),nx=ox+hx-px,ny=oy+hy-py-(c.landY||0)*U();
     p.animate([{translate:`${ox}px ${oy}px`},{translate:`${nx}px ${ny}px`}],{duration:280,easing:'ease-out'});p.style.translate=`${nx.toFixed(1)}px ${ny.toFixed(1)}px`;
@@ -93,7 +97,7 @@ function dragStage(c){let ci=0,cur=null,dr=null,cands=[];const won=[];const RR=(
 function catchStage(c){let n=0;const L=mk('div','layer',SEL),items=[];
   const st={kind:'catch',miss:0,selfHint:true,
     begin(){for(let i=0;i<c.n;i++)later(()=>spawn(i),i*500)},
-    down(e){const d=e.target.closest('.cat');if(!d||!items.includes(d))return false;if(d._got)return true;d._got=true;const r=d.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*(c.fy||.5);
+    down(e){const d=e.target.closest('.cat');if(!d||!items.includes(d))return false;if(d._got)return true;d._got=true;d.style.pointerEvents='none';const r=d.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*(c.fy||.5);
       if(d._a){d._a.cancel();d._a=null}d.style.transform=`translate(${(cx-d._s/2).toFixed(1)}px,${(r.top+r.height/2-d._s*d._ar/2).toFixed(1)}px)`;
       press(d._sq);buzz(18);gHop();c.onCatch(d,cx,cy,n);n++;if(n===c.n)stageDone();return true},
     gesture(){const d=items.find(d=>!d._got&&d._a);if(!d)return null;const r=d.getBoundingClientRect();return {t:'tap',x:r.left+r.width/2,y:r.top+r.height*(c.fy||.5)}},
@@ -102,8 +106,10 @@ function catchStage(c){let n=0;const L=mk('div','layer',SEL),items=[];
     relayout(){items.forEach(d=>{if(!d._got){if(d._a)d._a.cancel();d._s=(portrait?c.size[1]:c.size[0])*U();d.style.width=d._s+'px';path(d)}})}};
   function spawn(i){if(ST!==st)return;const d=mk('div','cat actor',L,`<div class="sq"><div class="k">${c.svg(i)}</div></div>`);lively(d);d._i=i;d._ar=c.ar||1;d._s=(portrait?c.size[1]:c.size[0])*U();d.style.width=d._s+'px';d._sq=d.firstChild;d._k=d._sq.firstChild;items.push(d);path(d);
     d.animate([{opacity:0},{opacity:1}],{duration:600});if(i===0)later(()=>{if(ST===st&&!n)st.hint()},1300)}
+  /* of a few random places take the one farthest from the others, so targets don't pile up */
+  function spread(d,rnd){let best=null,bd=-1;for(let k=0;k<10;k++){const q=rnd(),m=Math.min(1e9,...items.filter(o=>o!==d&&!o._got&&o._c).map(o=>Math.hypot(o._c[0]-q[0],o._c[1]-q[1])));if(m>bd){bd=m;best=q}}return d._c=best}
   function path(d){const W=innerWidth,H=innerHeight,s=d._s,h=s*d._ar,[x0,y0,x1,y1]=c.area,ax=R(.1,.2)*W,ay=R(.06,.13)*H,
-      cx=R(x0*W+ax,Math.max(x0*W+ax,x1*W-ax)),cy=R(y0*H+ay,Math.max(y0*H+ay,y1*H-ay)),f1=pick([1,2]),f2=pick([1,2,3]),p1=R(0,6.28),p2=R(0,6.28),kf=[];
+      [cx,cy]=spread(d,()=>[R(x0*W+ax,Math.max(x0*W+ax,x1*W-ax)),R(y0*H+ay,Math.max(y0*H+ay,y1*H-ay))]),f1=pick([1,2]),f2=pick([1,2,3]),p1=R(0,6.28),p2=R(0,6.28),kf=[];
     for(let k=0;k<=36;k++){const t=k/36*Math.PI*2,x=cx+ax*Math.sin(f1*t+p1),y=cy+ay*Math.sin(f2*t+p2);kf.push({transform:`translate(${(x-s/2).toFixed(1)}px,${(y-h/2).toFixed(1)}px) rotate(${(Math.sin(t*3+p1)*7).toFixed(1)}deg)`})}
     d._a=d.animate(kf,{duration:c.speed*1000*R(.85,1.2),iterations:Infinity})}
   return st}
@@ -138,14 +144,14 @@ function traceStage(c){let i=0,id=null;const RR=()=>(c.R||9)*U();
     gesture(){const P=c.pts();return i>=P.length||id!=null?null:{t:'drag',pts:P.slice(Math.max(0,i-1))}}}}
 /* rub things until they are clean: frost, clouds, dust.
    {list:[pieces], need (rubs per piece, in vmin of finger travel), R (vmin), f:[fx,fy], onRub(p,v 0..1,x,y), onDone(p,x,y,i)} */
-function rubStage(c){let id=null,lx=0,ly=0,n=0;const f=c.f||[.5,.5],RR=()=>(c.R||12)*U(),fp=p=>box(p._k,f[0],f[1]);
-  const rub=(x,y,add)=>c.list.forEach(p=>{if(p._rd)return;const [px,py]=fp(p);if(Math.hypot(px-x,py-y)>RR())return;p._rv=Math.min(1,(p._rv||0)+add/(c.need||40));if(c.onRub)c.onRub(p,p._rv,x,y);if(p._rv>=1){p._rd=true;buzz(20);gHop();if(c.onDone)c.onDone(p,px,py,n);n++;if(n===c.list.length)stageDone()}});
+function rubStage(c){let n=0;const at=new Map(),f=c.f||[.5,.5],RR=()=>(c.R||12)*U(),fp=p=>box(p._k,f[0],f[1]);
+  const rub=(x,y,add)=>c.list.forEach(p=>{if(p._rd)return;const [px,py]=fp(p);if(Math.hypot(px-x,py-y)>RR())return;p._rv=Math.min(1,(p._rv||0)+add/(c.need||40));if(c.onRub)c.onRub(p,p._rv,x,y);if(p._rv>=1){p._rd=true;p.style.pointerEvents='none';buzz(20);gHop();if(c.onDone)c.onDone(p,px,py,n);n++;if(n===c.list.length)stageDone()}});
   return{kind:'rub',miss:0,
-    down(e,x,y){if(n>=c.list.length)return false;if(id!=null)return true;id=e.pointerId;lx=x;ly=y;rub(x,y,(c.need||40)*.12);return true},
-    move(e,x,y){if(id!==e.pointerId)return;lastAct=Date.now();const d=Math.hypot(x-lx,y-ly)/U();if(d<1)return;lx=x;ly=y;rub(x,y,d)},
-    up(e){if(id===e.pointerId)id=null},
-    dragging(){return id!=null},
-    gesture(){const p=c.list.find(p=>!p._rd);if(!p||id!=null)return null;const [x,y]=fp(p),w=RR()*.6,pts=[];for(let k=0;k<7;k++)pts.push([x+(k%2?w:-w),y+(k-3)*w*.12]);return {t:'drag',pts}}}}
+    down(e,x,y){if(n>=c.list.length)return false;at.set(e.pointerId,[x,y]);rub(x,y,(c.need||40)*.12);return true},
+    move(e,x,y){const q=at.get(e.pointerId);if(!q)return;const d=Math.hypot(x-q[0],y-q[1])/U();if(d<1)return;lastAct=Date.now();at.set(e.pointerId,[x,y]);rub(x,y,d)},
+    up(e){at.delete(e.pointerId)},
+    dragging(){return at.size>0},
+    gesture(){const p=c.list.find(p=>!p._rd);if(!p||at.size)return null;const [x,y]=fp(p),w=RR()*.6,pts=[];for(let k=0;k<7;k++)pts.push([x+(k%2?w:-w),y+(k-3)*w*.12]);return {t:'drag',pts}}}}
 
 /* a spot to tap in the first step */
 function T(p,f,tap,again,list){const t={p,k:p._k,f,tap,again,done:false};p._t=t;p.classList.add('t');(list||targets).push(t);return t}

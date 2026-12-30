@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#241c6b">
-<meta name="description" content="Игрушка для малышей: нажимай на звёздочки, цветочки и шарики, и всё оживает.">
+<meta name="description" content="Игрушка для малышей: десять уровней, где можно нажимать, держать, тащить и находить, и всё оживает.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -41,22 +41,28 @@
 </div>
 <div id="guide"><div class="gin"><div class="gk"></div></div></div>
 <div id="home">
+  <div class="hero">
   <div class="ttl"><h1 id="ttl">Игрушка</h1><button id="namebtn" type="button" aria-label="Добавить имя в название" title="Добавить имя"><svg viewBox="0 0 24 24" fill="none" stroke="#3b1d5e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4z" fill="#fff"/><path d="M13.5 6.5l4 4"/></svg></button></div>
   <form id="nameform" hidden><span class="nlbl">Игрушка</span><input id="nameinp" maxlength="24" placeholder="чья? Айдимы" autocomplete="off" autocapitalize="words" enterkeyhint="done" aria-label="Чья игрушка: имя, например Айдимы"><button type="submit">Готово</button></form>
-  <p>Нажимай, держи и перетаскивай: звёздочки, цветочки, шарики и рыбки оживают. Звёздочка-подружка подскажет, что делать.</p>
-  <button id="play" aria-label="Играть"></button>
-  <div class="lbl">Начать с акта</div>
-  <div class="chips" id="chips"></div>
-  <div class="opts">
-    <div class="seg" id="modes" role="group" aria-label="Режим">
-      <button data-m="simple" title="Только нажатия, 2 ступеньки в акте"><svg viewBox="0 0 24 24" fill="#3b1d5e"><circle cx="12" cy="12" r="5"/></svg>Простой</button>
-      <button data-m="dev" title="Нажать, держать, тащить, искать, повторять: 3 ступеньки в акте"><svg viewBox="0 0 24 24" fill="#3b1d5e"><rect x="2" y="15" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="12" rx="1.5"/><rect x="16" y="3" width="6" height="18" rx="1.5"/></svg>Развивающий</button>
-    </div>
-    <button class="opt" id="snd"></button>
-    <button class="opt" id="fs"></button>
+  <button id="play" type="button" aria-label="Играть"></button>
   </div>
-  <div id="fsnote" hidden></div>
-  <div class="note">Вернуться в меню: удерживайте домик в углу. Выйти из полного экрана: удерживайте кнопку справа</div>
+  <div class="set">
+  <div class="chips" id="chips" role="group" aria-label="Уровни"></div>
+  <div class="ctl">
+    <div class="seg" id="modes" role="group" aria-label="Режим">
+      <button type="button" data-m="simple"><svg viewBox="0 0 24 24" fill="#3b1d5e"><circle cx="12" cy="12" r="5"/></svg>Простой</button>
+      <button type="button" data-m="dev"><svg viewBox="0 0 24 24" fill="#3b1d5e"><rect x="2" y="15" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="12" rx="1.5"/><rect x="16" y="3" width="6" height="18" rx="1.5"/></svg>Развивающий</button>
+    </div>
+    <div class="opts">
+      <button type="button" class="opt" id="snd"></button>
+      <button type="button" class="opt" id="mus"></button>
+      <button type="button" class="opt" id="voc"></button>
+      <button type="button" class="opt" id="fs"></button>
+    </div>
+  </div>
+  <div id="fsnote" role="status" hidden></div>
+  <p class="note" id="mnote"></p>
+  </div>
 </div>
 <script src="js/core.js"></script>
 <script src="js/art.js"></script>

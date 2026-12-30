@@ -1,5 +1,63 @@
+/* balloons: a fair in the park */
+.balloons .sun{position:absolute;left:57%;top:46%;width:52vmin;height:52vmin;border-radius:50%;background:radial-gradient(circle,#fff6d0 0 34%,rgba(255,246,208,.45) 36% 48%,rgba(255,246,208,.18) 50% 68%,rgba(255,246,208,0) 70%);transform:translate(-50%,-50%);pointer-events:none}
+.balloons .hills,.balloons .ground{position:absolute;left:0;width:100%;pointer-events:none}
+.balloons .hills{bottom:20%;height:20%}
+.balloons .ground{bottom:0;height:27%}
+.balloons .hills svg,.balloons .ground svg{display:block;width:100%;height:100%}
+.balloons .bunt{position:absolute;top:33%;width:46vw;pointer-events:none}
+.balloons .bunt svg{display:block;width:100%;height:auto;overflow:visible}
+.balloons .bunt.l{right:67%;transform:scaleX(-1)}
+.balloons .bunt.r{left:33%;width:68vw}
+/* scenery */
+.balloons .tent{transform:translate(-50%,-100%)}
+.balloons .flag{transform-origin:111px 8px;animation:balloons-flag 1.6s ease-in-out infinite}
+.balloons .peek{transform:translateY(60px)}
+.balloons .wheel .k{aspect-ratio:100/118}
+.balloons .wheel .stand,.balloons .wheel .hub{position:absolute;left:0;top:0}
+.balloons .wheel .hub{width:16%;left:42%;top:35.6%}
+.balloons .rim{position:absolute;left:0;top:0;width:100%;aspect-ratio:1;animation:spin 48s linear infinite}
+.balloons .cab{position:absolute;width:17%;transform-origin:50% 5%;animation:balloons-cab 48s linear infinite}
+.balloons .drifter{position:absolute;left:0;top:27%;width:0;animation:balloons-drift 95s linear -52s infinite}
+.balloons .hab{--x:0;--y:0;--w:17vmin}
+.balloons .hab .in{animation:float 6s ease-in-out infinite}
+.balloons .fire{transform-box:fill-box;transform-origin:50% 0}
 /* balloons */
 .balloons .bal .in{animation:float var(--d,4s) ease-in-out infinite;animation-delay:var(--dl,0s)}
-.balloons .friend .in{animation:hop 3.2s ease-in-out infinite;animation-delay:var(--dl,0s)}
-.balloons .bal2 .k{transform-origin:50% 100%;transition:transform .12s linear}
-.balloons .bal2.full .in{animation:float 3.6s ease-in-out infinite}
+.balloons .sizeb .in,.balloons .grow .in{animation:float 4s ease-in-out infinite;animation-delay:var(--dl,0s)}
+.balloons .held .sq,.balloons .held .k{transform-origin:50% 100%}
+.balloons .held .in{transform-origin:50% 100%;animation:sway 3.4s ease-in-out infinite}
+.balloons .air .k{transition:transform .12s linear}
+.balloons .air::before{inset:0 -2vmin}
+.balloons .grow .k{transform:scale(var(--s));transform-origin:50% 55%;transition:transform .38s cubic-bezier(.34,1.9,.6,1)}
+/* friends: y is where the feet are */
+.balloons .friend{transform:translate(-50%,-100%);will-change:transform}
+.balloons .friend>.in{will-change:transform}
+.balloons .shd{transition:opacity .3s}
+.balloons .fly .shd{opacity:0}
+/* moved away, not visibility:hidden: Chrome can bring an inherited hidden back when a child is animated later */
+.balloons .friend.away{translate:0 300vh}
+.balloons .friend>.in{animation:balloons-hop 3.6s ease-in-out infinite;animation-delay:var(--dl,0s)}
+.balloons .friend.up>.in{animation:balloons-breathe 2.6s ease-in-out infinite;transform-origin:50% 100%}
+.balloons .friend.fly>.in{animation:sway 1.7s ease-in-out infinite;transform-origin:91% 0}
+.balloons .arm{transform-origin:67px 98px;transform:rotate(100deg);transition:transform .35s cubic-bezier(.34,1.6,.6,1)}
+.balloons .up .arm{transform:none}
+.balloons .hat{opacity:0;transform:translateY(-70px) rotate(-30deg);transform-origin:50px 30px;transition:transform .5s cubic-bezier(.4,1.6,.6,1),opacity .15s}
+.balloons .hatted .hat{opacity:1;transform:rotate(-4deg)}
+.balloons .want .sq{animation:pulse 1.5s ease-in-out infinite}
+.balloons .want .k{transition:transform .2s}
+.balloons .near .want .k{transform:scale(1.16)}
+.balloons .near>.in>.sq{transform:scale(1.05)}
+@media (orientation:portrait){
+ .balloons .sun{left:48%;top:45%;width:62vmin;height:62vmin}
+ .balloons .hills{bottom:27%;height:14%}
+ .balloons .ground{height:32%}
+ .balloons .bunt{top:52%}
+ .balloons .drifter{top:18%}
+ .balloons .hab{--w:20vmin}
+}
+@keyframes balloons-flag{0%,100%{transform:scaleX(1) skewY(-4deg)}50%{transform:scaleX(.82) skewY(6deg)}}
+@keyframes balloons-cab{from{transform:translate(-50%,-5%) rotate(0)}to{transform:translate(-50%,-5%) rotate(-360deg)}}
+@keyframes balloons-drift{from{transform:translateX(-20vw)}to{transform:translateX(120vw)}}
+@keyframes balloons-hop{0%,78%,100%{transform:translateY(0)}86%{transform:translateY(-12%)}93%{transform:translateY(0) scale(1.05,.95)}}
+@keyframes balloons-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.02,.975)}}
+@media (prefers-reduced-motion:reduce){.balloons .rim,.balloons .cab,.balloons .drifter,.balloons .flag{animation:none}.balloons .drifter{left:58%}.balloons .cab{transform:translate(-50%,-5%)}}

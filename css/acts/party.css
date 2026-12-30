@@ -1,14 +1,146 @@
-/* party */
-.party .gift .k>svg{position:relative}
-.party .bunt{position:absolute;top:0;left:0;width:100%;height:14vmin;pointer-events:none}
-.party .table{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(#f4c98f,#d99a5f);border-top:1.4vmin solid #ffe1b3;pointer-events:none}
-.party .candle::before{inset:-5vmin -3vmin -2vmin}
+/* party: a garden at night. Places live here, not in the js: portrait, wide and squarish landscape differ a lot */
+.party .moon{--x:66.6%;--y:36%;--w:15vmin;z-index:0}
+.party .hills{position:absolute;left:0;right:0;bottom:20%;height:36%;pointer-events:none}
+.party .hills svg{display:block;width:100%;height:100%}
+.party .tree{z-index:0;transform:translate(-50%,-100%)}
+.party .lamp{animation:party-lamp 1.8s ease-in-out infinite}
+.party .sky{position:absolute;inset:0;pointer-events:none;z-index:0}
+.party .rider{position:absolute;top:0}
+.party .rider>svg{display:block;width:62%;margin:0 auto}
+.party .rd{margin-top:-14%}
+.party .rd svg{display:block;width:100%}
+
+/* garland: starts under the buttons and stars */
+.party .garland{position:absolute;left:0;right:0;top:calc(64px + env(safe-area-inset-top));height:7vmin;pointer-events:none;z-index:0}
+.party .garland svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.party .garland path{fill:none;stroke:#fff;stroke-opacity:.45;stroke-width:2.5px}
+.party .garland i{position:absolute;display:block}
+.party .flag{width:6vmin;height:7vmin;margin-left:-3vmin;background:var(--c);clip-path:polygon(0 0,100% 0,50% 100%)}
+.party .bulb{width:3.4vmin;height:3.4vmin;margin-left:-1.7vmin;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,var(--c) 60%);box-shadow:0 0 2.4vmin .5vmin var(--c);animation:party-lamp 1.8s ease-in-out infinite}
+
+.party .bal{z-index:0}
+.party .bal .in{animation:float 5s ease-in-out infinite;animation-delay:var(--bd)}
+
+/* a flowering hedge, only in portrait: the friends at the back look over it */
+.party .hedge{display:none;z-index:1;transform:translate(-50%,0)}
+
+/* guests stand behind the table */
+.party .guest{z-index:1;transform:translate(-50%,-100%)}
+.party .guest.t::before{inset:-1vmin 1vmin}
+.party .guest .sq{transform-origin:50% 100%}
+.party .arm{transition:opacity .2s}
+.party .al,.party .pl{transform-origin:29px 102px}
+.party .ar,.party .pr{transform-origin:71px 102px}
+.party .hd{transform-origin:50px 90px}
+.party .ins{transform:scale(0);transform-origin:50px 110px;transition:transform .45s cubic-bezier(.34,1.7,.5,1)}
+.party .play .ins{transform:none}
+.party .play .arm{opacity:0}
+.party .play .in{animation:party-groove 1.15s ease-in-out infinite;transform-origin:50% 100%}
+.party .play .pl{animation:party-beat .577s ease-in-out infinite}
+.party .play .pr{animation:party-beat .577s ease-in-out -.288s infinite}
+.party .play .pt1{animation:party-toot 1.15s ease-in-out infinite;transform-origin:48px 78px}
+.party .guest2.play .pr{animation:none}
+
+.party .table{position:absolute;left:-6%;right:-6%;bottom:0;z-index:2;border-radius:50% 50% 0 0/5vmin 5vmin 0 0;border-top:1.3vmin solid #c9fff3;
+  background:radial-gradient(circle,rgba(255,255,255,.3) 1.1vmin,transparent 1.2vmin) 0 0/11vmin 11vmin,radial-gradient(circle,rgba(255,255,255,.3) 1.1vmin,transparent 1.2vmin) 5.5vmin 5.5vmin/11vmin 11vmin,linear-gradient(#5cd6cb,#2fa7ad)}
+.party .hem{position:absolute;left:0;right:0;bottom:0;height:5vmin;background:radial-gradient(circle at 50% 100%,#e6fffa 3.9vmin,transparent 4vmin) 0 0/8vmin 100%}
+.party .halo{position:absolute;left:50%;z-index:0;width:130vmin;height:96vmin;transform:translate(-50%,-50%);pointer-events:none;background:radial-gradient(closest-side,rgba(255,214,120,.6),rgba(255,170,120,.22) 55%,rgba(255,170,120,0));transition:opacity .6s}
+
+/* cake */
+.party .cake{z-index:3;top:auto;transform:translateX(-50%);left:50%;transition:scale .6s cubic-bezier(.34,1.5,.5,1);transform-origin:50% 100%}
+/* only the painted cake catches fingers: the empty corners of its box lie over the guests */
+.party .cake{pointer-events:none}
+.party .cake .k>svg *,.party .candle,.party .dec{pointer-events:auto}
+.party .cake .sq{transform-origin:50% 95%}
+.party .cake.near .in{animation:party-want .5s ease-in-out infinite}
+.party .candle{z-index:2}
+.party .candle::before{inset:-3vmin -2.4vmin -1vmin}
 .party .flame{transform-origin:15px 30px;transform:scale(0);transition:transform .45s cubic-bezier(.34,1.8,.6,1)}
 .party .on .flame{transform:none}
 .party .on .fl{transform-origin:15px 30px;animation:flick .35s ease-in-out infinite alternate}
 .party .on .gl{animation:halo 1.3s ease-in-out infinite}
-.party .gift .ani{left:16%;width:68%;bottom:34%;transform:translateY(45%) scale(.6);transition-delay:.2s}
-.party .gift.on .ani{transform:translateY(-50%)}
+.party .candle.out .flame{transform:scale(0)}
+.party .dec{position:absolute;transform:translate(-50%,-50%);cursor:grab;z-index:1}
+.party .dec svg,.party .held svg,.party .treat svg{display:block;width:100%;height:auto;overflow:visible}
+.party .dec.lift{z-index:3;scale:1.3}
+.party .held{position:absolute;left:0;top:0;pointer-events:none}
+
+/* gifts */
+.party .gift{z-index:4;transition:translate .5s cubic-bezier(.5,-.3,.6,1),opacity .4s}
+.party .gift .k>svg{position:relative}
+.party .gift .ani{left:12%;width:76%;bottom:34%;transform:translateY(45%) scale(.6);transition-delay:.2s}
+.party .gift .ani{bottom:46%}
+.party .gift.on .ani{transform:translateY(6%)}
+.party .paws{position:absolute!important;left:0;top:0;transform:scale(0);transform-origin:50% 60%;transition:transform .3s .5s}
+.party .gift.on .paws{transform:none}
 .party .gift .lid{transform-box:fill-box;transform-origin:50% 50%;transition:none}
 .party .gift.on .lid{transform:none}
-.party .candle.out .flame{transform:scale(0)}
+.party.decor .gift{translate:0 60vmin;opacity:0;pointer-events:none}
+
+/* trays with treats */
+.party .tray{position:absolute;z-index:5;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gp);padding:var(--gp);border-radius:7vmin;background:linear-gradient(#fff,#ffe9f3);box-shadow:0 1.3vmin 0 #e7a9c8,0 2.4vmin 3vmin rgba(30,10,70,.25);animation:party-tray .6s cubic-bezier(.34,1.4,.5,1) backwards;transition:translate .5s ease-in,visibility 0s .5s}
+.party .tray.bye{translate:0 70vmin;visibility:hidden;pointer-events:none}
+.party .treat{position:relative;width:var(--tw);padding:calc(var(--tw)*.11);border-radius:50%;background:#ffd3e5;box-shadow:inset 0 .6vmin 0 rgba(190,70,130,.22);cursor:grab}
+.party .treat::before{content:"";position:absolute;inset:calc(var(--gp)*-.5)}
+.party .treat .k{transition:transform .2s}
+.party .treat.gone .k{transform:scale(.55)}
+
+/* wide landscape: phone */
+@media (orientation:landscape){
+ .party .table{height:29%}
+ .party .hills{bottom:22%}
+ .party .cake{--w:min(74vmin,44vw);bottom:6%}
+ .party .halo{top:48%}
+ .party .guest{--w:min(30vmin,15vw);--y:77%}
+ .party .guest0{--x:9.5%}.party .guest1{--x:25%}.party .guest2{--x:75%}.party .guest3{--x:90.5%}
+ .party .gift{--w:22vmin;--y:86%}
+ .party .gift0{--x:17.5%}.party .gift1{--x:82.5%}
+ .party .bal{--w:10vmin;--y:44%}
+ .party .bal0{--x:17.3%}.party .bal1{--x:82.7%}
+ .party .tree{--w:44vmin;--y:80%}
+ .party .tree0{--x:2%}.party .tree1{--x:98%}
+ .party .tray{--gp:1.6vmin;--tw:18.5vmin;bottom:4vmin}
+ .party .tray0{left:calc(16.3% - 31vmin)}.party .tray1{right:calc(16.3% - 31vmin)}
+ .party.fin .cake{scale:.86}
+}
+/* squarish landscape: tablet */
+@media (orientation:landscape) and (max-aspect-ratio:17/10){
+ .party .cake{bottom:9%}
+ .party .table{height:32%}
+ .party .guest{--w:min(26vmin,16vw);--y:66%}
+ .party .guest0{--x:8.2%}.party .guest1{--x:22.5%}.party .guest2{--x:77.5%}.party .guest3{--x:91.8%}
+ .party .gift{--w:min(24vmin,18vw);--y:84%}
+ .party .gift0{--x:14.5%}.party .gift1{--x:85.5%}
+ .party .bal{--y:30%}.party .bal0{--x:15%}.party .bal1{--x:85%}
+ .party .tray{--gp:1.4vmin;--tw:min(17vmin,12vw);width:calc(var(--tw)*2 + var(--gp)*3);bottom:4vmin}
+ .party .tray0{left:1.5%}.party .tray1{right:1.5%}
+ .party.fin .cake{scale:1}
+}
+@media (orientation:portrait){
+ .party .moon{--x:50%;--y:23%;--w:16vmin}
+ .party .table{height:45%}
+ .party .hills{bottom:38%;height:22%}
+ .party .cake{--w:min(90vmin,44vh);bottom:29%}
+ .party .halo{top:36%}
+ .party .guest{--w:min(28vmin,15vh)}
+ .party .guest0{--x:14%;--y:51%}.party .guest1{--x:35%;--y:35%}.party .guest2{--x:65%;--y:35%}.party .guest3{--x:86%;--y:51%}
+ .party .guest0,.party .guest3{z-index:2}
+ .party .hedge{display:block;--x:50%;--y:33.5%;--w:104vw}
+ .party .gift{--w:min(32vmin,17vh);--y:87%}
+ .party .gift0{--x:26%}.party .gift1{--x:74%}
+ .party .bal{--w:min(14vmin,8vh);--y:20%}
+ .party .bal0{--x:9%}.party .bal1{--x:91%}
+ .party .tree{--w:52vmin;--y:58%}
+ .party .tree0{--x:0%}.party .tree1{--x:100%}
+ .party .flag:nth-of-type(4n+1),.party .bulb:nth-of-type(4n+2){display:none}
+ .party .tray{--gp:min(2.4vmin,1.2vh);--tw:min(23vmin,10.4vh);left:50%;transform:translateX(-50%);flex-wrap:nowrap}
+ .party .tray0{bottom:calc(min(23vmin,10.4vh) + min(2.4vmin,1.2vh)*2 + 5vmin)}.party .tray1{bottom:2.6vmin}
+ .party.fin .guest1{translate:-4vmin 0}.party.fin .guest2{translate:4vmin 0}
+}
+
+@keyframes party-lamp{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes party-groove{0%,100%{transform:rotate(-3deg)}25%,75%{transform:scale(1.03,.97)}50%{transform:rotate(3deg)}}
+@keyframes party-beat{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+@keyframes party-toot{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(5deg)}}
+@keyframes party-want{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+@keyframes party-tray{from{translate:0 60vmin}to{translate:0 0}}

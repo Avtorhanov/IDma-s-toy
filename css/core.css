@@ -121,3 +121,4 @@ body.full #fsbtn .fx2{display:inline}
 @keyframes actp{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}
 @media (prefers-reduced-motion:reduce){.in,.cloud,.rays,.tw,.weed,.ray,#play,#replay svg,#guide .gin{animation:none!important}}
 .w{transform-origin:30px 25px;animation:flap .22s ease-in-out infinite}
+@media (max-width:350px){#dots{gap:5px}#dots i{width:9px;height:9px}#dots i.d{width:13px;height:13px}}

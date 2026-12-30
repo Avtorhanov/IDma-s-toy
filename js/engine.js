@@ -7,7 +7,7 @@ const won=new Set((store.get('won')||'').split(',').filter(Boolean));
 function renderDots(fin,sf){$('#dots').innerHTML=SCENES.map((s,k)=>`<i class="${k<cur||(fin&&k===cur)?'d':k===cur?'c':''}"></i>`).join('');
   $('#sub').innerHTML=stages.map((_,k)=>`<i class="${k<stageIx||fin||(sf&&k===stageIx)?'d':k===stageIx?'c':''}"></i>`).join('')}
 function build(i){clearTimers();holdSnd(-1);if(ST&&ST.end)ST.end();ST=null;party=false;busy=false;$('#replay').classList.remove('show');cur=i;targets=[];fx.innerHTML='';stage.innerHTML='';hush();
-  const s=SCENES[i];SC=s;fx.className=s.id;SEL=mk('div','scene '+s.id,stage);SEL.style.background=s.bg;document.querySelector('meta[name=theme-color]').content=s.tint;s.build(SEL);musicPlay(s.music);
+  const s=SCENES[i];SC=s;fx.className=s.id;SEL=mk('div','scene '+s.id,stage);SEL.style.background=s.bg;document.querySelector('meta[name=theme-color]').content=s.tint;s.build(SEL);musicPlay(s.music);store.set('last',s.id);
   stages=[null,...(mode==='dev'?s.dev:s.simple)];ghome();startStage(0)}
 /* for tests: finish the first step at once, then open step k */
 function skipTo(k){targets.forEach((t,n)=>{t.done=true;t.p.classList.add(t.cls||'on');const [x,y]=fpt(t);t.tap(x,y,n,t)});busy=true;later(()=>{busy=false;startStage(k)},2600)}
@@ -47,7 +47,7 @@ addEventListener('resize',()=>{const p=innerHeight>innerWidth;if(p!==portrait){p
 
 $('#replay').addEventListener('click',()=>{audio();$('#replay').classList.remove('show');party=false;go(0)});
 /* corner buttons: hold 1 s so a toddler can't leave by accident */
-function holdBtn(b,ms,fn,cond){let t=null;b.addEventListener('pointerdown',e=>{e.preventDefault();if(cond&&!cond())return;b.classList.add('hold');t=setTimeout(()=>{b.classList.remove('hold');b._fired=Date.now();fn()},ms)});
+function holdBtn(b,ms,fn,cond){let t=null;b.addEventListener('pointerdown',e=>{e.preventDefault();if(cond&&!cond())return;b.classList.add('hold');clearTimeout(t);t=setTimeout(()=>{b.classList.remove('hold');b._fired=Date.now();fn()},ms)});
   ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>{clearTimeout(t);b.classList.remove('hold')}))}
 holdBtn($('#homebtn'),1000,()=>goHome());
 function goHome(){started=false;clearTimers();holdSnd(-1);if(ST&&ST.end)ST.end();ST=null;party=false;sel=cur;musicPlay(null);hush();fx.innerHTML='';relax();renderChips();document.body.classList.remove('playing');G.style.display='none';$('#home').classList.remove('hide')}

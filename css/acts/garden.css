@@ -1,17 +1,91 @@
 /* garden */
+.garden .hills{height:58%}
+.garden .lawn{height:47%}
+.garden .fence{position:absolute;left:0;right:0;bottom:42%;height:13vmin;background-repeat:repeat-x;background-size:auto 100%;pointer-events:none}
+.garden .fgrass{position:absolute;left:0;right:0;bottom:-1px;height:4.5vmin;z-index:3;background-repeat:repeat-x;background-size:auto 100%;background-position:0 100%;pointer-events:none}
+@media (orientation:portrait){
+  .garden .hills{height:60%}
+  .garden .lawn{height:51%}
+  .garden .fence{bottom:48.5%;height:14vmin}
+}
+.garden .toy{z-index:1;cursor:pointer}
+.garden .toy::before{content:"";position:absolute;inset:-2vmin}
+.garden .sun{z-index:0}
 .garden .rays{transform-origin:50px 50px;animation:spin 26s linear infinite}
 .garden .rainbow path{stroke-dasharray:1 1.5;stroke-dashoffset:1.02;transition:stroke-dashoffset 1.4s ease-out}
 .garden .rainbow.on path{stroke-dashoffset:0}
+.garden .gcl{transition:opacity .8s}
+.garden .gcl .in{animation:garden-drift 24s ease-in-out infinite;animation-delay:var(--dl,0s)}
+.garden.storm .gcl,.garden.noclouds .gcl{opacity:0}
+/* flowers */
 .garden .flower .in{animation:sway 4.5s ease-in-out infinite;animation-delay:var(--dl,0s);transform-origin:50% 100%}
 .garden .flower .k{transform-origin:50% 100%}
 .garden .bloom{transform:scale(0) rotate(-120deg);transform-origin:50px 55px;transition:transform .8s cubic-bezier(.34,1.56,.64,1)}
 .garden .on .bloom{transform:none}
-.garden .bud{transform-origin:50px 62px;transition:transform .3s,opacity .3s}
+.garden .bud{transform-origin:50px 86px;transition:transform .3s,opacity .3s}
 .garden .on .bud{transform:scale(.2);opacity:0}
-.garden .mound{position:absolute;left:22%;width:56%;bottom:-4%;z-index:-1;pointer-events:none}
-.garden .mound svg{display:block;width:100%}
-.garden .sprout .k{transition:transform .12s linear}
-.garden .bfly .w{animation-duration:.3s}
-.garden .bfly.rest .w{animation-duration:.9s}
-.garden .can{position:absolute;left:0;top:0;pointer-events:none;transform-origin:97% 25%}
-.garden .can svg{display:block;width:100%}
+.garden .sprout .stem{transform:scale(.2);transform-origin:50px 166px;opacity:0;transition:transform .55s cubic-bezier(.34,1.4,.64,1),opacity .15s}
+.garden .sprout.on .stem{transform:none;opacity:1}
+.garden .sprout.on .bloom{transition-delay:.18s}
+.garden .seed{transform:scale(calc(1.3 + .3*var(--v,0)));transform-origin:50px 162px;transition:transform .12s linear,opacity .2s}
+.garden .sprout.on .seed{transform:scale(.5);opacity:0;transition:transform .3s,opacity .2s}
+.garden .drink .sq{animation:garden-drink .34s ease-in-out infinite}
+.garden .can{position:absolute;left:0;top:0;pointer-events:none;transform-origin:92% 24%}
+.garden .can svg{display:block;width:100%;overflow:visible}
+/* butterflies */
+.garden .gw{transform-origin:50px 44px;animation:garden-flap .5s ease-in-out infinite}
+.garden .bfly.rest .gw{animation-duration:1.3s}
+.garden .p.bfly .in{animation:bob 2.6s ease-in-out infinite;animation-delay:var(--dl,0s)}
+.garden .p.bfly .k{transform-origin:50% 50%;transition:transform .4s}
+.garden .p.bfly.rest .k{transform:scale(.72)}
+.garden .p.bfly.rest .in{animation:none}
+.garden .cat .in{animation:none}
+/* clouds and rain */
+.garden .gloom{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .9s;background:linear-gradient(rgba(44,58,116,.62),rgba(40,58,110,.34))}
+.garden .storm-l{z-index:4}
+.garden .layer.storm-l .p{pointer-events:none}
+.garden .rcl .in{animation:bob 3.6s ease-in-out infinite;animation-delay:var(--dl,0s)}
+.garden .rcl .k{transition:opacity .5s,transform .5s}
+.garden .rcl .grey{opacity:calc(1 - var(--v,0));transition:opacity .3s}
+.garden .rcl.gone .k{opacity:0;transform:translateY(-30%) scale(1.35)}
+.garden .rainy .grey{opacity:calc(.62 - .62*var(--v,0))}
+.garden .ghap{opacity:0;transition:opacity .2s}
+.garden .gsad{transition:opacity .2s}
+.garden .tick .ghap{opacity:1}
+.garden .tick .gsad{opacity:0}
+.garden .rainy .gsad{opacity:0}
+.garden .rainy .ghap{opacity:1}
+.garden .gdrop{border-radius:60% 60% 50% 50%/90% 90% 30% 30%}
+/* neighbours */
+.garden .umb{opacity:0;transform:scale(.2);transform-origin:50px 40px;transition:transform .5s cubic-bezier(.34,1.6,.5,1),opacity .2s}
+.garden.storm .umb{opacity:1;transform:none}
+.garden .bee .in{animation:garden-bee 7s ease-in-out infinite}
+.garden .bw{transform-origin:56px 46px;animation:garden-buzz .12s linear infinite alternate}
+.garden .gsn{transform-origin:50px 60px;transition:transform .35s ease-in-out}
+.garden .snail.hid .gsn{transform:translateX(26px) scale(.55)}
+.garden .snail .in{animation:garden-crawl 9s ease-in-out infinite}
+.garden .uw{transform-origin:44px 40px}
+.garden .fly .uw{opacity:.95;animation:garden-buzz .1s linear infinite alternate}
+.garden .hb{transform:translateY(38px);transition:transform .45s cubic-bezier(.34,1.5,.5,1)}
+.garden .peek .hb{transform:none}
+.garden .smk{transform-origin:97px 2px;animation:garden-smoke 5s ease-out infinite}
+.garden .smk.s2{animation-delay:-2.5s}
+.garden .gmini{position:absolute;width:8vmin;pointer-events:none;transform:translate(-50%,-92%)}
+.garden .gmini svg{display:block;width:100%}
+/* finale: the clouds make room for the rainbow, everybody dances to the beat of the tune */
+.garden.dance .flower .in{animation:garden-dance 1.36s ease-in-out infinite;animation-delay:0s}
+.garden.dance .flower:nth-of-type(odd) .in{animation-direction:reverse}
+.garden.dance .snail .in,.garden.dance .bug .in,.garden.dance .tree .in{animation:garden-hop .68s ease-in-out infinite}
+.garden .soil{transition:opacity .3s}
+.garden.dance .soil{opacity:0}
+.garden.dance .rainy .k{opacity:0;transform:translateY(-50%)}
+@keyframes garden-drift{0%,100%{transform:translateX(-3vw)}50%{transform:translateX(3vw)}}
+@keyframes garden-flap{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.58)}}
+@keyframes garden-drink{0%,100%{transform:scale(1)}50%{transform:scale(1.07,.95)}}
+@keyframes garden-bee{0%,100%{transform:translate(0,0)}25%{transform:translate(1.5vmin,-2vmin) rotate(5deg)}50%{transform:translate(0,-3.5vmin)}75%{transform:translate(-1.5vmin,-1.5vmin) rotate(-5deg)}}
+@keyframes garden-buzz{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+@keyframes garden-crawl{0%,100%{transform:translateX(0) scaleX(1)}25%{transform:translateX(-.8vmin) scaleX(1.05)}50%{transform:translateX(-1.4vmin) scaleX(1)}75%{transform:translateX(-.6vmin) scaleX(.96)}}
+@keyframes garden-smoke{0%{transform:translate(0,4px) scale(.4);opacity:0}25%{opacity:.85}100%{transform:translate(14px,-34px) scale(1.7);opacity:0}}
+@keyframes garden-dance{0%,50%,100%{transform:translateY(0) rotate(0) scale(1.05,.94)}25%{transform:translateY(-7%) rotate(-11deg) scale(.97,1.05)}75%{transform:translateY(-7%) rotate(11deg) scale(.97,1.05)}}
+@keyframes garden-hop{0%,100%{transform:translateY(0) scale(1.05,.94)}50%{transform:translateY(-12%) scale(.97,1.05)}}
+@media (prefers-reduced-motion:reduce){.garden .smk,.garden .bw{animation:none}}

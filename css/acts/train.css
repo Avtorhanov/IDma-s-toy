@@ -1,0 +1,148 @@
+/* train: --u is the size unit of the train, --bl the rails under the engine, --wl the rails under the wagons, --hz the horizon */
+.train{--u:min(1vmin,.53vw);--bl:88%;--wl:88%;--hz:80%}
+.scene.train.ride,.scene.train.fin{--wl:var(--bl)}
+.train .p svg{overflow:visible}
+.train .par{position:absolute;left:0;width:260vmax;pointer-events:none;will-change:transform}
+.train .par svg{display:block;width:100%;height:auto;overflow:visible}
+.train .p1{bottom:calc(100% - var(--hz))}
+.train .p2{bottom:calc(98% - var(--hz))}
+.train .p3{bottom:calc(98.5% - var(--hz))}
+.train .grd{position:absolute;left:0;right:0;bottom:0;top:calc(var(--hz) - 3%);background:linear-gradient(#d9b55a,#c39444);pointer-events:none}
+.train .tsun{--x:37%;--y:33%;--w:36vmin}
+.train .house{--x:16%;--w:calc(52*var(--u));--y:calc(var(--wl) - 25*var(--u))}
+.train .flag{transform-origin:97px 10px;animation:train-flag 1.6s ease-in-out infinite alternate}
+.train .rail{position:absolute;left:0;right:0;height:5.4vmin;top:calc(var(--bl) - 1.6vmin);overflow:hidden;pointer-events:none;background:linear-gradient(#f3d3a0,#dfb179)}
+.train .rail.up{display:none;top:calc(var(--wl) - 1.4vmin)}
+.train .rail i{position:absolute;left:0;top:1.6vmin;width:calc(100% + 12vmin);height:2.6vmin;background:repeating-linear-gradient(90deg,#8a5140 0 2.8vmin,transparent 2.8vmin 6vmin);will-change:transform}
+.train .rail::after{content:"";position:absolute;left:0;right:0;top:1vmin;height:1.2vmin;background:linear-gradient(#a994b8,#5b4468 60%)}
+.train .tr{z-index:3}
+.train .eng.main{--w:calc(62*var(--u));--x:calc(50% + 56*var(--u));--y:calc(var(--bl) - 23.6*var(--u));z-index:2}
+.train .wag{--w:calc(36*var(--u));--y:calc(var(--wl) - 16.6*var(--u))}
+.train .w0{--x:calc(50% + 6*var(--u))}
+.train .w1{--x:calc(50% - 31.5*var(--u))}
+.train .w2{--x:calc(50% - 69*var(--u))}
+.train .eng .k .t::before{inset:-1%}
+.train .eng .pt1::before{inset:-4% -2% -10%!important}
+.train .eng .pt2::before{inset:-34% -10% -14%!important}
+.train .eng .pt3::before{inset:-14% -45% -34% -4%!important}
+.train .wag.t::before,.train .wag.toy::before{inset:-14% 0 -4%}
+.train .pt4{z-index:1}
+.train .pt1,.train .pt2{z-index:0}
+.train .beam,.train .lit{opacity:0;transition:opacity .35s}
+.train .beam{pointer-events:none}
+.train .on>.in .beam{opacity:.75;animation:train-beam 2.2s ease-in-out infinite}
+.train .on>.in .lit{opacity:1}
+/* wagons and those who ride in them */
+.train .wag .k>svg{position:relative}
+.train .pas{position:absolute;inset:0;pointer-events:none}
+.train .an{position:absolute;top:-22%;width:46%}
+.train .anb{position:relative}
+.train .an.pk{top:-16%}
+.train .an.pk .anb{transform:translateY(95%) scale(.8);opacity:0;transition:transform .45s cubic-bezier(.34,1.6,.6,1),opacity .15s}
+.train .an.pk.up .anb{transform:none;opacity:1}
+.train .paw{position:absolute;right:-7%;top:30%;width:22%;height:27%;border-radius:50% 50% 45% 45%;box-shadow:inset 0 -.4vmin 0 rgba(43,33,64,.12);transform-origin:20% 130%;opacity:0;transform:rotate(30deg)}
+.train.wave .an:not(.pk) .paw{opacity:1;animation:train-wave .5s ease-in-out infinite alternate}
+.train.wave .an:not(.pk) .anb{animation:train-bob .5s ease-in-out infinite alternate}
+.train .fill{opacity:0}
+.train .full .fill{opacity:1}
+/* cargo and passengers wait on a gallery */
+.train .plat{position:absolute;left:3%;width:64%;top:calc(38% + 9.4vmin);bottom:calc(98.4% - var(--bl));opacity:0;transition:opacity .4s;pointer-events:none;z-index:0;background:repeating-linear-gradient(90deg,transparent 0 4%,#a5634c 4% 6.4%,transparent 6.4% 23%)}
+.train .plat::before{content:"";position:absolute;left:0;right:0;top:0;height:2.8vmin;border-radius:1vmin;background:linear-gradient(#cd8660,#9c5a45)}
+.train.load .plat{opacity:1}
+.train .house{transition:opacity .4s}
+.train.load .house,.train.ride .house{opacity:0}
+.train .cargo{z-index:4}
+.train .crg{--w:19vmin;--y:38%}
+.train .slot0{--x:14%}.train .slot1{--x:35%}.train .slot2{--x:56%}
+.train .wait{--w:min(20vmin,12.6vw);--y:calc(38% + 9.6vmin - .5*var(--w))}
+.train .wait.t::before{inset:-2vmin 0 -1vmin}
+.train .wait.fly{z-index:5;pointer-events:none}
+.train .wt0{--x:9%}.train .wt1{--x:22%}.train .wt2{--x:35%}.train .wt3{--x:48%}.train .wt4{--x:61%}
+/* the map */
+.train .map{position:absolute;inset:0;z-index:4;overflow:hidden;background:linear-gradient(#f98a63,#ffc48a 30%,#ffe0a6 60%)}
+.train .map.gone{opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
+.train .mland,.train .mland>svg{position:absolute;left:0;top:0;pointer-events:none}
+.train .mtree{position:absolute;transform:translate(-50%,-100%)}
+.train .mtree svg{display:block;width:100%;height:auto}
+.train .mhouse,.train .mpas{transform:translate(-50%,-100%)}
+.train .mpas{z-index:2;cursor:pointer}
+.train .mpas .in{transform:translateY(8%)}
+.train .mpas.fly{z-index:40}
+.train .car{left:0;top:0;cursor:grab}
+.train .car::before{content:"";position:absolute;inset:-4vmin 0}
+.train .car .in{transition:transform .22s ease-in-out;transform-origin:50% 50%}
+.train .car.flip>.in{transform:scaleX(-1)}
+.train .car>.in>.sq>.k{transform-origin:50% 100%}
+/* tunnel */
+.train .tun{position:absolute;left:0;top:0;width:240vw;height:var(--bl);visibility:hidden;transform:translateX(102vw);z-index:2;pointer-events:none}
+.train .tunf{z-index:4}
+.train .rail{z-index:2}
+.train .rock{position:absolute;inset:0;width:100%;height:100%;display:block}
+.train .hall{position:absolute;left:7vw;right:7vw;bottom:0;height:calc(62*var(--u));background:linear-gradient(#8a6aa3,#63497c);overflow:hidden;border-radius:calc(14*var(--u)) calc(14*var(--u)) 0 0;box-shadow:inset 0 2vmin 0 #4d3563}
+.train .tlights{position:absolute;inset:0}
+.train .tlights i{position:absolute;top:calc(9*var(--u));width:calc(4*var(--u));height:calc(4*var(--u));border-radius:50%;background:#ffe27a;box-shadow:0 0 0 calc(2*var(--u)) rgba(255,226,122,.25),0 0 0 calc(5*var(--u)) rgba(255,226,122,.12)}
+.train .gem{position:absolute;animation:twinkle 3s ease-in-out infinite}
+.train .gem:nth-child(odd){animation-delay:-1.4s}
+.train .gem svg{display:block;width:100%}
+.train .arch{position:absolute;bottom:0;width:calc(12*var(--u));height:calc(68*var(--u));background:repeating-linear-gradient(#e8b79b 0 calc(6.6*var(--u)),#b87a72 calc(6.6*var(--u)) calc(7.6*var(--u)));border-radius:calc(5*var(--u)) calc(5*var(--u)) 0 0}
+.train .a1{left:5vw}.train .a2{right:5vw}
+.train .tuft{position:absolute;pointer-events:none;transition:opacity .4s;display:none}
+.train .tuft svg{display:block;width:100%}
+.train.ride .tuft,.train.fin .tuft{opacity:0}
+.train .den{z-index:1;display:none;position:absolute;width:22vmin;height:20vmin;border-radius:50%;background:#5a2f48;overflow:hidden;box-shadow:inset 0 1.4vmin 0 #45213a}
+.train .den svg{display:block;width:82%;margin:14% auto 0}
+/* step 3: controls */
+.train .ctl{z-index:5}
+.train .ct{--w:min(26vmin,18vw);--y:35.5%;cursor:pointer}
+.train .ct::before{content:"";position:absolute;inset:-2vmin}
+.train .ct0{--x:14%}.train .ct1{--x:33%}.train .ct2{--x:52%}
+.train .ct .k{--v:0}
+.train .fire{transform-origin:60px 92px;transform:scale(calc(.55 + .45*var(--v)))}
+.train .hot .fire,.train .on .fire{animation:none}
+.train .arm{transform-origin:60px 102px;transform:rotate(calc(-38deg + 76deg*var(--v)))}
+.train .ndl{transform-origin:60px 60px;transform:rotate(calc(-125deg + 250deg*var(--v)))}
+.train .hot>.in{animation:train-shake .18s linear infinite}
+.train .ct:not(.on):not(.hot)>.in{animation:train-call 2.4s ease-in-out infinite;animation-delay:var(--bd)}
+/* simple 2: signals */
+.train .sigs{z-index:2}
+.train .sig{--w:min(21vmin,14.2vw);--y:38%}
+.train .sg0{--x:9%}.train .sg1{--x:24%}.train .sg2{--x:39%}.train .sg3{--x:54%}
+.train .sig.t::before{inset:-1vmin}
+/* finale */
+.train.fin .house{--x:26%}
+@media (orientation:portrait){
+.train{--u:min(1vmin,.53vh);--bl:92%;--wl:43%;--hz:40%}
+.train .tsun{--x:73%;--y:19%;--w:36vmin}
+.train .rail.up{display:block}
+.train .tuft,.train .den{display:block}
+.train .eng.main{--w:calc(80*var(--u));--x:50%;--y:calc(var(--bl) - 30.4*var(--u))}
+.train .wag{--w:min(31vmin,20vh);--y:calc(var(--wl) - min(14.3vmin,9.2vh))}
+.train .w0{--x:calc(50% + min(32vmin,20.6vh))}.train .w1{--x:50%}.train .w2{--x:calc(50% - min(32vmin,20.6vh))}
+.train .house{--x:30%;--w:min(50vmin,30vh);--y:calc(var(--wl) - min(24vmin,14.5vh))}
+.train .plat{left:4%;width:92%;top:calc(54% + min(9.6vmin,5.2vh));bottom:auto;height:min(8vmin,4.4vh)}
+.train .crg{--w:min(21vmin,11.4vh);--y:54%}
+.train .slot0{--x:20%}.train .slot1{--x:50%}.train .slot2{--x:80%}
+.train .wait{--w:min(19.5vmin,11vh);--y:calc(54% + min(9.8vmin,5.4vh) - .5*var(--w))}
+.train .wt0{--x:12%}.train .wt1{--x:31%}.train .wt2{--x:50%}.train .wt3{--x:69%}.train .wt4{--x:88%}
+.scene.train.ride .rail.up,.scene.train.fin .rail.up{display:none}
+.scene.train.ride,.scene.train.fin{--hz:66%}
+.train.ride .eng.main{--w:calc(58*var(--u));--x:calc(100% - 33*var(--u));--y:calc(var(--bl) - 22*var(--u))}
+.train.ride .wag{--w:calc(33*var(--u));--y:calc(var(--bl) - 15.2*var(--u))}
+.train.ride .w0{--x:calc(100% - 79*var(--u))}.train.ride .w1{--x:calc(100% - 113.4*var(--u))}.train.ride .w2{--x:calc(100% - 147.8*var(--u))}
+.train .ct{--w:29vmin;--y:44%}
+.train .ct0{--x:18%}.train .ct1{--x:50%}.train .ct2{--x:82%}
+.train .sig{--w:22.5vmin;--y:49%}
+.train .sg0{--x:14%}.train .sg1{--x:38%}.train .sg2{--x:62%}.train .sg3{--x:86%}
+.scene.train.fin{--u:.56vmin}
+.train.fin .eng.main{--w:calc(62*var(--u));--x:calc(50% + 56*var(--u));--y:calc(var(--bl) - 23.6*var(--u))}
+.train.fin .wag{--w:calc(36*var(--u));--y:calc(var(--wl) - 16.6*var(--u))}
+.train.fin .w0{--x:calc(50% + 6*var(--u))}.train.fin .w1{--x:calc(50% - 31.5*var(--u))}.train.fin .w2{--x:calc(50% - 69*var(--u))}
+.scene.train.fin{--bl:78%}
+.train.fin .house{--x:32%;--w:52vmin;--y:calc(var(--bl) - 25vmin)}
+}
+@keyframes train-flag{from{transform:skewY(-7deg) scaleX(1)}to{transform:skewY(7deg) scaleX(.86)}}
+@keyframes train-beam{0%,100%{opacity:.55}50%{opacity:.9}}
+@keyframes train-wave{from{transform:rotate(-28deg)}to{transform:rotate(34deg)}}
+@keyframes train-bob{from{transform:rotate(-5deg)}to{transform:rotate(5deg) translateY(-6%)}}
+@keyframes train-shake{0%,100%{transform:translate(0,0)}25%{transform:translate(.5vmin,-.3vmin)}75%{transform:translate(-.5vmin,.3vmin)}}
+@keyframes train-call{0%,60%,100%{transform:scale(1)}75%{transform:scale(1.07) rotate(-3deg)}88%{transform:scale(1.04) rotate(3deg)}}

@@ -1,0 +1,74 @@
+/* farm */
+.farm{--hh:62%;--gh:50%;--rb:46%;--rw:25%}
+@media (orientation:portrait){.farm{--hh:74%;--gh:64%;--rb:61.5%;--rw:50%}}
+.farm .k{transform-origin:50% 95%}
+.farm .hd,.farm .mo,.farm .tl,.farm .wg,.farm .blades{transform-box:fill-box}
+.farm .hd{transform-origin:50% 85%}
+.farm .mo{opacity:0;transform-origin:50% 0}
+.farm .tl{transform-origin:85% 10%;animation:farm-tail 2.8s ease-in-out infinite;animation-delay:var(--bd,0s)}
+.farm .wg{transform-origin:85% 20%}
+.farm .blades{transform-box:view-box;transform-origin:60px 58px;animation:spin 16s linear infinite}
+.farm .fast .blades{animation-duration:2.4s}
+.farm .mill{transition:opacity .4s}
+.farm .mill.away{opacity:0;pointer-events:none}
+.farm .vane{transform-origin:100px 0;animation:farm-vane 6s ease-in-out infinite}
+.farm .rail{position:absolute;left:0;right:0;bottom:var(--rb);display:flex;pointer-events:none}
+.farm .rail svg{flex:0 0 var(--rw);display:block;width:var(--rw)}
+.farm .tuft{position:absolute;width:5.5vmin;pointer-events:none;transform:translate(-50%,-50%)}
+.farm .tuft svg{display:block;width:100%}
+.farm .yard{z-index:3}
+/* step 0: the hiding places */
+.farm .front,.farm .loft,.farm .bst,.farm .friend{position:absolute}
+.farm .front{inset:0;z-index:1;pointer-events:none}
+.farm .bst{z-index:0;pointer-events:none}
+.farm .barn{z-index:0}
+.farm .loft{left:41.5%;top:25%;width:17%;pointer-events:none}
+.farm .friend{left:27%;top:51%;width:46%;z-index:2;pointer-events:none}
+.farm .spot .bk{transform-origin:50% 95%}
+.farm .spot:not(.on) .bq{animation:farm-peek 3.4s ease-in-out infinite;animation-delay:var(--bd,0s)}
+.farm .half{transform-origin:62px 166px;transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .3s}
+.farm .on .half,.farm .open0 .half{transform:scaleX(0);opacity:0}
+.farm .dl,.farm .dr{transform:scaleX(0);transition:transform .45s cubic-bezier(.5,0,.3,1.2)}
+.farm .dl{transform-origin:64px 0}
+.farm .dr{transform-origin:136px 0}
+.farm .shut .dl,.farm .shut .dr{transform:none}
+/* shearing */
+.farm .shag{transform-origin:56px 64px;transition:opacity .3s}
+.farm .fringe{transform-origin:86px 24px;transition:opacity .3s}
+.farm .on .shag,.farm .on .fringe{opacity:0}
+.farm .scarf{transform:scale(0);transform-origin:86px 70px;transition:transform .6s cubic-bezier(.34,1.7,.5,1)}
+.farm .on .scarf{transform:none}
+.farm .shears{position:absolute;left:0;top:0;transform-origin:50% 20%}
+.farm .shears svg{display:block;width:100%;overflow:visible}
+.farm .sa,.farm .sb{transform-origin:50px 52px;animation:farm-snip .26s ease-in-out infinite alternate}
+.farm .sb{animation-name:farm-snip2}
+/* who is calling */
+.farm .bubb{opacity:0;transform:translate(-90%,0) scale(0);transition:transform .45s cubic-bezier(.34,1.6,.5,1),opacity .2s}
+.farm .bubb.up{opacity:1;transform:translate(-50%,-50%)}
+.farm .nt,.farm .who{position:absolute;left:33%;top:13%;width:42%;transition:transform .4s cubic-bezier(.34,1.7,.5,1),opacity .2s}
+.farm .nt{left:38%;top:15%;width:32%}
+.farm .who{left:23%;top:4%;width:62%;opacity:0;transform:scale(.2)}
+.farm .see .who{opacity:1;transform:none}
+.farm .see .nt{opacity:0;transform:scale(.3)}
+/* babies */
+.farm .hglow{top:56%;border-width:.9vmin}
+.farm .beast,.farm .baby{z-index:1}
+.farm .baby{z-index:2}
+/* nests */
+.farm .hen .hk{pointer-events:none}
+.farm .nest .hen,.farm .nest .egg,.farm .nest .chk{position:absolute;pointer-events:none}
+.farm .nest .hen{left:14%;top:-4%;width:76%;z-index:1}
+.farm .nest .egg{left:33%;top:26%;width:34%;transform-origin:50% 90%}
+.farm .nest .chk{left:29%;top:24%;width:44%;transform:translateY(45%) scale(.4);opacity:0;transition:transform .45s cubic-bezier(.34,1.8,.5,1),opacity .1s;z-index:1}
+.farm .nest.on .hen{z-index:0}
+.farm .born .chk{opacity:1;transform:translateY(-16%) scale(1.06)}
+.farm .et{transform-origin:50px 40px;transition:transform .5s ease-out,opacity .5s}
+.farm .born .et{transform:translate(26px,-34px) rotate(70deg);opacity:0}
+/* bowls */
+.farm .fd{width:74%;margin:0 0 -17% 13%}
+@keyframes farm-tail{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(9deg)}}
+@keyframes farm-vane{0%,100%{transform:scaleX(1)}50%{transform:scaleX(-1)}}
+@keyframes farm-peek{0%,100%{transform:translateY(0)}35%{transform:translateY(-6%)}55%{transform:translateY(-6%) rotate(3deg)}75%{transform:translateY(3%)}}
+@keyframes farm-snip{from{transform:rotate(-15deg)}to{transform:rotate(3deg)}}
+@keyframes farm-snip2{from{transform:rotate(15deg)}to{transform:rotate(-3deg)}}
+@media (prefers-reduced-motion:reduce){.farm .tl,.farm .blades,.farm .vane,.farm .spot .bq{animation:none!important}}

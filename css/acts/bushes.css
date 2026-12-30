@@ -1,8 +1,86 @@
 /* bushes */
-.bushes .bush .in{animation:rustle 5s ease-in-out infinite;animation-delay:var(--dl,0s);transform-origin:50% 100%}
-.bushes .bush .k>svg{position:relative}
-.bushes .peek{transform-origin:60px 62px;animation:blink 3.2s infinite}
-.bushes .on .peek{opacity:0}
-.bushes .fb .peek{opacity:0}
-.bushes .fb.pk .peek{opacity:1}
-.bushes .fb.on .peek{opacity:0}
+.bushes .wd{height:100%}
+.bushes .bwp{display:none}
+@media (orientation:portrait){.bushes .bwl{display:none}.bushes .bwp{display:block}}
+.bushes .fl{animation:bushes-flow 4s ease-in-out infinite}
+.bushes .tree{transform:translate(-50%,-100%);width:min(var(--w),24vh)}
+.bushes .tree .in{animation:bushes-tree 7s ease-in-out infinite;animation-delay:var(--bd);transform-origin:50% 100%}
+.bushes .owl{pointer-events:auto;cursor:pointer}
+.bushes .owl .in{animation:none}
+.bushes .owl .wl,.bushes .owl .wr{transform-box:fill-box}
+.bushes .owl .wl{transform-origin:70% 5%}
+.bushes .owl .wr{transform-origin:30% 5%}
+.bushes .flapit .wl{animation:bushes-flapl .22s ease-in-out infinite alternate}
+.bushes .flapit .wr{animation:bushes-flapr .22s ease-in-out infinite alternate}
+/* hiding places */
+.bushes .hid .in{animation:rustle 5s ease-in-out infinite;animation-delay:var(--dl,0s);transform-origin:50% 100%}
+.bushes .hid .hb{position:absolute;left:0;top:0}
+.bushes .hid .hf{position:relative;pointer-events:none}
+.bushes .hid .ani{left:13%;width:74%;top:var(--at);bottom:auto;opacity:0;pointer-events:none;transform:translateY(42%) scale(.55);transform-origin:50% 80%;transition:transform .5s cubic-bezier(.34,1.7,.5,1),opacity .14s}
+.bushes .hid.on .ani{opacity:1;transform:none;pointer-events:auto}
+.bushes .burrow .ani{clip-path:inset(-30% -30% 12% -30%)}
+.bushes .peek{opacity:0;transition:opacity .2s}
+.bushes .pk .peek{opacity:1}
+.bushes .paw{fill:var(--fur);stroke:rgba(60,30,30,.3);stroke-width:1.2;stroke-linecap:round;opacity:0;transform:translateY(8px);transition:transform .3s .15s,opacity .1s}
+.bushes .paw ellipse{stroke-width:.8}
+.bushes .on .paw{opacity:1;transform:none}
+.bushes .on .paw{transition:transform .3s .3s,opacity .1s .3s}
+/* animals */
+.bushes .cr .arm{transition:transform .3s}
+.bushes .cr .l{transform-origin:30px 99px}
+.bushes .cr .r{transform-origin:70px 99px}
+.bushes .cr .hd{transform-origin:50px 88px}
+.bushes .cr .om{opacity:0;transform-origin:50px 74px}
+.bushes .cr .tail{transform-origin:64px 120px;animation:bushes-tail 1.6s ease-in-out infinite}
+.bushes .on .cr .r,.bushes .call .cr .r{animation:bushes-wave .42s ease-in-out infinite alternate}
+.bushes .fr{transform:translate(-50%,-100%);z-index:1;cursor:pointer;transform-origin:50% 100%}
+.bushes .fr .in{animation:bushes-breath 2.4s ease-in-out infinite;animation-delay:var(--bd);transform-origin:50% 100%}
+.bushes .fr .k{transform-origin:50% 65%}
+.bushes .near .om{opacity:1}
+.bushes .near .r{transform:rotate(-95deg)}
+.bushes .near .l{transform:rotate(95deg)}
+.bushes .chew .hd{animation:bushes-chew .26s ease-in-out infinite alternate}
+.bushes .chew .om{animation:bushes-mouth .26s ease-in-out infinite alternate}
+.bushes .chew .r{transform:rotate(-70deg)}
+.bushes .chew .l{transform:rotate(70deg)}
+.bushes .think{position:absolute;left:66%;top:-13%;width:56%;opacity:0;transition:opacity .25s;pointer-events:none}
+.bushes .think div{position:absolute;left:29%;top:7%;width:53%}
+.bushes .want .think{opacity:1}
+/* the dance */
+.bushes .dance .in{animation:bushes-dance .9s ease-in-out infinite;animation-delay:var(--dl)}
+.bushes .dance .r{animation:bushes-wave .45s ease-in-out infinite alternate}
+.bushes .dance .l{animation:bushes-wavel .45s ease-in-out infinite alternate}
+.bushes .dance .hd{animation:bushes-nod .45s ease-in-out infinite alternate}
+/* food and apples */
+.bushes .food{z-index:3}
+.bushes .atree .in{transform-origin:50% 100%}
+.bushes .ap .in{animation:sway 2.6s ease-in-out infinite;animation-delay:var(--dl);transform-origin:50% 0}
+.bushes .ap.t::before{inset:-1.5vmin}
+.bushes .ap.on{pointer-events:none}
+.bushes .off .p{pointer-events:none!important}
+.bushes .bask{position:absolute;left:27%;top:77%;width:46%;transform-origin:50% 100%}
+.bushes .bb{position:absolute;inset:0}
+.bushes .bf{position:relative;z-index:7}
+.bushes .bs{position:absolute;width:35%;transform:translate(-50%,-50%) scale(0)}
+.bushes .bs.in1{transform:translate(-50%,-50%) scale(1);transition:transform .25s cubic-bezier(.34,1.7,.5,1)}
+@media (orientation:portrait){
+.bushes .hid{width:min(var(--w),22vh)}
+.bushes .fr{width:min(var(--w),var(--h,17vh))}
+.bushes .atree{width:min(var(--w),54vh)}
+.bushes.crowd .owl{opacity:0;pointer-events:none;transition:opacity .4s}
+.bushes .food{width:min(var(--w),13vh)}
+.bushes .trv{width:min(var(--w),15vh)}
+.bushes .cloth{width:min(var(--w),70vh)}
+}
+@keyframes bushes-flow{0%,100%{transform:translateX(-14px);opacity:.45}50%{transform:translateX(18px);opacity:.85}}
+@keyframes bushes-tree{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(.8deg)}}
+@keyframes bushes-flapl{from{transform:rotate(0)}to{transform:rotate(55deg)}}
+@keyframes bushes-flapr{from{transform:rotate(0)}to{transform:rotate(-55deg)}}
+@keyframes bushes-tail{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(9deg)}}
+@keyframes bushes-wave{from{transform:rotate(-82deg)}to{transform:rotate(-128deg)}}
+@keyframes bushes-wavel{from{transform:rotate(128deg)}to{transform:rotate(82deg)}}
+@keyframes bushes-breath{0%,100%{transform:scale(1)}50%{transform:scale(1.015,.98)}}
+@keyframes bushes-chew{from{transform:translateY(0) scale(1)}to{transform:translateY(2.5px) scale(1.05,.95)}}
+@keyframes bushes-mouth{from{opacity:1;transform:scale(1)}to{opacity:1;transform:scale(1.05,.25)}}
+@keyframes bushes-nod{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes bushes-dance{0%,100%{transform:translate(-5%,0) rotate(-5deg)}25%{transform:translate(0,-9%) rotate(0)}50%{transform:translate(5%,0) rotate(5deg)}75%{transform:translate(0,-9%) rotate(0)}}

@@ -35,22 +35,23 @@ function gPoint(x,y){if(!started)return;clearTimeout(gRet);const [hx,hy]=ghomeXY
   gfly(x+vx/d*k,y+vy/d*k,700);lookAt(x,y,2800);gRet=setTimeout(()=>{if(started)ghome()},3000)}
 
 /* the hand that shows the gesture */
-function handEl(){const h=mk('div','hand',fx,HAND),w=Math.max(56,13*U());h.style.width=w+'px';h._w=w;h._h=w*84/64;h.style.transformOrigin='46% 5%';return h}
-const HT=(h,x,y,s=1)=>`translate(${(x-h._w*.46).toFixed(1)}px,${(y-h._h*.05).toFixed(1)}px) scale(${s})`;
-function demoTap(x,y){const h=handEl(),sx=x+10*U(),sy=y+13*U();
+/* near the bottom edge the hand comes from the side, so it is never cut off */
+function handEl(x=0,y=0){const h=mk('div','hand',fx,HAND),w=Math.max(56,13*U());h.style.width=w+'px';h._w=w;h._h=w*84/64;h._r=y+h._h*.8>innerHeight?(x>innerWidth*.6?100:-100):0;h.style.transformOrigin='46% 5%';return h}
+const HT=(h,x,y,s=1)=>`translate(${(x-h._w*.46).toFixed(1)}px,${(y-h._h*.05).toFixed(1)}px) rotate(${h._r}deg) scale(${s})`;
+function demoTap(x,y){const h=handEl(x,y),sx=x+10*U(),sy=y+13*U();
   h.animate(EZ([{transform:HT(h,sx,sy),opacity:0},{transform:HT(h,x,y),opacity:1,offset:.28},{transform:HT(h,x,y,.82),offset:.38},{transform:HT(h,x,y),offset:.48},{transform:HT(h,x,y,.82),offset:.6},{transform:HT(h,x,y),offset:.7},{transform:HT(h,x,y),opacity:1,offset:.84},{transform:HT(h,sx,sy),opacity:0}]),{duration:2100}).onfinish=()=>h.remove();
   ring(x,y,'#fff',16,600,800);ring(x,y,'#fff',16,600,1260)}
 function holdRing(x,y){const s=20*U(),d=mk('div','hring',fx,`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="9"/><circle class="hp" cx="50" cy="50" r="44" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-90 50 50)"/></svg>`);d.style.cssText=`width:${s}px;height:${s}px;transform:translate(${(x-s/2).toFixed(1)}px,${(y-s/2).toFixed(1)}px)`;d._p=d.querySelector('.hp');return d}
-function demoHold(x,y){const h=handEl(),sx=x+10*U(),sy=y+13*U(),rg=holdRing(x,y);rg.style.opacity=0;
+function demoHold(x,y){const h=handEl(x,y),sx=x+10*U(),sy=y+13*U(),rg=holdRing(x,y);rg.style.opacity=0;
   h.animate(EZ([{transform:HT(h,sx,sy),opacity:0},{transform:HT(h,x,y),opacity:1,offset:.22},{transform:HT(h,x,y,.84),offset:.3},{transform:HT(h,x,y,.84),offset:.8},{transform:HT(h,x,y),opacity:1,offset:.86},{transform:HT(h,sx,sy),opacity:0}]),{duration:2900}).onfinish=()=>h.remove();
   rg.animate([{opacity:0},{opacity:1,offset:.28},{opacity:1,offset:.82},{opacity:0}],{duration:2900}).onfinish=()=>rg.remove();
   rg._p.animate([{strokeDashoffset:1},{strokeDashoffset:1,offset:.3},{strokeDashoffset:0,offset:.8},{strokeDashoffset:0}],{duration:2900})}
-function demoDrag(x0,y0,x1,y1,html,w){const h=handEl(),g=mk('div','ghost',fx,html);g.style.width=w+'px';const gh=g.offsetHeight||w;
+function demoDrag(x0,y0,x1,y1,html,w){const h=handEl((x0+x1)/2,Math.max(y0,y1)),g=mk('div','ghost',fx,html);g.style.width=w+'px';const gh=g.offsetHeight||w;
   const GG=(x,y)=>`translate(${(x-w/2).toFixed(1)}px,${(y-gh/2).toFixed(1)}px)`,sx=x0+10*U(),sy=y0+13*U();
   h.animate(EZ([{transform:HT(h,sx,sy),opacity:0},{transform:HT(h,x0,y0),opacity:1,offset:.2},{transform:HT(h,x0,y0,.84),offset:.28},{transform:HT(h,x1,y1,.84),offset:.72},{transform:HT(h,x1,y1),opacity:1,offset:.8},{transform:HT(h,x1+6*U(),y1+9*U()),opacity:0}]),{duration:3200}).onfinish=()=>h.remove();
   g.animate(EZ([{transform:GG(x0,y0),opacity:0},{transform:GG(x0,y0),opacity:0,offset:.26},{transform:GG(x0,y0),opacity:.6,offset:.3},{transform:GG(x1,y1),opacity:.6,offset:.72},{transform:GG(x1,y1),opacity:0,offset:.86},{transform:GG(x1,y1),opacity:0}]),{duration:3200}).onfinish=()=>g.remove()}
 /* the hand slides along a path: rub, trace, lead */
-function demoPath(pts){const h=handEl(),n=pts.length,[x0,y0]=pts[0],[x1,y1]=pts[n-1];const kf=[{transform:HT(h,x0+10*U(),y0+13*U()),opacity:0},{transform:HT(h,x0,y0),opacity:1,offset:.16}];
+function demoPath(pts){const h=handEl(pts[0][0],Math.max(...pts.map(p=>p[1]))),n=pts.length,[x0,y0]=pts[0],[x1,y1]=pts[n-1];const kf=[{transform:HT(h,x0+10*U(),y0+13*U()),opacity:0},{transform:HT(h,x0,y0),opacity:1,offset:.16}];
   pts.forEach(([x,y],i)=>kf.push({transform:HT(h,x,y,.84),offset:.22+.6*(n>1?i/(n-1):0)}));kf.push({transform:HT(h,x1,y1),opacity:1,offset:.88},{transform:HT(h,x1+6*U(),y1+9*U()),opacity:0});
   h.animate(kf,{duration:1500+Math.min(2600,n*450),easing:'linear'}).onfinish=()=>h.remove()}
 /* show the hand for whatever ST.gesture() describes */
@@ -62,7 +63,7 @@ function numPop(x,y,n){const d=mk('div','num',fx);d.textContent=n;const w=d.offs
 function idleLife(){if(!started||busy||!SEL||Date.now()-lastAct<1800)return;if(ST&&((ST.dragging&&ST.dragging())||(ST.holding&&ST.holding())))return;
   const acts=[...SEL.querySelectorAll('.actor')].filter(a=>a.offsetParent!==null);if(!acts.length)return;
   if(Math.random()<.35){const a=pick(acts),r=a.getBoundingClientRect();lookAt(r.left+r.width/2,r.top+r.height/2,1600)}
-  if(Math.random()<.6){const a=pick(acts),s=a._s||a._sq;if(s){const r=Math.random();
+  if(Math.random()<.6){const a=pick(acts),s=a._sq||a._s;if(s){const r=Math.random();
     if(r<.38)hopS(s);else if(r<.66)jelly(s);else if(r<.82)wiggle(s,700);else a.querySelectorAll('.bl').forEach(b=>b.animate([{transform:'scaleY(1)'},{transform:'scaleY(.1)'},{transform:'scaleY(1)'},{transform:'scaleY(.1)'},{transform:'scaleY(1)'}],{duration:520}))}}
   if(Math.random()<.12)Math.random()<.5?gSpin():gHop()}
 setInterval(idleLife,1700);

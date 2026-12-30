@@ -18,7 +18,8 @@ function fsEnter(){$('#fsnote').hidden=true;if(!fsAPI||!fsEnabled()){fsNote();re
   try{const r=DE.requestFullscreen?DE.requestFullscreen({navigationUI:'hide'}):DE.webkitRequestFullscreen();if(r&&r.catch)r.catch(()=>fsNote())}catch(e){fsNote();return}
   setTimeout(()=>{if(!fsEl()&&!started)fsNote()},900)}
 function fsExit(){try{const r=document.exitFullscreen?document.exitFullscreen():document.webkitExitFullscreen&&document.webkitExitFullscreen();if(r&&r.catch)r.catch(()=>{})}catch(e){}}
-function renderFs(){const f=!!fsEl();$('#fs').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="#3b1d5e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${f?'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5':'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'}"/></svg>${f?'Обычный экран':'На весь экран'}`;
+const opt=(id,d,txt,on)=>{const b=$(id);b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="#3b1d5e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${d}${on===false?'<path d="M4 4l16 16" stroke="#fff" stroke-width="6"/><path d="M4 4l16 16" stroke="#d6336c"/>':''}</svg>${txt}`;if(on!==undefined)b.setAttribute('aria-pressed',on)};
+function renderFs(){const f=!!fsEl();opt('#fs',`<path d="${f?'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5':'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'}"/>`,f?'Уменьшить':'Экран');$('#fs').setAttribute('aria-label',f?'Обычный экран':'На весь экран');
   $('#fs').style.display=standalone?'none':'';$('#fsbtn').setAttribute('aria-label',f?'Выйти из полного экрана: удерживайте':'Полный экран')}
 function fsSync(){document.body.classList.toggle('full',!!fsEl());renderFs()}
 ['fullscreenchange','webkitfullscreenchange'].forEach(ev=>document.addEventListener(ev,fsSync));
@@ -29,27 +30,40 @@ fb.addEventListener('click',()=>{if(fsEl()||Date.now()-(fb._fired||0)<1500)retur
 
 /* ---------- home ---------- */
 $('#play').innerHTML=`<svg viewBox="0 0 100 100"><path d="${starPath(50,54,46,23)}" fill="#fff8d6" stroke="#fff8d6" stroke-width="8" stroke-linejoin="round"/>${face(50,58,20,'#7a3b00',false)}</svg>`;
-[[7,11,11,STAR_I,''],[92,13,10,BALLOON('#3a86ff'),''],[8,86,13,FISH('#ffd23f','#ff8c1a',0),''],[91,85,12,GIFT('#3ec46d','#ff4d6d'),''],[12,48,11,SCENES[1].icon,' side'],[88,46,12,animal('bunny'),' side']].forEach(([x,y,w,svg,c],i)=>{const d=mk('div','hdeco'+c,$('#home'),`<div class="in" style="animation-delay:${-i*.7}s">${svg}</div>`);d.style.cssText=`left:${x}%;top:${y}%;width:${w}vmin`});
-function renderChips(){$('#chips').innerHTML=SCENES.map((s,k)=>`<button class="chip${k===sel?' sel':''}" data-i="${k}" aria-label="Акт ${k+1}: ${s.name}" title="Акт ${k+1}: ${s.name}">${s.icon}</button>`).join('')}
-$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;sel=+b.dataset.i;renderChips();audio();SFX.chime(sel)});
-function renderSnd(){$('#snd').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="#3b1d5e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#3b1d5e"/>${muted?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/>'}</svg>${muted?'Звук выключен':'Звук включён'}`}
-$('#snd').addEventListener('click',()=>{muted=!muted;renderSnd();audio();SFX.chime(4)});
-function renderModes(){document.querySelectorAll('#modes button').forEach(b=>{const on=b.dataset.m===mode;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)})}
-$('#modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;try{localStorage.setItem('stend-mode',mode)}catch(err){}renderModes();audio();SFX.chime(mode==='dev'?6:2)});
+[[7,9,11,STAR_I,''],[93,9,10,BALLOON('#3a86ff'),''],[8,92,12,FISH('#ffd23f','#ff8c1a',0),' side'],[92,92,11,GIFT('#3ec46d','#ff4d6d'),' side'],[10,50,11,ACTS.garden.icon,' side'],[90,50,12,animal('bunny'),' side']].forEach(([x,y,w,svg,c],i)=>{const d=mk('div','hdeco'+c,null,`<div class="in" style="animation-delay:${-i*.7}s">${svg}</div>`);$('#home').prepend(d);d.style.cssText=`left:${x}%;top:${y}%;width:${w}vmin`});
+/* a card opens its act right away */
+function renderChips(){$('#chips').innerHTML=SCENES.map((s,k)=>`<button type="button" class="chip${k===sel?' sel':''}${won.has(s.id)?' won':''}" data-i="${k}" aria-label="${s.name}${won.has(s.id)?', пройдено':''}"><i style="background:${s.bg}">${s.icon}</i><b>${s.name}</b></button>`).join('')}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;sel=+b.dataset.i;renderChips();play()});
+function renderSnd(){
+  opt('#snd','<path d="M4 9h4l5-4v14l-5-4H4z" fill="#3b1d5e"/><path d="M17 8.5a5 5 0 0 1 0 7"/>','Звук',!muted);
+  opt('#mus','<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5" fill="#3b1d5e"/><circle cx="16.5" cy="16" r="2.5" fill="#3b1d5e"/>','Музыка',musicOn&&!muted);
+  opt('#voc','<path d="M4 5h16v11h-9l-4 4v-4H4z"/><path d="M8.500 10.500h.01M12 10.500h.01M15.500 10.500h.01" stroke-width="3"/>','Голос',voiceOn&&!muted);
+  $('#voc').style.display=SS?'':'none'}
+const saveSnd=()=>{store.set('sound',+!muted);store.set('music',+musicOn);store.set('voice',+voiceOn);renderSnd();audio();SFX.chime(4)};
+$('#snd').addEventListener('click',()=>{muted=!muted;saveSnd()});
+/* turning music or voice on also brings the sound back */
+$('#mus').addEventListener('click',()=>{if(muted){muted=false;musicOn=true}else musicOn=!musicOn;saveSnd()});
+$('#voc').addEventListener('click',()=>{if(muted){muted=false;voiceOn=true}else voiceOn=!voiceOn;saveSnd()});
+function renderModes(){document.querySelectorAll('#modes button').forEach(b=>{const on=b.dataset.m===mode;b.classList.toggle('sel',on);b.setAttribute('aria-pressed',on)});
+  $('#mnote').textContent=(mode==='dev'?'Нажимать, держать, тащить, искать, повторять.':'Только нажатия, для самых маленьких.')+' Чтобы выйти в меню, удерживайте домик в углу.'}
+$('#modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;store.set('mode',mode);renderModes();audio();SFX.chime(mode==='dev'?6:2)});
 /* the title: «Игрушка» plus the child's name, e.g. «Игрушка Айдимы» */
 let kid='';
 const fullName=()=>'Игрушка'+(kid?' '+kid:'');
 function renderName(){$('#ttl').textContent=fullName();document.title=fullName();document.querySelector('meta[name=apple-mobile-web-app-title]').content=fullName();$('#namebtn').setAttribute('aria-label',kid?'Изменить имя в названии':'Добавить имя в название')}
 function nameEdit(on){$('.ttl').hidden=on;$('#nameform').hidden=!on;if(on){$('#nameinp').value=kid;$('#nameinp').focus()}}
-function nameSave(){kid=$('#nameinp').value.replace(/\s+/g,' ').trim().slice(0,24);try{localStorage.setItem('stend-name',kid)}catch(err){}renderName();nameEdit(false);$('#nameinp').blur()}
+function nameSave(){kid=$('#nameinp').value.replace(/\s+/g,' ').trim().slice(0,24);store.set('name',kid);renderName();nameEdit(false);$('#nameinp').blur()}
 $('#namebtn').addEventListener('click',()=>{audio();nameEdit(true)});
 $('#nameform').addEventListener('submit',e=>{e.preventDefault();nameSave();audio();SFX.chime(5)});
-$('#play').addEventListener('click',()=>{if(!$('#nameform').hidden)nameSave();audio();SFX.chime(5);$('#fsnote').hidden=true;$('#home').classList.add('hide');started=true;document.body.classList.add('playing');G.style.display='block';gfly(innerWidth/2,innerHeight*.78,0);build(sel)});
+function play(){if(started)return;if(!$('#nameform').hidden)nameSave();audio();SFX.chime(5);$('#fsnote').hidden=true;$('#home').classList.add('hide');started=true;document.body.classList.add('playing');G.style.display='block';gfly(innerWidth/2,innerHeight*.78,0);awake();build(sel)}
+$('#play').addEventListener('click',play);
 
 /* for development and tests: index.html?act=sea&step=2&mode=dev&mute=1 opens a step right away */
 function start(){const q=new URLSearchParams(location.search);
-  mode=(q.get('mode')||store.get('mode'))==='simple'?'simple':'dev';kid=(store.get('name')||'').slice(0,24);muted=q.has('mute');
-  sel=Math.max(0,SCENES.findIndex(s=>s.id===q.get('act')));
+  mode=(q.get('mode')||store.get('mode'))==='simple'?'simple':'dev';kid=(store.get('name')||'').slice(0,24);muted=q.has('mute')||store.get('sound')==='0';musicOn=store.get('music')!=='0';voiceOn=store.get('voice')!=='0';
+  sel=Math.max(0,SCENES.findIndex(s=>s.id===(q.get('act')||store.get('last'))));
   renderChips();renderSnd();renderModes();renderFs();renderName();
-  if(q.has('act')){$('#play').click();const k=Math.min(stages.length-1,+q.get('step')||0);if(k>0){clearTimers();skipTo(k)}}}
+  if(q.has('act')){play();const k=Math.min(stages.length-1,+q.get('step')||0);if(k>0){clearTimers();skipTo(k)}}}
 start();
+/* works without the internet after the first visit */
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
