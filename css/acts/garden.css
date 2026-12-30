@@ -1,0 +1,17 @@
+/* garden */
+.garden .rays{transform-origin:50px 50px;animation:spin 26s linear infinite}
+.garden .rainbow path{stroke-dasharray:1 1.5;stroke-dashoffset:1.02;transition:stroke-dashoffset 1.4s ease-out}
+.garden .rainbow.on path{stroke-dashoffset:0}
+.garden .flower .in{animation:sway 4.5s ease-in-out infinite;animation-delay:var(--dl,0s);transform-origin:50% 100%}
+.garden .flower .k{transform-origin:50% 100%}
+.garden .bloom{transform:scale(0) rotate(-120deg);transform-origin:50px 55px;transition:transform .8s cubic-bezier(.34,1.56,.64,1)}
+.garden .on .bloom{transform:none}
+.garden .bud{transform-origin:50px 62px;transition:transform .3s,opacity .3s}
+.garden .on .bud{transform:scale(.2);opacity:0}
+.garden .mound{position:absolute;left:22%;width:56%;bottom:-4%;z-index:-1;pointer-events:none}
+.garden .mound svg{display:block;width:100%}
+.garden .sprout .k{transition:transform .12s linear}
+.garden .bfly .w{animation-duration:.3s}
+.garden .bfly.rest .w{animation-duration:.9s}
+.garden .can{position:absolute;left:0;top:0;pointer-events:none;transform-origin:97% 25%}
+.garden .can svg{display:block;width:100%}

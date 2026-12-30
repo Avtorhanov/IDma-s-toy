@@ -1,0 +1,14 @@
+/* party */
+.party .gift .k>svg{position:relative}
+.party .bunt{position:absolute;top:0;left:0;width:100%;height:14vmin;pointer-events:none}
+.party .table{position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(#f4c98f,#d99a5f);border-top:1.4vmin solid #ffe1b3;pointer-events:none}
+.party .candle::before{inset:-5vmin -3vmin -2vmin}
+.party .flame{transform-origin:15px 30px;transform:scale(0);transition:transform .45s cubic-bezier(.34,1.8,.6,1)}
+.party .on .flame{transform:none}
+.party .on .fl{transform-origin:15px 30px;animation:flick .35s ease-in-out infinite alternate}
+.party .on .gl{animation:halo 1.3s ease-in-out infinite}
+.party .gift .ani{left:16%;width:68%;bottom:34%;transform:translateY(45%) scale(.6);transition-delay:.2s}
+.party .gift.on .ani{transform:translateY(-50%)}
+.party .gift .lid{transform-box:fill-box;transform-origin:50% 50%;transition:none}
+.party .gift.on .lid{transform:none}
+.party .candle.out .flame{transform:scale(0)}

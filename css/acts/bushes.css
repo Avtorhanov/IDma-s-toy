@@ -1,0 +1,8 @@
+/* bushes */
+.bushes .bush .in{animation:rustle 5s ease-in-out infinite;animation-delay:var(--dl,0s);transform-origin:50% 100%}
+.bushes .bush .k>svg{position:relative}
+.bushes .peek{transform-origin:60px 62px;animation:blink 3.2s infinite}
+.bushes .on .peek{opacity:0}
+.bushes .fb .peek{opacity:0}
+.bushes .fb.pk .peek{opacity:1}
+.bushes .fb.on .peek{opacity:0}

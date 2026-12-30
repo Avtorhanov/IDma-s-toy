@@ -1,0 +1,10 @@
+/* night */
+.night .sb{fill:#686eb8;stroke:#686eb8;transition:fill .3s,stroke .3s}
+.night .on .sb{fill:#ffd34d;stroke:#ffc21a}
+.night .halo{opacity:0;transition:opacity .4s}
+.night .on .halo{animation:halo 1.8s ease-in-out infinite}
+.night .nstar .in{animation:float 3.4s ease-in-out infinite;animation-delay:var(--dl,0s)}
+.night .nstar.on .in{animation:pulse 1.6s ease-in-out infinite}
+.night .moon .in{animation:float 6s ease-in-out infinite}
+.night .z{font:900 13px Nunito,sans-serif;fill:#fff;opacity:0;animation:zz 2.4s ease-out infinite}
+.night .on .zz{display:none}
