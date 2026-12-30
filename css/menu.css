@@ -40,7 +40,7 @@
 #fsnote{max-width:34em;padding:10px 14px;border-radius:14px;background:#fff;font-size:14px;text-align:center;text-wrap:balance}
 #fsnote[hidden]{display:none}
 #fsnote a{color:#5b3cc4}
-@media (max-width:350px){.hdeco{display:none}.chip b{font-size:10px;letter-spacing:-.04em}.seg button{padding:0 11px;font-size:15px}}
+@media (max-width:350px){.hdeco{display:none}.chip{padding:3px 2px 0}.chip b{font-size:10px;letter-spacing:-.04em}.seg button{padding:0 11px;font-size:15px}}
 @media (orientation:portrait){.hdeco.side{display:none}}
 /* a phone on its side: title and play on the left, everything else on the right */
 @media (orientation:landscape) and (max-height:560px){

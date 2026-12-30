@@ -145,7 +145,7 @@ function scenery(el){
 /* where friends stand: feet at x%, y%; in portrait they make two rows */
 const SLOTS=[0,1,2,3,4,5].map(i=>[[8.5+i*16.4,i%2?98.5:96,16],[13+i*14.6,i%2?98.5:87.5,23]]);
 
-ACTS.balloons={id:'balloons',name:'Шарики',cheer:'Полетели!',tint:'#ff9cc6',bg:'linear-gradient(#ff9cc8,#ffc3cf 38%,#ffe9c0 72%)',
+ACTS.balloons={id:'balloons',name:'Шарики',cheer:'Ух ты!',tint:'#ff9cc6',bg:'linear-gradient(#ff9cc8,#ffc3cf 38%,#ffe9c0 72%)',
  icon:BALLOON('#ff4d6d'),
  /* a music-box waltz, one step per beat: 8 bars of 3 */
  music:{bpm:82,wave:'triangle',
