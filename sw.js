@@ -1,9 +1,10 @@
 /* Offline copy: fresh files from the network, the saved copy when there is no connection (or it is very slow). */
-const C='igrushka-3';
+const C='igrushka-4';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const c=await caches.open(C),html=await (await fetch('index.html',{cache:'no-cache'})).text();
   const list=[...html.matchAll(/(?:src|href)="((?!https?:|#|data:)[^"]+)"/g)].map(m=>m[1]);
   for(const name of ['moon','owl','fir0','fir1','fir2',...['star','house','cap'].flatMap(k=>[0,1,2,3,4].map(i=>k+i))])list.push('assets/night/'+name+'.webp');
+  for(const name of 'balloon0 balloon1 balloon2 balloon3 balloon4 balloon5 bud0 bud1 bud2 bud3 shell0 shell1 shell2 shell3 saturn mars earth venus jupiter wagon0 wagon1 wagon2 wheel gift0 gift1 tree0 tree1 mushroom apple hay mill fir penguin bunny sun snowman flower rocket train cow fish cake'.split(' '))list.push('assets/toys/'+name+'.webp');
   /* one missing picture must not cancel the whole offline copy */
   await Promise.allSettled([...new Set(['./','index.html','fonts/nunito-cyrillic-wght-normal.woff2','fonts/nunito-latin-wght-normal.woff2',...list])].map(u=>c.add(new Request(u,{cache:'no-cache'}))));
   self.skipWaiting()})()));

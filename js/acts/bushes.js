@@ -24,7 +24,7 @@ const PEEK=(y,hole)=>`<g class="peek">${hole?`<ellipse cx="60" cy="${y}" rx="22"
 const SH=`<ellipse cx="60" cy="87" rx="58" ry="5.5" fill="#1d5a1a" opacity=".2"/>`;
 const berry=(x,y,r=3.4)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#ff4d6d"/><circle cx="${x-r*.3}" cy="${y-r*.35}" r="${r*.3}" fill="#fff" opacity=".8"/>`;
 const daisy=(x,y,s=1,c='#fff')=>`<g transform="translate(${x} ${y}) scale(${s})">${[0,72,144,216,288].map(a=>`<ellipse cy="-3.4" rx="2.3" ry="3.4" fill="${c}" transform="rotate(${a})"/>`).join('')}<circle r="2.2" fill="#ffc21a"/></g>`;
-const shroom=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-3 0 Q-2 -8 -2.6 -10 H2.6 Q2 -8 3 0 Q0 1.6 -3 0Z" fill="#fff3e0"/><path d="M-9 -9 Q-8 -19 0 -19 Q8 -19 9 -9 Q0 -6 -9 -9Z" fill="#ff5346"/><circle cx="-3.4" cy="-13" r="1.6" fill="#fff"/><circle cx="3" cy="-15" r="1.4" fill="#fff"/><circle cx="4.6" cy="-10.6" r="1.2" fill="#fff"/></g>`;
+const shroom=(x,y,s)=>toyImage('mushroom',x-11*s,y-21*s,22*s);
 const blade=(b,tx,ty,w,c)=>`<path d="M${b-w} 88 Q${((b*1.5+tx*.5)/2-w*.7).toFixed(1)} ${((88+ty)/2).toFixed(1)} ${tx} ${ty} Q${((b*1.5+tx*.5)/2+w).toFixed(1)} ${((88+ty)/2+4).toFixed(1)} ${b+w} 88Z" fill="${c}"/>`;
 const HIDES={
  bush:{word:'Кустик',w:'#8fdc6f',top:-62,
@@ -43,7 +43,7 @@ const HIDES={
 const FOOD={
  carrot:`<svg viewBox="0 0 100 100"><g transform="rotate(32 50 50)"><path d="M50 30 C40 14 30 8 24 8 C28 16 34 26 46 32ZM50 30 C46 10 48 2 52 -3 C57 6 57 18 54 31ZM52 31 C60 16 70 9 77 10 C73 20 66 28 55 33Z" fill="#46b03c"/><path d="M50 27 C70 25 74 38 69 54 C65 70 58 90 50 104 C42 90 35 70 31 54 C26 38 30 25 50 27Z" fill="#ff8a1f"/><path d="M50 27 C70 25 74 38 69 54 C65 70 58 90 50 104 C60 76 62 44 50 27Z" fill="#e86d0b" opacity=".5"/><path d="M33 44 h14M66 56 h-12M38 68 h11M59 78 h-8" stroke="#d65f05" stroke-width="3" stroke-linecap="round"/><ellipse cx="39" cy="38" rx="4" ry="7" fill="#fff" opacity=".45" transform="rotate(20 39 38)"/></g></svg>`,
  honey:`<svg viewBox="0 0 100 100"><path d="M18 40 C6 62 14 92 34 96 H66 C86 92 94 62 82 40Z" fill="#e8823a"/><path d="M70 40 H82 C94 62 86 92 66 96 H56 C78 88 80 60 70 40Z" fill="#b95a1d" opacity=".5"/><rect x="13" y="22" width="74" height="20" rx="10" fill="#f59b4f"/><path d="M20 25 Q50 8 80 25 V38 Q80 52 74 52 Q68 52 68 42 Q66 36 62 42 V56 Q62 66 55 66 Q48 66 48 56 V42 Q44 35 40 42 Q40 50 34 50 Q28 50 28 40 Q20 38 20 30Z" fill="#ffc928"/><path d="M28 24 Q48 14 66 19" stroke="#fff3b0" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M50 73 l8 4.6 v9.2 l-8 4.6 l-8 -4.6 v-9.2Z" fill="#ffc928" stroke="#fff3b0" stroke-width="2.4" stroke-linejoin="round"/></svg>`,
- apple:`<svg viewBox="0 0 100 100"><path d="M50 30 C50 18 54 10 60 6" stroke="#7a4a26" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M56 22 C62 8 80 6 88 12 C82 26 68 30 56 22Z" fill="#54bb42"/><path d="M50 30 C62 20 92 24 92 54 C92 80 72 97 60 95 Q50 91 40 95 C28 97 8 80 8 54 C8 24 38 20 50 30Z" fill="#f5333f"/><path d="M78 31 C94 42 95 72 76 88 C68 95 62 96 58 94.500 C80 82 86 54 78 31Z" fill="#a90f2b" opacity=".4"/><ellipse cx="27" cy="46" rx="7" ry="13" fill="#fff" opacity=".55" transform="rotate(20 27 46)"/></svg>`
+ apple:toySVG('apple'),
 };
 
 /* ---------- the forest ---------- */
@@ -67,7 +67,7 @@ function woods(W,H,o){const r=rnd(o.seed),hz=o.hz*H,n=v=>v.toFixed(0);let far=''
   <g transform="translate(${px} ${n(y+20)})"><path d="M-84 36 Q0 -8 84 36 V50 Q0 8 -84 50Z" fill="#8a5a33"/><path d="M-78 -8 Q0 -46 78 -8 L84 36 Q0 -8 -84 36Z" fill="#d39a5e"/><g stroke="#a8713f" stroke-width="4">${[-54,-28,0,28,54].map(x=>`<path d="M${x} ${n(-28+x*x*.0048)} L${n(x*1.08)} ${n(14+x*x*.0044)}"/>`).join('')}</g><g stroke="#8a5a33" stroke-width="9" stroke-linecap="round" fill="none"><path d="M-84 36 V0M84 36 V0M0 13 V-24"/><path d="M-84 2 Q0 -42 84 2" stroke="#b97b45"/></g></g>
   ${bits}</svg>`}
 /* big trees that frame the scene; they stand on their base point */
-const TREE=`<svg viewBox="0 0 100 150"><ellipse cx="50" cy="147" rx="34" ry="5" fill="#1d5a1a" opacity=".2"/><path d="M40 70 H60 Q58 120 72 147 Q60 149 54 143 Q47 151 28 147 Q42 120 40 70Z" fill="#96613a"/><path d="M54 70 H60 Q58 120 72 147 Q62 149 56 145 Q58 110 54 70Z" fill="#6f4426" opacity=".5"/><path d="M50 96 Q70 92 84 82" stroke="#96613a" stroke-width="7" fill="none" stroke-linecap="round"/><g fill="#3d9c45"><circle cx="24" cy="58" r="22"/><circle cx="76" cy="56" r="22"/><circle cx="50" cy="66" r="24"/><circle cx="36" cy="32" r="25"/><circle cx="66" cy="32" r="24"/><circle cx="50" cy="22" r="20"/></g><g fill="#63c653"><circle cx="28" cy="50" r="14"/><circle cx="42" cy="26" r="17"/><circle cx="68" cy="30" r="14"/><circle cx="60" cy="56" r="13"/></g><g fill="#93de75"><circle cx="38" cy="18" r="7"/><circle cx="66" cy="23" r="5"/><circle cx="24" cy="44" r="5"/></g></svg>`;
+const TREE=i=>`<svg viewBox="0 0 100 150">${toyImage('tree'+i,-24,-10,148,167)}<path d="M48 94 Q70 99 90 91" stroke="#81422f" stroke-width="6" fill="none" stroke-linecap="round"/></svg>`;
 const OWL=`<svg viewBox="0 0 100 110"><path d="M22 30 L18 6 L42 20ZM78 30 L82 6 L58 20Z" fill="#8a5f46"/><path d="M50 12 C82 12 90 40 86 66 C82 94 66 104 50 104 C34 104 18 94 14 66 C10 40 18 12 50 12Z" fill="#a4745a"/><path d="M50 56 C70 56 72 72 68 86 C64 98 56 100 50 100 C44 100 36 98 32 86 C28 72 30 56 50 56Z" fill="#f3dcc0"/><path d="M40 74 q4 5 8 0M52 74 q4 5 8 0M46 85 q4 5 8 0" stroke="#c49a76" stroke-width="3" fill="none" stroke-linecap="round"/><g class="wl"><path d="M15 50 C4 66 8 86 24 92 C28 76 26 60 15 50Z" fill="#7d5340"/></g><g class="wr"><path d="M85 50 C96 66 92 86 76 92 C72 76 74 60 85 50Z" fill="#7d5340"/></g>${[33,67].map(x=>`<circle cx="${x}" cy="40" r="18" fill="#f3dcc0"/><g class="bl"><circle cx="${x}" cy="40" r="12.500" fill="#fff"/><g class="eye" data-m="5"><circle cx="${x}" cy="40" r="7" fill="#2b2140"/><circle cx="${x+2.4}" cy="37" r="2.4" fill="#fff"/></g></g>`).join('')}<path d="M44 48 H56 L50 60Z" fill="#ffb703" stroke="#ffb703" stroke-width="3" stroke-linejoin="round"/><path d="M38 104 v4M44 104 v4M56 104 v4M62 104 v4" stroke="#ffb703" stroke-width="4" stroke-linecap="round"/></svg>`;
 const SHROOMS=`<svg viewBox="0 0 60 50"><ellipse cx="30" cy="47" rx="26" ry="3" fill="#1d5a1a" opacity=".2"/>${shroom(23,46,2.1)}${shroom(47,47,1.25)}</svg>`;
 const NOTE=c=>`<svg viewBox="0 0 30 34"><path d="M10 27 V6 L26 3 V23" stroke="${c}" stroke-width="4" fill="none" stroke-linejoin="round"/><ellipse cx="7" cy="28" rx="6" ry="4.6" fill="${c}"/><ellipse cx="23" cy="24" rx="6" ry="4.600" fill="${c}"/></svg>`;
@@ -113,19 +113,24 @@ function popOut(h,x,y){const K=KIND[h._kind];wiggle(h._k,500);leaves(x,y,14,20);
 /* ---------- watch where the friend hides, then find it ---------- */
 function findStage(el,c){const L=mk('div','layer trav',SEL),bs=c.use.map(k=>el.hides[k]);SEL.insertBefore(L,el.hides[c.use[0]]);let r=0,ans=-1,t=null;
   const n=bs.length,PL=n===2?[[27,72,36],[73,72,36]]:[[17,67,33],[50,80,33],[83,67,33]],PP=n===2?[[27,68,45],[73,68,45]]:[[27,57,42],[73,63,42],[42,84,42]];
-  const st={kind:'find',miss:0,lock:true,selfHint:true,
+  const st={kind:'find',miss:0,
+    targetAt:i=>!st.lock&&i===r?bs[ans]:null,
+    targetIndex:e=>!st.lock&&e.target.closest('.hid')===bs[ans]?r:-1,lock:true,selfHint:true,
     begin(){tidy(el);Object.values(el.hides).forEach(h=>{h.classList.remove('pk','on')});
       later(()=>{let k=0;for(const n in el.hides)if(!bs.includes(el.hides[n]))away(el.hides[n],k++*70);bs.forEach((b,i)=>put(b,PL[i],PP[i],120+i*90))},150);
       later(round,1050)},
     down(e){const b=e.target.closest('.hid');if(!b||!bs.includes(b))return false;press(b._s);if(st.lock){if(b.classList.contains('on')){react(b._kind,b._ani.firstChild);SFX.giggle(KIND[b._kind].p)}else SFX.tick();return true}const [bx,by]=box(b._k);
       if(b===bs[ans]){st.lock=true;const K=popOut(b,bx,by);buzz(25);later(()=>say('Вот '+K.n+'!'),200);later(()=>{const [ax,ay]=box(b._ani,.5,.2);hearts(ax,ay,8);gCheer()},450);
-        r++;if(r>=c.rounds.length)later(stageDone,900);else later(()=>{if(ST!==st)return;b.classList.remove('on');SFX.rustle();later(round,200)},1500)}
+        r++;duo.progress(r);if(r>=c.rounds.length)later(stageDone,900);else later(()=>{if(ST!==st)return;b.classList.remove('on');SFX.rustle();later(round,200)},1500)}
       else{st.miss++;wiggle(b._k,500);leaves(bx,by,9,14);SFX.empty();later(()=>{if(ST===st)butterfly(bx,by-5*U())},120);later(()=>{const cb=bs[ans];if(ST===st&&cb&&!st.lock){wiggle(cb._k,700);SFX.rustle()}},800)}
       return true},
     gesture(){if(st.lock||ans<0)return null;const [x,y]=box(bs[ans]._k);return {t:'tap',x,y}},
     hint(){if(st.lock||ans<0)return;const b=bs[ans],[x,y]=box(b._k);wiggle(b._k,700);SFX.rustle();demoTap(x,y);gPoint(x,y)},
     end(){bs.forEach(b=>b.classList.remove('pk'));if(t){t.remove();t=null}later(()=>L.remove(),50)}};
-  function round(){if(ST!==st)return;st.lock=true;const kind=c.rounds[r],K=KIND[kind];let a;do{a=Math.floor(Math.random()*n)}while(a===ans);ans=a;
+  function round(){if(ST!==st)return;st.lock=true;const kind=c.rounds[r],K=KIND[kind];let a;
+    if(duo.connected()) a=(r+duo.seed())%n;
+    else do{a=Math.floor(Math.random()*n)}while(a===ans);
+    ans=a;
     const b=bs[ans];bs.forEach(b=>b.classList.remove('on','pk'));
     t=piece(L,'deco trv',critter(kind),[50,40,24],[50,37,32]);const t0=t;
     t.animate([{scale:'0'},{scale:'1.15',offset:.6},{scale:'1'}],{duration:380,easing:'ease-out'});SFX.boing(K.p);say(K.N,{soft:true});
@@ -191,7 +196,7 @@ ACTS.bushes={id:'bushes',name:'Прятки',cheer:'Браво!',tint:'#9fe2ff',
  build(el){
   mk('div','',el,woods(2200,1000,{id:'bwl',seed:77,hz:.4,t:1000,sy:478,px:1100,gap:90,n:70})+woods(1200,1600,{id:'bwp',seed:41,hz:.33,t:900,sy:600,px:600,gap:80,n:60}));
   [[7,80,30,24],[17,56,22,55]].forEach(([top,dur,w,o])=>{const c=mk('div','cloud',el,CLOUD);c.style.cssText=`top:${top}%;width:${w}vmin;animation-duration:${dur}s;animation-delay:${-dur*o/100}s`;el.insertBefore(c,el.firstChild)});
-  const tl0=piece(el,'deco tree',TREE,[6,60,34],[9,45,46]);piece(el,'deco tree',TREE,[95,57,31],[92,43,41]);
+  const tl0=piece(el,'deco tree',TREE(1),[6,60,34],[9,45,46]);piece(el,'deco tree',TREE(0),[95,57,31],[92,43,41]);
   const owl=piece(tl0._k,'toy actor owl',OWL,'left:74%;top:42%;width:36%');owl._toy=()=>{hop(owl._k,0,'-22%');hoot();say('Сова',{soft:true});owl.classList.add('flapit');later(()=>owl.classList.remove('flapit'),900)};
   el.extra=[[[18,93,15],[13,93,18]],[[67,93,14],[91,96,12]]].map(([l,p],i)=>{const m=piece(el,'toy actor',SHROOMS,l,p);m._toy=(x,y)=>{jelly(m._s);SFX.boing(1.5+i*.3);burst(x,y,{n:8,r:10,colors:['#ff5346','#fff','#ffd0c8'],shapes:['dot'],size:1.8});say('Грибок',{soft:true})};return m});
   el.bare=()=>el.extra.forEach((m,i)=>away(m,i*80));

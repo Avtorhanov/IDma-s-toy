@@ -1,4 +1,5 @@
-// Optional server for the two-player night level. No accounts or persistent data.
+// Optional server for the two-player simple mode. No accounts or persistent data.
+import './js/rules.js';
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {randomBytes} from 'node:crypto';
@@ -29,9 +30,10 @@ function sync(req,res){
     if(!msg||typeof msg!=='object')return send(400);
     const {create,room,player,step,target,leave}=msg;
     if(create){
+      if(typeof msg.act!=='string'||!Object.hasOwn(duoRules,msg.act))return send(400);
       if(rooms.size>=500)return send(503);
       const id=token();
-      rooms.set(id,{round:1,version:0,waiting:new Map(),events:[],players:new Map(),last:Date.now()});
+      rooms.set(id,{act:msg.act,round:1,version:0,waiting:new Map(),events:[],players:new Map(),last:Date.now()});
       return send(201,{room:id});
     }
     const r=rooms.get(room);
@@ -44,21 +46,32 @@ function sync(req,res){
     const joined=!r.players.has(player);
     r.players.set(player,now);
     if(joined)changed(r);
-    if(msg.replay&&msg.round===r.round&&r.events.length===15){
+    const counts=duoRules[r.act];
+    if(msg.replay&&msg.round===r.round&&r.events.length===counts.reduce((a,b)=>a+b)){
+      if(msg.next){
+        const ids=Object.keys(duoRules);
+        r.act=ids[(ids.indexOf(r.act)+1)%ids.length];
+      }
       r.round++;
       r.events=[];
       changed(r);
     }
     r.last=now;
-    // Each of the three steps has five unique targets. Reject stale taps.
-    if(msg.round===r.round&&Number.isInteger(target)&&target>=0&&target<5&&step<3&&
-       step===Math.floor(r.events.length/5)&&!r.events.slice(step*5).includes(target)){
-      r.events.push(target);
-      changed(r);
+    if(msg.round===r.round&&Number.isInteger(step)&&step>=0&&step<counts.length&&
+       Number.isInteger(target)&&target>=0&&target<counts[step]){
+      const offset=counts.slice(0,step).reduce((a,b)=>a+b,0);
+      const hits=r.events.slice(offset);
+      // A balloon needs three successive taps. Hiding places open in order.
+      const allowed=r.act==='balloons'&&step===2 ? target%3===0||hits.includes(target-1)
+        : r.act==='bushes'&&step===1 ? target===hits.length : true;
+      if(allowed&&r.events.length>=offset&&hits.length<counts[step]&&!hits.includes(target)){
+        r.events.push(target);
+        changed(r);
+      }
     }
     const respond=()=>{
       cleanup();
-      send(200,{round:r.round,version:r.version,events:r.events,online:r.players.size});
+      send(200,{act:r.act,round:r.round,version:r.version,events:r.events,online:r.players.size});
     };
     let timer;
     function cleanup(){
@@ -74,7 +87,7 @@ function sync(req,res){
 }
 createServer(async(req,res)=>{
   const path=req.url.split('?')[0];
-  if(path==='/api/night')return sync(req,res);
+  if(path==='/api/room')return sync(req,res);
   const file=path==='/'?'/index.html':path;
   const type=types[file.split('.').pop()];
   if(req.method==='GET'&&type&&/^\/(?:(?:js|css|fonts|assets)(?:\/[\w-]+)*\/)?[\w-]+\.\w+$/.test(file)){

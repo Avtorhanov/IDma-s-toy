@@ -76,15 +76,6 @@ function flap(o,n=1){for(let k=0;k<n;k++)hopS(o._s,k*560,'-16%')}
 function peek(h,keep){if(keep)h._keep=true;h.classList.add('on');clearTimeout(h._off);if(!h._keep)h._off=later(()=>{if(!h._keep)h.classList.remove('on')},2800)}
 const win=h=>box(h._k,.5,.66);
 
-// Separate flight paths in normalized coordinates for differently sized screens.
-function flight(i){
-  const [x,y]=[[.18,.34],[.32,.56],[.49,.28],[.65,.53],[.81,.39]][i];
-  return Array.from({length:73},(_,j)=>{
-    const t=j*Math.PI/36+i*1.6;
-    return [x+.088*Math.sin(2*t),y+.104*Math.cos(3*t),8*Math.sin(t)];
-  });
-}
-
 /* ---------- a caught star flies to the moon and stays there ---------- */
 const catchStar=el=>(d,x,y,i)=>{const c=COL[d._i%5];burst(x,y,{colors:[c[0],c[1],'#fff'],shapes:['star','dot'],n:18,r:20});ring(x,y,c[0],20);SFX.chime(i+3);numPop(x,y-11*U(),i+1);say(NUM[i],{soft:true});
   const [mx,my]=box(el.moon._k),s=d._s,t=d.querySelector('.tail');if(t)t.style.opacity=0;
@@ -99,7 +90,7 @@ function skyPicture(el,ix,done){const P=PIX[ix],n=P.pts.length,p=piece(el,'cst d
   const pts=()=>{const r=p._k.getBoundingClientRect();return P.pts.map(([x,y])=>[r.left+r.width*x/100,r.top+r.height*y/100])};
   show();nx.setAttribute('d',D(P.pts));
   const T0=traceStage({R:10,pts,
-    onReach(i,x,y){got=i+1;nightUI.progress(ix+(got===n?1:0));show();SFX.chime(i+(ix?1:2));burst(x,y,{colors:GOLD,shapes:['star','dot'],n:12,r:14});ring(x,y,'#ffe27a',18);const d=dots[i%(n-1)];if(d)d.animate([{transform:'scale(1)'},{transform:'scale(1.9) rotate(70deg)',offset:.4},{transform:'scale(1) rotate(144deg)'}],{duration:600,easing:'ease-out'})},
+    onReach(i,x,y){got=i+1;duo.progress(ix+(got===n?1:0));show();SFX.chime(i+(ix?1:2));burst(x,y,{colors:GOLD,shapes:['star','dot'],n:12,r:14});ring(x,y,'#ffe27a',18);const d=dots[i%(n-1)];if(d)d.animate([{transform:'scale(1)'},{transform:'scale(1.9) rotate(70deg)',offset:.4},{transform:'scale(1) rotate(144deg)'}],{duration:600,easing:'ease-out'})},
     onLine(a,f){const L=P.pts.slice(0,a.length);nx.setAttribute('d',D(P.pts.slice(Math.max(0,L.length-1))));
       if(f&&L.length&&L.length<n){const r=p._k.getBoundingClientRect();L.push([(f[0]-r.left)/r.width*100,(f[1]-r.top)/r.height*100])}ln.forEach(l=>l.setAttribute('d',D(L)))},
     /* busy keeps traceStage from closing the step: the picture has to come alive first */
@@ -134,7 +125,7 @@ function windowStage(el){el.classList.add('town');const L=[];el.houses.forEach((
     ()=>{hop(h.querySelector('.who'),0,'-16%');MEW[i]();say(HOUSES[i].n,{soft:true})},L)});return tapStage(L)}
 
 let tapN=0,tapT=0,tx=0,ty=0;
-ACTS.night={id:'night',progress:n=>nightUI.progress(n),name:'Звёздочки',cheer:'Ура!',tint:'#262d80',bg:'radial-gradient(ellipse at 98% 63%,#ff90d569,transparent 46%),radial-gradient(ellipse at 2% 48%,#2578dba6,transparent 51%),linear-gradient(#121244,#242576 31%,#5554bc 58%,#e997d4 79%,#ffc3ac)',
+ACTS.night={id:'night',name:'Звёздочки',cheer:'Ура!',tint:'#262d80',bg:'radial-gradient(ellipse at 98% 63%,#ff90d569,transparent 46%),radial-gradient(ellipse at 2% 48%,#2578dba6,transparent 51%),linear-gradient(#121244,#242576 31%,#5554bc 58%,#e997d4 79%,#ffc3ac)',
  guide:`<svg viewBox="0 0 100 100"><g fill="#e7edff"><ellipse cx="19" cy="36" rx="19" ry="10" transform="rotate(32 19 36)"/><ellipse cx="81" cy="36" rx="19" ry="10" transform="rotate(-32 81 36)"/></g>${model('star1',0,1)}${face(50,53,28,'#582041',false)}</svg>`,
  icon:`<svg viewBox="0 0 100 100"><path d="${starPath(50,54,44,20)}" fill="#ffd34d" stroke="#ffc21a" stroke-width="8" stroke-linejoin="round"/></svg>`,
  /* a lullaby: a two-bar question (C, Am) and a two-bar answer (F, G-C) */
@@ -162,7 +153,10 @@ ACTS.night={id:'night',progress:n=>nightUI.progress(n),name:'Звёздочки'
   const pos=[[[14,35],[23,28]],[[31,56],[71,39]],[[47,32],[29,48]],[[64,50],[75,59]],[[84,56],[42,64]]];
   el.stars=[];
   pos.forEach(([L,P],i)=>{const c=COL[i],p=piece(el,'nstar actor',STAR(i),[...L,22],[...P,31]);p.style.setProperty('--dl',(-i*.7)+'s');p._c=c;el.stars.push(p);
-   T(p,[.5,.56],(x,y,n,t)=>{t.k.animate([{transform:'scale(1) rotate(0)'},{transform:'scale(.8,.7) rotate(0)',offset:.12},{transform:'scale(1.5) rotate(180deg)',offset:.45},{transform:'scale(.9) rotate(340deg)',offset:.75},{transform:'scale(1) rotate(360deg)'}],{duration:950,easing:'ease-out'});burst(x,y,{colors:[c[0],c[1],'#fff'],shapes:['star','star','dot'],n:26,r:25});ring(x,y,c[0],24);ring(x,y,'#fff',18,700,140);SFX.chime(n);numPop(x,y-12*U(),n+1);say(NUM[n],{soft:true});flap(el.owl);later(()=>wink(p),1300)},
+   T(p,[.5,.56],(x,y,n,t)=>{t.k.animate([{transform:'scale(1) rotate(0)'},{transform:'scale(.8,.7) rotate(0)',offset:.12},{transform:'scale(1.5) rotate(180deg)',offset:.45},{transform:'scale(.9) rotate(340deg)',offset:.75},{transform:'scale(1) rotate(360deg)'}],{duration:950,easing:'ease-out'});burst(x,y,{colors:[c[0],c[1],'#fff'],shapes:['star','star','dot'],n:26,r:25});ring(x,y,c[0],24);ring(x,y,'#fff',18,700,140);SFX.chime(n);numPop(x,y-12*U(),n+1);say(NUM[n],{soft:true});flap(el.owl);later(()=>wink(p),1300);
+     // A sleeping neighbour answers each star.
+     const home=el.houses[i],[hx,hy]=win(home);
+     fly(x,y,hx,hy,c[0],()=>{if(stageIx===0)peek(home)},850)},
     (x,y,t)=>{spinK(t.k);burst(x,y,{colors:[c[0],'#fff'],shapes:['star'],n:10,r:15});SFX.chime(Math.floor(R(0,10)));say(c[2],{soft:true})})});
  },
  /* the sky: a new little star, joined to the last one by a thin line; the ground: fireflies */
@@ -173,7 +167,7 @@ ACTS.night={id:'night',progress:n=>nightUI.progress(n),name:'Звёздочки'
   if(now-tapT<4000){const d=Math.hypot(x-tx,y-ty);if(d>s&&d<70*U()){const l=mk('i','pt night-ln',fx);l.style.cssText=`left:${tx}px;top:${ty-.25*U()}px;width:${d}px;height:${.5*U()}px`;const a=Math.atan2(y-ty,x-tx);l.animate([{transform:`rotate(${a}rad) scaleX(0)`,opacity:.9},{transform:`rotate(${a}rad) scaleX(1)`,opacity:.9,offset:.2},{transform:`rotate(${a}rad) scaleX(1)`,opacity:0}],{duration:2200,easing:'ease-out'}).onfinish=()=>l.remove()}else tapN=0}else tapN=0;
   tapT=now;tx=x;ty=y;ring(x,y,c,9,500);burst(x,y,{colors:[c,'#fff'],shapes:['dot'],n:5,r:8,size:1.4,d:600});SFX.chime(tapN%10);tapN++;if(tapN%5===0){comet();SFX.whoosh()}},
  g:[[27,18],[47,18]],
- simple:[el=>{el.classList.add('dim');return catchStage({n:5,flight:nightUI.connected()?flight:null,svg:FALL,size:[17,22],speed:19,area:[.1,.17,.9,.7],onCatch:catchStar(el)})},
+ simple:[el=>{el.classList.add('dim');return catchStage({n:5,svg:FALL,size:[17,22],speed:19,area:[.1,.17,.9,.7],onCatch:catchStar(el)})},
   el=>{el.classList.remove('dim');return windowStage(el)}],
  dev:[el=>{el.classList.add('winky');return orderStage({list:el.stars,count:6,f:[.5,.56],
    onActive:p=>{const [x,y]=box(p._k,.5,.56);wink(p);later(()=>wink(p),1100);ring(x,y,'#fff',22,900);ring(x,y,p._c[0],22,900,300);SFX.sparkle()},

@@ -111,7 +111,9 @@ function growStage(el){const L=mk('div','layer',SEL),S=[.58,.78,1,1.16],cs=['#ff
   function bang(b){const [x,y]=at(b);b.style.visibility='hidden';pop(x,y,b._c,27);rain(22);say('Бах!');buzz(35);[b._i*2,b._i*2+1].forEach((k,j)=>{const f=el.friends[k];if(f)later(()=>{f.classList.add('hatted');joy(f,5);SFX.chime(k+2)},450+j*260)});
     if(++done===list.length)later(stageDone,900)}
   return{kind:'grow',miss:0,
-    down(e){const b=e.target.closest('.grow');if(!b||!list.includes(b))return false;if(b._n>=3)return true;b._n++;b.style.setProperty('--s',S[b._n]);const [x,y]=at(b);SFX.air();tone(260*(1+b._n*.3),{f2:420*(1+b._n*.4),d:.28,v:.14,type:'triangle'});ring(x,y,'#fff',12+b._n*5,500);buzz(15);
+    targetAt:i=>list[Math.floor(i/3)],
+    targetIndex(e){const b=e.target.closest('.grow');return list.includes(b)&&b._n<3?b._i*3+b._n:-1},
+    down(e){const b=e.target.closest('.grow');if(!b||!list.includes(b))return false;if(b._n>=3)return true;b._n++;duo.progress(list.reduce((sum,q)=>sum+q._n,0));b.style.setProperty('--s',S[b._n]);const [x,y]=at(b);SFX.air();tone(260*(1+b._n*.3),{f2:420*(1+b._n*.4),d:.28,v:.14,type:'triangle'});ring(x,y,'#fff',12+b._n*5,500);buzz(15);
       if(b._n<3){jelly(b._s);gHop();say(b._n===1?'Больше!':'Ещё больше!',{soft:true});burst(x,y,{colors:[b._c,'#fff'],shapes:['dot'],n:6,r:10+b._n*4,size:1.8,d:600})}else{b._s.animate([{transform:'rotate(0)'},{transform:'rotate(-5deg)'},{transform:'rotate(5deg)'},{transform:'rotate(-5deg)'},{transform:'rotate(5deg)'}],{duration:380});later(()=>bang(b),380)}return true},
     gesture(){const b=left().sort((a,b)=>b._n-a._n)[0];if(!b)return null;const [x,y]=at(b);return {t:'tap',x,y}},
     end(){L.remove()}}}

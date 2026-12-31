@@ -1,0 +1,4 @@
+art/__pycache__/
+art/*.blend[0-9]*
+art/atlas.png
+art/toys.png

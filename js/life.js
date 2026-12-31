@@ -25,7 +25,7 @@ const GT=(x,y)=>{const w=G.offsetWidth||60;return `translate(${(x-w/2).toFixed(1
 function gpos(){const r=G.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}
 function gfly(x,y,dur=850){const [cx,cy]=gA?gpos():[gx,gy];if(gA){gA.cancel();gA=null}G.style.transform=GT(x,y);gx=x;gy=y;if(dur<=0)return;
   gA=G.animate(EZ([{transform:GT(cx,cy)},{transform:GT((cx+x)/2,Math.min(cy,y)-7*U())},{transform:GT(x,y)}]),{duration:dur});gA.onfinish=()=>{gA=null}}
-function ghomeXY(){const g=(SC&&SC.g)||[[30,15],[50,14]],v=g[portrait?1:0];return [v[0]*innerWidth/100,v[1]*innerHeight/100]}
+function ghomeXY(){const g=(SC&&SC.g)||[[30,15],[50,14]],v=g[portrait?1:0];return [v[0]*innerWidth/100,Math.max(v[1]*innerHeight/100,$('#nightHud').getBoundingClientRect().bottom+G.offsetHeight*.47)]}
 function ghome(d=900){clearTimeout(gRet);const [x,y]=ghomeXY();gfly(x,y,d)}
 function gHop(h='-25%'){hop(GK,0,h)}
 function gSpin(){GK.animate([{transform:'rotate(0) scale(1)'},{transform:'rotate(200deg) scale(1.25)',offset:.5},{transform:'rotate(360deg) scale(1)'}],{duration:900,easing:'ease-in-out'})}

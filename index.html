@@ -26,6 +26,7 @@
 <link rel="stylesheet" href="css/acts/winter.css">
 <link rel="stylesheet" href="css/acts/space.css">
 <link rel="stylesheet" href="css/acts/party.css">
+<link rel="stylesheet" href="css/play.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="pg" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fbeaff"/><stop offset="1" stop-color="#d4bdf0"/></radialGradient></defs></svg>
@@ -38,9 +39,10 @@
     <svg viewBox="0 0 32 28" fill="currentColor"><circle cx="11" cy="8" r="5"/><circle cx="23" cy="9" r="4"/><path d="M1 22a10 8 0 0 1 20 0q0 3-3 3H4q-3 0-3-3M20 15q10-2 11 7 0 2-2 2h-6q1-5-3-9"/></svg><span>Вдвоём</span>
   </button>
   <dialog id="invite">
-    <h2>Звёздочки вдвоём</h2>
+    <h2>Игра вдвоём</h2>
     <p id="duoNote" role="status"></p>
     <input id="roomLink" aria-label="Ссылка на игру" readonly hidden>
+    <button id="together">На одном экране</button>
     <button id="duoAction"></button>
     <button id="duoClose">Закрыть</button>
   </dialog>
@@ -48,6 +50,7 @@
   <div id="sub"></div>
   <button id="homebtn" class="cbtn" aria-label="В меню: удерживайте секунду"><svg viewBox="0 0 48 48"><circle class="rg" cx="24" cy="24" r="22" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" transform="rotate(-90 24 24)"/><path d="M14 23 L24 14 L34 23 V34 H27 V27 H21 V34 H14Z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></button>
   <div id="dots"></div>
+  <button id="advance" hidden>Дальше <svg viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <button id="replay" aria-label="Ещё раз"><svg viewBox="0 0 100 100"><path d="M78 50 A28 28 0 1 1 64 25.8" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M56 12 L80 24 L58 40Z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/></svg></button>
 </div>
 <div id="guide"><div class="gin"><div class="gk"></div></div></div>
@@ -89,6 +92,7 @@
 <script src="js/acts/winter.js"></script>
 <script src="js/acts/space.js"></script>
 <script src="js/acts/party.js"></script>
+<script src="js/rules.js"></script>
 <script src="js/engine.js"></script>
 <script src="js/duo.js"></script>
 <script src="js/menu.js"></script>

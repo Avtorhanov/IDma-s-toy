@@ -107,37 +107,8 @@ body.starry #guide{filter:drop-shadow(0 0 1.3vmin #fff7b77a)}
 .night .layer{z-index:4}
 .night.town .house:not(.on) svg{filter:drop-shadow(0 0 .7vmin #fff6ca)}
 .night .house.on .k{filter:drop-shadow(0 0 1vmin #ffc658)}
-#nightHud,#duo,body.playing.starry :is(#dots,#sub){display:none}
-body.playing.starry #nightHud{display:block;position:absolute;text-align:center;left:50%;transform:translateX(-50%);top:calc(3.2vmin + env(safe-area-inset-top));white-space:nowrap}
-#nightGoal{font-size:clamp(20px,4.35vmin,54px);line-height:1.13;font-weight:1000;text-shadow:0 .09em .04em #110e44;letter-spacing:-.02em}
-#nightCount{display:flex;justify-content:center;gap:.8vmin;margin-top:1.2vmin}
-#nightCount svg{width:clamp(16px,2.9vmin,36px);overflow:visible;fill:#534e9e;stroke:#9b9be0;stroke-width:6;stroke-linejoin:round}
-#nightCount .lit{fill:#ffcd38;stroke:#fff1a7;filter:drop-shadow(0 0 5px #ffb52688)}
-body.starry .cbtn,#duo{border:1.5px solid #ffffff44;box-shadow:inset 0 2px 2px #ffffff18,0 4px 0 #100d412e;background:#666ec35c;cursor:pointer;top:calc(2.8vmin + env(safe-area-inset-top));height:clamp(42px,6.6vmin,66px)}
-body.starry .cbtn{width:clamp(42px,6.6vmin,66px)}
-body.starry .cbtn svg{width:90%;height:90%}
-body.starry #homebtn{left:calc(3vmin + env(safe-area-inset-left))}
-body.starry #fsbtn{right:calc(3vmin + env(safe-area-inset-right))}
-html[data-rooms] body.starry.playing #duo{position:absolute;display:flex;align-items:center;gap:.55em;right:calc(3vmin + env(safe-area-inset-right));padding:0 1em;border-radius:99px;font-size:clamp(15px,2.3vmin,24px)}
-html[data-rooms] body.fsok.starry.playing #duo{right:calc(4.5vmin + clamp(42px,6.6vmin,66px) + env(safe-area-inset-right))}
-#duo svg{width:1.45em}
-#duo.active{background:#157d79}
-#duo.offline{background:#98426e}
-#invite{pointer-events:auto;border:2px solid #ffffff42;max-width:min(400px,90vw);border-radius:28px;color:white;background:#312967;padding:24px;text-align:center;overflow:auto;touch-action:pan-y}
-#invite::backdrop{background:#100d3d9c}
-#invite h2{margin:0}
-#invite input{width:100%;padding:12px;border:0;border-radius:12px;user-select:text;touch-action:auto}
-#invite button{cursor:pointer;padding:11px 16px;border:0;border-radius:24px;margin:12px 3px 0;background:#ffffff24}
-#invite #duoAction{color:#40204f;background:#ffcf54}
-@media (max-aspect-ratio:6/5),(max-width:720px){
-  html[data-rooms] body.starry.playing #duo{width:clamp(42px,6.6vmin,66px);justify-content:center;padding:0}
-  #duo span{display:none}
-  #nightGoal{font-size:5.1vmin}
-  .night .nstar{width:calc(var(--w)*.88)}
-}
+@media (max-aspect-ratio:6/5),(max-width:720px){.night .nstar{width:calc(var(--w)*.88)}}
 @media (orientation:portrait){
-  body.starry.playing #fsbtn{top:auto;bottom:calc(3vmin + env(safe-area-inset-bottom))}
-  html[data-rooms] body.fsok.starry.playing #duo{right:calc(3vmin + env(safe-area-inset-right))}
   .night .ridge{height:28%}
   .night .far{height:22%}
   .night .near{height:12%}

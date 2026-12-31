@@ -1,0 +1,139 @@
+#nightHud,#duo,body.playing.starry :is(#dots,#sub){display:none}
+body.playing.starry #nightHud{display:block;position:absolute;text-align:center;left:50%;transform:translateX(-50%);top:calc(3.2vmin + env(safe-area-inset-top));white-space:nowrap}
+#nightGoal{font-size:clamp(20px,4.35vmin,54px);line-height:1.13;font-weight:1000;text-shadow:0 .09em .04em #110e44;letter-spacing:-.02em}
+#nightCount{display:flex;justify-content:center;gap:.8vmin;margin-top:1.2vmin}
+#nightCount svg{width:clamp(16px,2.9vmin,36px);overflow:visible;fill:#534e9e;stroke:#9b9be0;stroke-width:6;stroke-linejoin:round}
+#nightCount .lit{fill:#ffcd38;stroke:#fff1a7;filter:drop-shadow(0 0 5px #ffb52688)}
+body.starry .cbtn,#duo{border:1.5px solid #ffffff44;box-shadow:inset 0 2px 2px #ffffff18,0 4px 0 #100d412e;background:#666ec35c;cursor:pointer;top:calc(2.8vmin + env(safe-area-inset-top));height:clamp(42px,6.6vmin,66px)}
+body.starry .cbtn{width:clamp(42px,6.6vmin,66px)}
+body.starry .cbtn svg{width:90%;height:90%}
+body.starry #homebtn{left:calc(3vmin + env(safe-area-inset-left))}
+body.starry #fsbtn{right:calc(3vmin + env(safe-area-inset-right))}
+body.starry.playing #duo{position:absolute;display:flex;align-items:center;gap:.55em;right:calc(3vmin + env(safe-area-inset-right));padding:0 1em;border-radius:99px;font-size:clamp(15px,2.3vmin,24px)}
+body.fsok.starry.playing #duo{right:calc(4.5vmin + clamp(42px,6.6vmin,66px) + env(safe-area-inset-right))}
+#duo svg{width:1.45em}
+#duo.active{background:#157d79}
+#duo.offline{background:#98426e}
+#invite{pointer-events:auto;border:2px solid #ffffff42;max-width:min(400px,90vw);border-radius:28px;color:white;background:#312967;padding:24px;text-align:center;overflow:auto;touch-action:pan-y}
+#invite::backdrop{background:#100d3d9c}
+#invite h2{margin:0}
+#invite input{width:100%;padding:12px;border:0;border-radius:12px;user-select:text;touch-action:auto}
+#invite button{cursor:pointer;padding:11px 16px;border:0;border-radius:24px;margin:12px 3px 0;background:#ffffff24}
+#invite #duoAction{color:#40204f;background:#ffcf54}
+@media (max-aspect-ratio:6/5),(max-width:720px){
+  body.starry.playing #duo{width:clamp(42px,6.6vmin,66px);justify-content:center;padding:0}
+  #duo span{display:none}
+  #nightGoal{font-size:5.1vmin}
+
+}
+@media (orientation:portrait){
+  body.starry.playing #fsbtn{top:auto;bottom:calc(3vmin + env(safe-area-inset-bottom))}
+  body.fsok.starry.playing #duo{right:calc(3vmin + env(safe-area-inset-right))}
+}
+/* The top edge remains clear for play targets, even on a narrow phone. */
+#nightHud{max-width:54vw}
+#nightGoal{white-space:normal;text-wrap:balance}
+#nightGoal.long{font-size:clamp(15px,3.2vmin,38px)}
+body.starry:not([data-act=night]) #nightHud{
+  top:calc(1.7vmin + env(safe-area-inset-top));
+  padding:.9vmin 2.4vmin 1.1vmin;
+  background:linear-gradient(160deg,#2c285dce,#383271c2);
+  border:1px solid #fff5;border-radius:3vmin;
+  box-shadow:inset 0 2px #ffffff18,0 .5vmin 1.6vmin #20154721
+}
+body.starry:not([data-act=night]) #nightGoal{font-size:clamp(16px,3.2vmin,39px);line-height:1.02}
+body.starry:not([data-act=night]) #nightGoal.long{font-size:clamp(14px,2.7vmin,32px)}
+body.starry:not([data-act=night]) #nightCount{margin-top:.62vmin}
+body.starry:not([data-act=night]) #nightCount svg{width:clamp(12px,2.1vmin,26px)}
+body.starry .cbtn,body.starry #duo{background-color:#2d275ead}
+#nightCount svg:not(.lit){fill:#ffffff19;stroke:#e6e2fcaa}
+#nightCount .lit.pink{fill:#ff749d;stroke:#ffd5da}
+#nightCount .lit.blue{fill:#47cfff;stroke:#b7f4ff}
+body.starry #duo.active{background-color:#067d70}
+body.starry #duo.offline{background-color:#a83066}
+body.starry #duo.pink{background-color:#bd3969;--avatar:url(../assets/toys/bunny.webp)}
+body.starry #duo.blue{background-color:#2262ac;--avatar:url(../assets/toys/penguin.webp)}
+#duo:is(.pink,.blue) svg{display:none}
+#duo:is(.pink,.blue)::before{content:'';width:1.92em;height:1.92em;background:var(--avatar) center/contain no-repeat}
+#invite #together{background:#75ead9;color:#26224c}
+#invite button:disabled{opacity:.6}
+#invite button[hidden]{display:none}
+@media (orientation:landscape) and (max-height:520px){
+  body.starry.playing #duo{width:42px;padding:0;justify-content:center}
+  #duo span{display:none}
+}
+@media (orientation:portrait){
+  #nightHud{max-width:61vw;width:max-content}
+  body.starry:not([data-act=night]) #nightGoal{font-size:clamp(15px,4.2vw,28px)}
+  body.starry:not([data-act=night]) #nightGoal.long{font-size:clamp(14px,3.6vw,24px)}
+  body.starry:not([data-act=night]) #nightHud{padding:1.6vmin 2.4vmin}
+}
+@media (hover:hover){#duo:hover,body.starry .cbtn:hover{background-color:#382e73}}
+/* Soft contact shadows and light for each theatre */
+.scene:not(.night) .p:is(.t,.toy,.actor)>.in>.sq>.k>svg,
+.scene:not(.night) .cat .k>svg{filter:drop-shadow(.14vmin .66vmin .44vmin #2b154033)}
+.scene:not(.night)::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 35%,transparent 55%,#27124f22 110%)
+}
+.garden .flower .bud,.garden .bloom{filter:drop-shadow(0 3px 1.6px #164c283a)}
+.garden .lawn{filter:saturate(.91)}
+.balloons .bal .k>svg{filter:drop-shadow(0 1.3vmin .89vmin #8b224236)!important}
+.balloons .wheel,.balloons .tent{filter:drop-shadow(0 .6vmin .8vmin #a4424233)}
+.bushes .tree .in{filter:drop-shadow(.6vmin .89vmin .7vmin #103c2b43)}
+.bushes .hid .peek{filter:drop-shadow(0 1px 3px #28143555)}
+.farm .barn,.farm .mill{filter:drop-shadow(.55vmin .75vmin .5vmin #86353438)}
+.sea .lc{filter:drop-shadow(0 .3vmin .4vmin #53164e45)}
+.sea .lo,.sea .pearl{filter:drop-shadow(0 0 4px #fff3b6)}
+.train .eng,.train .wag{filter:drop-shadow(0 .64vmin .39vmin #601d344a)}
+.winter .far{filter:saturate(.8);opacity:.72}
+.space .shade{opacity:.15}
+.space .pl .in{filter:drop-shadow(0 0 1.4vmin #bcaffe5c)}
+.space .pl.on .in{filter:drop-shadow(0 0 1.8vmin #f9e3f9aa)}
+.party .cake,.party .guest{filter:drop-shadow(.2vmin .7vmin .55vmin #310e5354)}
+.party .candle.on .flame{filter:drop-shadow(0 0 5px #fff476)}
+/* Floating toy shelf */
+#home{
+  background:
+  radial-gradient(ellipse at 16% 85%,#ff91c985,transparent 52%),
+  radial-gradient(ellipse at 80% 6%,#6ba8ff,transparent 62%),
+  linear-gradient(160deg,#312675,#7060ce 46%,#443490)
+}
+#home::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.57;
+  background:radial-gradient(circle,#fff 1px,transparent 2px) 25px 0 / 133px 151px,
+  radial-gradient(circle,#f9ebff 1px,transparent 2.5px) 0 0/ 211px 177px}
+#home h1{text-shadow:0 .06em #8062dc,0 .12em #41348c,0 .2em .34em #1b175977;letter-spacing:-.03em}
+#home .hdeco{filter:drop-shadow(0 1.4vmin 1.6vmin #21155961)}
+#namebtn{background:#ffffffce}
+#play{background:radial-gradient(ellipse at 46% 12%,#9fffcb,#25dcad 64%,#00ac94);box-shadow:inset 0 3px 5px #fff9,0 .9vmin #048378,0 1.7vmin 2.5vmin #160e5659;border:.57vmin solid white}
+#play svg{filter:drop-shadow(0 .44vmin .28vmin #06806977);width:80%;height:80%}
+.chip{background:#fffaf6;box-shadow:0 .56vmin 0 #b9b1ec,0 1.3vmin 1.65vmin #2213454d;transition:scale .18s,transform .15s}
+.chip.sel{box-shadow:0 0 0 .45vmin #fff1a1,0 .95vmin #ffb955,0 1.4vmin 2vmin #2f1e6b70}
+.chip i>svg{width:90%;height:90%;max-width:none;filter:drop-shadow(0 .4vmin .45vmin #2010424a)}
+.chip i{box-shadow:inset 0 .5vmin 1.4vmin #19154f26}
+.chip b{padding:4px 0 5px}
+@media (hover:hover){.chip:hover{scale:1.06}}
+@media(min-height:660px) and (min-width:800px){
+ .chips{width:min(80vw,94vh,880px);gap:1.8vmin}
+ .chip i{aspect-ratio:1.36}
+ .chip b{font-size:clamp(14px,2vmin,18px)}
+ #play{width:min(17vh,164px)}
+ .set{gap:2.7vh}
+}
+@media(orientation:portrait) and (max-width:540px){
+ .chips{width:100%;gap:2.2vw}
+ .chip b{font-size:clamp(9px,2.74vw,14px)}
+ .chip i{aspect-ratio:1/1.05}
+ .hero,.set{gap:2.5vh}
+ .hdeco{top:9%!important}
+ #play{width:min(26vw,16vh)}
+}
+#advance:not([hidden]){
+  position:absolute;display:flex;align-items:center;justify-content:center;gap:.45em;
+  left:50%;bottom:8%;transform:translateX(-50%);padding:.55em 1em;
+  border:.14em solid white;border-radius:4em;box-shadow:0 .22em #116a76,0 .42em 1em #14083744;
+  font-size:clamp(18px,4vmin,32px);font-weight:900;cursor:pointer;background:linear-gradient(#1fb89d,#087c84)
+}
+#advance svg{width:1.26em;height:1.26em}
+#ui:has(#advance:not([hidden])) #replay{top:29%;width:min(17vmin,130px)}
+body.starry #guide{z-index:6}

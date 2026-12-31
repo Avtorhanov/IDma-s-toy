@@ -27,7 +27,7 @@ const FIR=(()=>{const L=[[60,46],[49,58],[72,62],[40,83],[60,88],[82,86],[30,116
   ${L.map(([x,y],i)=>`<g class="lp" style="--i:${i}"><g class="lpg" style="--i:${i}"><circle cx="${x}" cy="${y}" r="8" fill="${NEON[i%6]}" opacity=".35"/><circle cx="${x}" cy="${y}" r="4.6" fill="${NEON[i%6]}"/><circle cx="${x-1.3}" cy="${y-1.5}" r="1.3" fill="#fff"/></g></g>`).join('')}
   <g class="lp" style="--i:11"><circle cx="60" cy="12" r="19" fill="url(#win-y)"/><path d="${starPath(60,12,11,5)}" fill="#ffd34d" stroke="#ffd34d" stroke-width="3" stroke-linejoin="round"/></g>
   <g>${heap(74,48,54,'cap c3')}${heap(44,37,46,'cap c2')}${heap(14,26,40,'cap')}</g></svg>`})();
-const FARFIR=`<svg viewBox="0 0 120 150"><rect x="54" y="122" width="12" height="20" fill="#7d86c9"/>${tier(74,46,54,'#8bb4e0','#7ea3d8')}${tier(44,36,46,'#9bc2e8','#8bb1df')}${tier(14,26,40,'#b3d5f2','#9cc2e8')}</svg>`;
+const FARFIR=`<svg viewBox="0 0 120 150">${toyImage('fir',-16,-4,152,157)}</svg>`;
 const HUT=`<svg viewBox="0 0 130 120">${mound(66,113,58)}
   <rect x="88" y="14" width="15" height="34" rx="3" fill="#a8503c"/><path d="M85 14 q0 -7 10 -7 q11 0 11 7 q0 4 -5 3 q-5 4 -8 0 q-8 3 -8 -3Z" fill="#fff"/>
   ${[0,1,2].map(i=>`<circle class="smk" style="--i:${i}" cx="95" cy="4" r="7" fill="#eef3ff"/>`).join('')}
@@ -37,9 +37,8 @@ const HUT=`<svg viewBox="0 0 130 120">${mound(66,113,58)}
   ${[36,95].map(x=>`<circle class="lit" cx="${x}" cy="85" r="24" fill="url(#win-y)"/><circle cx="${x}" cy="85" r="13" fill="#f3d9b0"/><circle cx="${x}" cy="85" r="10" fill="#5a6cb5"/><circle class="lit" cx="${x}" cy="85" r="10" fill="#ffd34d"/><path d="M${x} 75 V95 M${x-10} 85 H${x+10}" stroke="#f3d9b0" stroke-width="2.6"/><path d="M${x-14} 98 q7 -5 14 -2 q8 -4 14 2Z" fill="#fff"/>`).join('')}
   <path d="M61 82 a7 7 0 1 0 10 0" fill="none" stroke="#2f9a5f" stroke-width="3.4"/><circle cx="66" cy="93.5" r="2" fill="#ff4d6d"/>
   <g class="cap"><path d="M65 6 Q72 6 78 12 L124 54 Q132 66 121 70 Q112 74 106 67 Q98 78 88 68 Q78 80 68 68 Q58 80 48 68 Q38 78 28 68 Q18 76 10 70 Q-2 66 7 54 L52 12 Q58 6 65 6Z" fill="#fff" stroke="#d5e6fb" stroke-width="2"/><path d="M40 40 Q58 26 78 34" stroke="#dcebfc" stroke-width="5" fill="none" stroke-linecap="round"/></g></svg>`;
-const PENG=`<svg viewBox="0 0 100 100"><path d="M18 62 Q4 74 10 84 Q20 82 26 72Z M82 62 Q96 74 90 84 Q80 82 74 72Z" fill="#33457f"/><ellipse cx="50" cy="60" rx="33" ry="38" fill="#3f569b"/><path d="M50 34 C30 26 24 50 26 66 C28 88 40 96 50 96 C60 96 72 88 74 66 C76 50 70 26 50 34Z" fill="#fff"/>${eye(39,52,4.6,1.7)}${eye(61,52,4.6,1.7)}<circle cx="31" cy="62" r="4.5" fill="#ff7aa8" opacity=".5"/><circle cx="69" cy="62" r="4.5" fill="#ff7aa8" opacity=".5"/><path d="M42 59 H58 L50 69Z" fill="#ff9f1c" stroke="#ff9f1c" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M20 36 Q20 8 50 8 Q80 8 80 36Z" fill="#ff5d8f"/><path d="M34 12 Q28 22 29 34 M50 8 V34 M66 12 Q72 22 71 34" stroke="#ff8fb3" stroke-width="4" fill="none"/><rect x="16" y="31" width="68" height="11" rx="5.5" fill="#fff"/><circle cx="50" cy="6" r="9" fill="#fff" stroke="#dce9fb" stroke-width="1.5"/></svg>`;
-const BUNNY=`<svg viewBox="0 0 100 100">${strip(animal('bunny'))}<path d="M22 82 Q50 98 78 82 L80 91 Q50 108 20 91Z" fill="#ff4d6d"/><path d="M34 87 l-1 9 M50 91 v10 M66 87 l1 9" stroke="#ffd34d" stroke-width="4"/><path d="M66 90 L82 108 L70 112 L58 94Z" fill="#e63959"/></svg>`;
+const PENG=toySVG('penguin');
+const BUNNY=toySVG('bunny');
 const DRIFT=(who,top)=>`<svg viewBox="0 0 120 92">${mound(60,86,56)}<g clip-path="url(#win-d)"><g class="who"><g transform="translate(24 ${top}) scale(.72)">${strip(who)}</g></g></g><g class="hill"><path d="M3 88 C2 74 12 66 20 62 C24 44 40 34 58 36 C78 32 92 46 98 60 C110 64 118 74 117 88Z" fill="url(#win-g)" stroke="#d3e4fa" stroke-width="2"/><path d="M26 62 Q36 46 54 45" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M70 74 q14 -6 26 2 M22 78 q10 -5 20 0" stroke="#bcd4f4" stroke-width="4" fill="none" stroke-linecap="round"/><path d="${starPath(84,56,4,1.5)} ${starPath(44,66,3.5,1.3)}" fill="#8fc4ff"/></g></svg>`;
 const FINCH=`<path d="M22 40 L2 52 L8 58 L28 50Z" fill="#2b2b45"/><ellipse cx="42" cy="38" rx="24" ry="22" fill="#ff5a4d"/><path d="M20 38 C16 20 32 10 46 14 L38 34 C36 46 28 54 22 50Z" fill="#8d9cc7"/><g class="wing"><path d="M18 30 C32 24 42 34 34 48 C26 52 12 50 8 46Z" fill="#4c5688"/><path d="M14 42 L34 40" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></g><path d="M34 20 C40 6 64 6 66 24 C64 34 54 30 48 26 C44 22 38 24 34 20Z" fill="#2b2b45"/><path d="M62 20 L74 26 L62 30Z" fill="#ffb703" stroke="#ffb703" stroke-width="2" stroke-linejoin="round"/><g class="eye" data-m="1.2"><g class="bl"><circle cx="54" cy="20" r="4.6" fill="#fff"/><circle cx="55" cy="20" r="2.7" fill="#2b2140"/></g></g><path d="M38 59 v7 M46 59 v7" stroke="#e08a1c" stroke-width="3" stroke-linecap="round"/>`;
 const ROWAN=(()=>{const B=[[24,52],[40,38],[60,46],[80,36],[97,52],[48,62],[74,62]];
@@ -194,12 +193,14 @@ function flakeStage(el){const L=mk('div','layer',el),n=6,items=[],COL=[['#4d96ff
   function spawn(){if(ST!==st)return;const i=next++,d=mk('div','flk actor',L,`<div class="sq"><div class="k">${FLAKE(...COL[i])}</div></div>`);lively(d);d._i=i;d._ln=[1,0,2,1,2,0][i];d._sq=d.firstChild;d._k=d._sq.firstChild;items.push(d);fall(d)}
   const vis=d=>{const [x,y]=box(d);return!d._got&&y>innerHeight*.2&&y<innerHeight*.76?[x,y]:null};
   const st={kind:'catch',miss:0,selfHint:true,
+    targetAt:i=>items[i],
+    targetIndex:e=>items.findIndex(d=>d===e.target.closest('.flk')&&!d._got),
     begin(){more(0);more(1300);more(2600);later(()=>{if(ST===st&&!got)st.hint()},3600)},
     down(e){const d=e.target.closest('.flk');if(!d||!items.includes(d))return false;if(d._got)return true;d._got=true;d.style.pointerEvents='none';const [x,y]=box(d),s=d.offsetWidth;d._a.onfinish=null;d._a.cancel();const T=(a,b,q)=>`translate(${(a-s/2).toFixed(1)}px,${(b-s/2).toFixed(1)}px) scale(${q})`;d.style.transform=T(x,y,1);buzz(20);gHop();
       bell(got+1);bell(got+3,.12);ring(x,y,'#fff',22);burst(x,y,{colors:['#fff',COL[d._i][0],'#cfe8ff'],shapes:['star','dot'],n:18,r:20});numPop(x,y-6*U(),got+1);
       const f=el.W[['bun','fir','peng','hut','bush','bun'][got]],[fx0,fy0]=box(f._k,.5,.3);
       d.animate([{transform:T(x,y,1)},{transform:T(x,y,1.35),offset:.25},{transform:T(fx0,fy0,.25)}],{duration:1000,easing:'ease-in-out',fill:'forwards'}).onfinish=()=>{d.style.opacity=0;jelly(f._s);burst(fx0,fy0,{colors:ICE,shapes:['star'],n:8,r:14})};
-      got++;if(got===n)stageDone();else more(500);return true},
+      got++;duo.progress(got);if(got===n)stageDone();else more(500);return true},
     gesture(){for(const d of items){const q=vis(d);if(q)return{t:'tap',x:q[0],y:q[1]}}return null},
     hint(){const d=items.find(vis);if(!d)return;const [x,y]=vis(d);d._a.playbackRate=.12;later(()=>{if(d._a)d._a.playbackRate=1},3000);demoTap(x,y);gPoint(x,y)},
     relayout(){items.forEach(d=>{if(!d._got){const t=d._a.currentTime;fall(d);d._a.currentTime=t}})},

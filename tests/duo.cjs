@@ -36,10 +36,10 @@ const assert=require('node:assert/strict');
       console.log('Both reached end of step',k+1);
     }
     await both(p=>p.waitForSelector('#replay.show'));
-    await a.click('#replay');
-    await both(p=>p.waitForFunction(()=>stageIx===0&&!busy&&nightUI.connected()));
+    await a.click('#advance');
+    await both(p=>p.waitForFunction(()=>SC.id==='garden'&&stageIx===0&&!busy&&duo.connected()));
     await both(p=>p.waitForSelector('#duo.active'));
-    console.log('Same room replay OK');
+    console.log('Same room next level OK');
     assert.deepEqual(errors,[]);
   }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

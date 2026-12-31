@@ -1,18 +1,33 @@
 'use strict';
 // Room events refer to targets, not screen coordinates. Both orientations work together.
-const nightUI=(()=>{
+const duo=(()=>{
   const dialog=$('#invite'),note=$('#duoNote'),link=$('#roomLink'),action=$('#duoAction'),button=$('#duo');
   const label=button.querySelector('span');
-  let session=null;
+  const together=$('#together'),server=document.documentElement.hasAttribute('data-rooms');
+  let session=null,local=false;
+  const offset=k=>duoRules[SC.id].slice(0,k).reduce((a,b)=>a+b,0);
   function progress(n){
-    const count=mode==='simple'?5:[5,6,6,2][stageIx];
-    $('#nightGoal').textContent=SC.tell[mode][stageIx].replace('!','');
+    const simple=mode==='simple';
+    const count=simple?duoRules[SC.id][stageIx]:SC.id==='night'?[5,6,6,2][stageIx]:!stageIx?targets.length:stages.length;
+    const steps=!simple&&SC.id!=='night'&&stageIx>0;
+    const done=steps?stageIx:n;
+    const title=SC.tell[mode][stageIx].replace(/!$/,'');
+    $('#nightGoal').textContent=title;
+    $('#nightGoal').classList.toggle('long',title.length>21);
     $('#nightCount').innerHTML=Array.from({length:count},(_,i)=>
-      `<svg viewBox="0 0 100 100" class="${i<n?'lit':''}"><path d="${starPath(50,53,44,24)}"/></svg>`).join('');
+      `<svg viewBox="0 0 100 100" class="${i<done?'lit':''} ${local?(i+offset(stageIx))%2?'pink':'blue':''}"><path d="${starPath(50,53,44,24)}"/></svg>`).join('');
+    if(local){
+      const second=(offset(stageIx)+n)%2;
+      status(second?'Зайка':'Пингвин',second?'pink':'blue');
+    }
   }
-  function finish(){$('#nightGoal').textContent='Все проснулись!'}
+  function finish(){
+    $('#nightGoal').textContent=SC.cheer;
+    if(local)status('Вместе','active');
+    $('#nightCount').querySelectorAll('svg').forEach(star=>star.classList.add('lit'));
+  }
   async function request(data){
-    const res=await fetch('api/night',{method:'POST',headers:{'Content-Type':'application/json'},
+    const res=await fetch('api/room',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify(data),signal:AbortSignal.timeout(9000)});
     if(!res.ok)throw res.status;
     return res.json();
@@ -22,8 +37,10 @@ const nightUI=(()=>{
     label.textContent=text;
     button.setAttribute('aria-label',text);
   }
+  function closeInvite(){dialog.close()}
   function leave(){
     dialog.close();
+    if(local){local=false;status('Вдвоём')}
     if(!session)return;
     const s=session;
     session=null;
@@ -35,32 +52,45 @@ const nightUI=(()=>{
   }
   function invite(){
     action.onclick=copyOrCreate;
+    action.hidden=!server;
+    together.hidden=!!session;
+    together.textContent=local?'Начать одному':'На одном экране';
     link.hidden=!session;
     if(session){
-      note.textContent='Откройте ссылку на втором устройстве. Вместе разбудите звёздочки, поймайте их и зажгите окошки.';
+      note.textContent='Откройте ссылку на втором устройстве. Оба игрока выполняют задания вместе.';
       link.value=location.href;
       action.textContent='Копировать ссылку';
     }else{
-      note.textContent='Начать «Звёздочки» заново в простом режиме? Вы получите ссылку для второго игрока.';
+      note.textContent=local?'Ходите по очереди. Цвет и зверёк в углу показывают, чей ход.':
+        `Начните «${SC.name}» заново в простом режиме. На одном экране ходите по очереди за пингвина и зайку.`+
+        (server?' Для второго устройства создайте комнату.':'');
       action.textContent='Создать комнату';
     }
     dialog.showModal();
   }
+  together.onclick=()=>{
+    const shared=!local;
+    goHome();
+    local=shared;
+    mode='simple';
+    renderModes();
+    play();
+  };
   button.onclick=invite;
   $('#duoClose').onclick=()=>dialog.close();
   link.onclick=()=>link.select();
   async function create(){
     action.disabled=true;
     try{
-      const data=await request({create:true});
-      if(!dialog.open)return;
+      const scene=SC;
+      const data=await request({create:true,act:scene.id});
+      if(!dialog.open||SC!==scene)return;
       const url=new URL(location.pathname,location.origin);
-      url.search='?act=night&mode=simple';
+      url.search='?act='+SC.id+'&mode=simple';
       url.hash='room='+data.room;
       goHome();
       history.replaceState(null,'',url);
       mode='simple';
-      sel=0;
       renderModes();
       play();
       join(data.room);
@@ -75,11 +105,11 @@ const nightUI=(()=>{
   }
   // Replay only accepted taps, waiting for local transitions and staggered spawns.
   function apply(s){
-    while(s.applied<s.events.length&&!busy&&stageIx===Math.floor(s.applied/5)){
+    while(s.applied<s.events.length&&!busy&&!ST.lock&&s.applied>=offset(stageIx)&&s.applied<offset(stageIx+1)){
       const target=ST.targetAt(s.events[s.applied]);
       if(!target)return;
       lastAct=Date.now();
-      ST.down({target});
+      if(!ST.down({target}))return;
       s.applied++;
     }
   }
@@ -88,9 +118,13 @@ const nightUI=(()=>{
       const data=await request({...s.auth,...tap});
       if(session!==s)return;
       if(data.version<s.version)return;
-      if(s.round&&s.round!==data.round){
+      if(SC.id!==data.act||(s.round&&s.round!==data.round)){
         s.applied=0;
-        build(0);
+        s.pending.clear();
+        const url=new URL(location.href);
+        url.searchParams.set('act',data.act);
+        history.replaceState(history.state,'',url);
+        build(ORDER.indexOf(data.act));
       }
       s.version=data.version;
       s.round=data.round;
@@ -127,16 +161,23 @@ const nightUI=(()=>{
   }
   function send(e){
     if(!session)return false;
+    if(ST.lock)return true;
     const target=ST.targetIndex(e);
     if(target<0)return false;
     if(session.round)sync(session,{round:session.round,step:stageIx,target});
     else session.pending.add(target);
     return true;
   }
-  function replay(){
+  function replay(next=false){
+    if(local){
+      $('#advance').hidden=true;
+      $('#replay').classList.remove('show');
+      go(next?(cur+1)%ORDER.length:cur);
+      return true;
+    }
     if(!session)return false;
-    sync(session,{replay:true,round:session.round});
+    sync(session,{replay:true,next,round:session.round});
     return true;
   }
-  return {progress,finish,send,leave,replay,join,connected:()=>!!session};
+  return {progress,finish,send,leave,closeInvite,replay,join,local:()=>local,seed:()=>parseInt(session.auth.room[0],16)+session.round,connected:()=>!!session};
 })();
