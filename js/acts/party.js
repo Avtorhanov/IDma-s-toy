@@ -7,34 +7,24 @@ const q=v=>v.toFixed(1);
 const CANDLE=c=>`<svg viewBox="0 0 30 80"><g class="flame"><ellipse class="gl" cx="15" cy="16" rx="16" ry="19" fill="#ffd23f" opacity=".3"/><g class="fl"><path d="M15 -2 C27 12 25 25 15 30 C5 25 3 12 15 -2Z" fill="#ff9f1c"/><path d="M15 9 C21 17 21 25 15 28 C9 25 9 17 15 9Z" fill="#fff0a0"/></g></g><path d="M15 27 V34" stroke="#3b2547" stroke-width="2.2" stroke-linecap="round"/><path d="M7 37 Q7 32 12 32 H18 Q23 32 23 37 V79 H7Z" fill="${c}"/><path d="M7 45 L23 38 V44 L7 51Z M7 70 L23 63 V69 L7 76Z" fill="#fff" opacity=".85"/><path d="M19 32 Q23 32 23 37 V79 H18.5Z" fill="#1b1040" opacity=".1"/>${face(15,55,13,'#3b2547',false)}</svg>`;
 
 /* the cake: units are 200 x 150, decorations are stored in the same units */
-function cakeSvg(){let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;const cols=['#ffd23f','#3a86ff','#3ec46d','#ff4d6d','#9b5de5'];
-  const arc=(cx,rx,ry)=>x=>ry*Math.sqrt(Math.max(0,1-((x-cx)/rx)**2));
-  /* icing: a lid with drops running down the front */
-  const icing=(rx,y,ry,n,len,col,sh)=>{const a=arc(100,rx,ry),r=rx*2/n/4;let x=100+rx,d=`M${100-rx} ${y} A${rx} ${ry} 0 0 1 ${100+rx} ${y}`;
-    for(let i=0;i<n;i++){const L=len*(.55+rnd()*.75);d+=` V${q(y+a(x-r)+L)} a${q(r)} ${q(r)} 0 0 1 ${q(-2*r)} 0`;x-=2*r;d+=` V${q(y+a(x-r)+4)} a${q(r)} ${q(r)} 0 0 0 ${q(-2*r)} 0`;x-=2*r}
-    return `<path d="${d}Z" fill="${sh}" transform="translate(0 2.2)"/><path d="${d}Z" fill="${col}"/>`};
-  const pearls=(rx,y,ry,n,r,col)=>{const a=arc(100,rx,ry);let s='';for(let i=0;i<=n;i++){const x=100-rx+rx*2*i/n;s+=`<circle cx="${q(x)}" cy="${q(y+a(x))}" r="${r}" fill="${col}"/><circle cx="${q(x-r*.3)}" cy="${q(y+a(x)-r*.35)}" r="${q(r*.32)}" fill="#fff"/>`}return s};
-  const sprinkle=(rx,y,ry,n)=>{let s='';for(let i=0;i<n;i++){const t=rnd()*6.28,k=Math.sqrt(rnd())*.86,x=100+rx*k*Math.cos(t),yy=y+ry*k*Math.sin(t);s+=`<rect x="${q(x-2.4)}" y="${q(yy-.9)}" width="4.8" height="1.8" rx=".9" fill="${cols[i%5]}" transform="rotate(${q(rnd()*180)} ${q(x)} ${q(yy)})"/>`}return s};
-  const tier=(rx,y0,y1,ry,id)=>`<path d="M${100-rx} ${y0} V${y1} A${rx} ${ry} 0 0 0 ${100+rx} ${y1} V${y0}Z" fill="url(#${id})"/><path d="M${100+rx*.62} ${y0} V${q(y1+ry*.78)} Q${100+rx} ${y1+ry*.4} ${100+rx} ${y1} V${y0}Z" fill="#5a1450" opacity=".09"/><path d="M${100-rx+7} ${y0+12} V${y1-6}" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".35"/>`;
-  return `<svg viewBox="0 0 200 150"><defs><linearGradient id="pcA"><stop stop-color="#ce477c"/><stop offset=".25" stop-color="#ffb5ce"/><stop offset=".6" stop-color="#ff86b4"/><stop offset="1" stop-color="#d94a88"/></linearGradient><linearGradient id="pcB"><stop stop-color="#f0a441"/><stop offset=".3" stop-color="#fff1cd"/><stop offset=".62" stop-color="#ffda87"/><stop offset="1" stop-color="#efac49"/></linearGradient></defs>
-   <ellipse cx="100" cy="143" rx="99" ry="9.5" fill="#1b1040" opacity=".2"/><ellipse cx="100" cy="138" rx="99" ry="11" fill="#d9ccf5"/><ellipse cx="100" cy="136" rx="99" ry="11" fill="#fff"/><ellipse cx="100" cy="136" rx="91" ry="9" fill="#efe7ff"/>
-   ${tier(84,84,130,10,'pcA')}${icing(84,84,10,11,13,'#ffffff','#f3b0d0')}${sprinkle(84,84,9,26)}${pearls(83,131,10,17,4.6,'#fff3fa')}
-   ${tier(60,36,82,7.5,'pcB')}${icing(60,36,7.5,8,12,'#ff6fa5','#e0a64a')}${sprinkle(60,36,6.5,16)}${pearls(59,82,7.5,13,4,'#ffe3f0')}
-   ${[56,100,144].map(x=>`<ellipse cx="${x}" cy="37.5" rx="11" ry="4.6" fill="#ffd9e8"/><ellipse cx="${x}" cy="36" rx="9" ry="3.8" fill="#fff"/>`).join('')}</svg>`}
+function cakeSvg(){
+  return `<svg viewBox="0 0 200 150"><ellipse cx="100" cy="142" rx="98" ry="9" fill="#fff1cd"/>
+    ${paint('cake',11,23,178,124)}</svg>`;
+}
 
 const PO='stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke"';
 const TREATS=[
- {n:'Клубничка',c:'#ff3b5c',s:`<path d="M30 55 C16 48 8 34 11 24 C14 15 24 15 30 18 C36 15 46 15 49 24 C52 34 44 48 30 55Z" fill="#ff3b5c" ${PO}/><path d="M41 18 C50 20 50 30 46 38 C42 46 36 52 30 55 C40 42 44 30 41 18Z" fill="#b3123a" opacity=".25"/><g fill="#ffe08a"><ellipse cx="21" cy="29" rx="1.6" ry="2.4"/><ellipse cx="31" cy="27" rx="1.6" ry="2.4"/><ellipse cx="40" cy="30" rx="1.6" ry="2.4"/><ellipse cx="25" cy="38" rx="1.6" ry="2.4"/><ellipse cx="35" cy="38" rx="1.6" ry="2.4"/><ellipse cx="30" cy="46" rx="1.6" ry="2.4"/></g><path d="M30 20 L16 21 L22 13 L18 7 L27 10 L31 3 L34 10 L43 7 L38 13 L45 21Z" fill="#3ec46d" stroke="#3ec46d" stroke-width="2.5" stroke-linejoin="round"/>`},
- {n:'Вишенка',c:'#e0123f',s:`<g fill="none" stroke-linecap="round"><path d="M19 38 Q22 18 36 9 Q38 24 42 36" stroke="#fff" stroke-width="8"/><path d="M19 38 Q22 18 36 9 Q38 24 42 36" stroke="#2f9e52" stroke-width="3.6"/></g><path d="M36 10 Q46 0 56 8 Q48 18 36 10Z" fill="#4ed07a" ${PO}/><circle cx="18" cy="42" r="12.5" fill="#e0123f" ${PO}/><circle cx="42" cy="42" r="12.5" fill="#f0284f" ${PO}/><circle cx="18" cy="42" r="12.5" fill="#e0123f"/><ellipse cx="14" cy="37" rx="3.4" ry="4.6" fill="#fff" opacity=".7" transform="rotate(30 14 37)"/><ellipse cx="38" cy="37" rx="3.4" ry="4.6" fill="#fff" opacity=".7" transform="rotate(30 38 37)"/>`},
- {n:'Звёздочка',c:'#ffd23f',s:`<path d="${starPath(30,32,25,13)}" fill="#ffc928" stroke="#fff" stroke-width="10" stroke-linejoin="round"/><path d="${starPath(30,32,25,13)}" fill="#ffc928" stroke="#ffc928" stroke-width="5" stroke-linejoin="round"/><path d="${starPath(30,32,15,8)}" fill="#ffe680"/>${face(30,34,13,'#8a4b00',false)}`},
- {n:'Шоколадка',c:'#7a4222',s:`<path d="M33 6 C31 20 53 28 53 42 C53 53 42 55 30 55 C18 55 7 53 7 42 C7 28 27 24 27 12 C27 8 31 5 33 6Z" fill="#7a4222" ${PO}/><path d="M31 14 C30 26 14 30 14 42" stroke="#c98a5c" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M12 47 Q30 56 48 47" stroke="#4e2510" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>`},
- {n:'Сердечко',c:'#ff4d8d',s:`<path d="M30 54 C14 42 6 34 6 22 A12.5 12.5 0 0 1 30 17 A12.5 12.5 0 0 1 54 22 C54 34 46 42 30 54Z" fill="#e63b9b" ${PO}/><path d="M46 13 C56 24 48 40 30 54 C46 42 54 34 54 22 Q53 15 46 13Z" fill="#7d0f56" opacity=".25"/><ellipse cx="17" cy="20" rx="4.5" ry="6.5" fill="#fff" opacity=".65" transform="rotate(35 17 20)"/>`},
+ {n:'Клубничка',c:'#ff3b5c',s:paint('strawberry',2,2,56)},
+ {n:'Вишенка',c:'#e0123f',s:paint('cherries',2,2,56)},
+ {n:'Звёздочка',c:'#ffd23f',s:paint('star0',2,2,56)},
+ {n:'Шоколадка',c:'#7a4222',s:paint('chocolate',2,2,56)},
+ {n:'Сердечко',c:'#ff4d8d',s:paint('heart',2,2,56)},
  {n:'Цветочек',c:'#7c6cf0',s:`${[0,72,144,216,288].map(a=>`<circle cx="${q(30+15*Math.sin(a*Math.PI/180))}" cy="${q(30-15*Math.cos(a*Math.PI/180))}" r="11.5" fill="#7c6cf0" ${PO}/>`).join('')}${[0,72,144,216,288].map(a=>`<circle cx="${q(30+15*Math.sin(a*Math.PI/180))}" cy="${q(30-15*Math.cos(a*Math.PI/180))}" r="11.5" fill="#8d7ff5"/><circle cx="${q(30+18*Math.sin(a*Math.PI/180))}" cy="${q(30-18*Math.cos(a*Math.PI/180))}" r="4" fill="#c5bcff"/>`).join('')}<circle cx="30" cy="30" r="8.5" fill="#ffd23f"/><circle cx="27.5" cy="27.5" r="2.4" fill="#fff" opacity=".8"/>`}];
 const TSVG=i=>`<svg viewBox="0 0 60 60">${TREATS[i].s}</svg>`;
 
 /* guests: a head from art.js, a body, a party hat and an instrument that appears when the band plays */
 const HEADIN=k=>animal(k).replace(/^<svg[^>]*>|<\/svg>$/g,'');
-const HAT=(c,c2,x=50,y=36,a=0,s=1)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><g class="hat"><path d="M-15 0 L0 -35 L15 0 Q0 7 -15 0Z" fill="${c}" stroke="${c}" stroke-width="3" stroke-linejoin="round"/><path d="M-10.6 -10 L-7.4 -17.5 Q2 -13 9.4 -13 L11.8 -7 Q0 -5 -10.6 -10Z M-3.8 -26 L0 -35 L4.6 -24 Q0 -23.5 -3.8 -26Z" fill="${c2}"/><circle cx="0" cy="-37" r="6" fill="#fff"/></g></g>`;
+const HAT=(c,c2,x=50,y=36,a=0,s=1)=>`<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><g class="hat">${c==="#ff6fb5"?paint("hat",-16,-38,32,41):`<path d="M-15 0 L0 -35 L15 0 Q0 7 -15 0Z" fill="${c}" stroke="${c}" stroke-width="3" stroke-linejoin="round"/><path d="M-10.6 -10 L-7.4 -17.5 Q2 -13 9.4 -13 L11.8 -7 Q0 -5 -10.6 -10Z M-3.8 -26 L0 -35 L4.6 -24 Q0 -23.5 -3.8 -26Z" fill="${c2}"/><circle cx="0" cy="-37" r="6" fill="#fff"/>`}</g></g>`;
 const INS={
  drum:{n:'Барабан',s:`<path d="M26 112 V134 Q50 146 74 134 V112Z" fill="#e8344e"/><path d="M28 134 L37 117 L46 138 L55 118 L64 137 L72 117" stroke="#ffd23f" stroke-width="3" fill="none" stroke-linejoin="round"/><ellipse cx="50" cy="112" rx="25" ry="8" fill="#ffd23f"/><ellipse cx="50" cy="111" rx="21.5" ry="6" fill="#fff"/>`,
    a:(f,s)=>`<g class="pl"><path d="M28 100 L20 112" stroke="${s}" stroke-width="12" stroke-linecap="round"/><path d="M20 111 L42 104" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/><circle cx="43" cy="103.5" r="4" fill="#ffe9c7"/><circle cx="19" cy="112" r="8" fill="${f}"/></g><g class="pr"><path d="M72 100 L80 112" stroke="${s}" stroke-width="12" stroke-linecap="round"/><path d="M80 111 L58 104" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/><circle cx="57" cy="103.5" r="4" fill="#ffe9c7"/><circle cx="81" cy="112" r="8" fill="${f}"/></g>`},
@@ -48,8 +38,15 @@ const GUESTS=[
  {k:'bunny',n:'Зайка',i:'maracas',c:'#ff7ab0',d:'#e0528e',h:['#4dd8e6','#ffffff',50,33,0,.82],p:1.25},
  {k:'cat',n:'Кошечка',i:'guitar',c:'#34c38f',d:'#1f9d70',h:['#ff6fb5','#ffe27a',50,34,6,.95],p:1.1},
  {k:'bear',n:'Мишка',i:'drum',c:'#3a86ff',d:'#2563cf',h:['#ffd23f','#ff4d6d',50,34,8,1],p:.72}];
-function guestSvg(g){const F=AN[g.k].fur,I=INS[g.i],arm=m=>`<g class="arm ${m?'ar':'al'}"><g ${m?'transform="matrix(-1 0 0 1 100 0)"':''}><path d="M29 102 L21 124" stroke="${g.d}" stroke-width="13" stroke-linecap="round"/><circle cx="20.5" cy="127" r="8.5" fill="${F}"/></g></g>`;
+function guestSvg(g){const F=AN[g.k].fur,I=INS[g.i],arm=m=>`<g class="arm ${m?'ar':'al'}"><g ${m?'transform="matrix(-1 0 0 1 100 0)"':''}><path d="M29 102 L21 124" stroke="${g.d}" stroke-width="13" stroke-linecap="round"/><path d="M14 119 L29 124" stroke="#fff4dd" stroke-width="5"/>
+  <g transform="translate(20 128) rotate(15)">
+   <path d="M-8 -4 Q-7 -9 3 -8 Q11 -8 9 0 Q12 6 6 6 Q4 10 0 8 Q-7 10 -8 3Z" fill="${F}" stroke="#713326" stroke-width=".9"/>
+   <path d="M-1 8 V5 M6 6 L5 4" stroke="#713326" fill="none" stroke-linecap="round"/>
+   <ellipse cx="-3" cy="-3" rx="3" ry="2" fill="#fff" opacity=".34"/>
+  </g></g></g>`;
   return `<svg viewBox="0 0 100 140"><path d="M22 230 V114 Q22 86 50 86 Q78 86 78 114 V230Z" fill="${g.c}"/><path d="M36 87 Q50 104 64 87 Q50 82 36 87Z" fill="${F}"/><circle cx="50" cy="106" r="2.6" fill="#fff" opacity=".9"/><circle cx="50" cy="118" r="2.6" fill="#fff" opacity=".9"/><circle cx="50" cy="130" r="2.6" fill="#fff" opacity=".9"/>
+   <path d="M32 100 Q40 97 40 122 V149 M68 100 Q60 97 60 122 V149" fill="none" stroke="${g.d}" stroke-width="4"/>
+   <path d="M36 104 L40 122 V149 M64 104 L60 122 V149" fill="none" stroke="#fff4dd" stroke-dasharray="2 3" stroke-width="1.3"/>
    <path d="M37 89 L50 94 L63 89 V102 L50 97 L37 102Z" fill="${g.d}" stroke="#fff4cc" stroke-width="1.6" stroke-linejoin="round"/><circle cx="50" cy="96" r="4" fill="#ffce55"/>
    ${arm(0)}${arm(1)}<g class="hd">${HEADIN(g.k)}${HAT(...g.h)}</g><g class="ins">${I.s}${I.a(F,g.d)}</g></svg>`}
 /* friends from the gifts: head, shoulders and paws that hold the edge of the box */
@@ -60,7 +57,7 @@ const HEDGE=(()=>{let s='<svg viewBox="0 0 200 90"><g fill="#1f6b62">',f='',l=''
   return s+`<rect y="22" width="200" height="140"/></g><g fill="#2a8272">${l}</g>${f}</svg>`})();
 const PAL2=['#ffd23f','#4dd8e6','#ff6fb5','#5fd068','#ff9f1c','#b48bff'];
 const NOTE=c=>`<svg viewBox="0 0 30 40"><g stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"><path d="M12 32 V6 L27 2 V11 L16 14 V32Z" fill="${c}"/><ellipse cx="10" cy="32" rx="7.5" ry="6" fill="${c}"/></g></svg>`;
-const MOON=`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="#fff3c4" opacity=".14"/><circle cx="50" cy="50" r="38" fill="#ffeeb0"/><circle cx="68" cy="34" r="5" fill="#f3d67e" opacity=".7"/><circle cx="32" cy="72" r="4" fill="#f3d67e" opacity=".7"/>${face(50,50,27,'#8a5b1c',false)}</svg>`;
+const MOON=`<svg viewBox="0 0 100 100">${paint('moon',8,8,84)}${face(50,50,27,'#714123',false)}</svg>`;
 
 /* ---------- music: an own tune in C, question in bars 1-2, answer in bars 3-4 ---------- */
 const TUNE={bpm:104,wave:'triangle',

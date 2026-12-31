@@ -7,14 +7,14 @@ const DEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="tru
  <radialGradient id="night-halo"><stop offset="0" stop-color="#fff3b0" stop-opacity=".95"/><stop offset=".45" stop-color="#ffe27a" stop-opacity=".5"/><stop offset="1" stop-color="#ffe27a" stop-opacity="0"/></radialGradient>
  <radialGradient id="night-win" cx=".5" cy=".6" r=".7"><stop offset="0" stop-color="#fff6c4"/><stop offset="1" stop-color="#ffc94a"/></radialGradient>
  <linearGradient id="night-tail" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#fff3b0" stop-opacity=".95"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></linearGradient></defs></svg>`;
-const model=(name,x=0,y=0,w=100)=>`<image href="assets/night/${name}.webp" x="${x}" y="${y}" width="${w}" height="${w}"/>`;
+const cap=i=>`<image href="assets/night/cap${i}.webp" x="0" y="-29" width="100" height="100"/>`;
 const smile=(r,cy,awake=false)=>`<g class="expression">${face(50,cy,r,'#422137',!awake)}${awake?'':`<path class="sl" d="M46 ${cy+7} q4 4 8 0" fill="none" stroke="#542137" stroke-width="2.1" stroke-linecap="round"/>`}</g>`;
-const STAR=i=>`<svg viewBox="0 0 100 100"><circle class="halo" cx="50" cy="56" r="66" fill="url(#night-halo)"/>${model('star'+i,-8,-6,116)}<path d="M28 57 Q30 60 33 60 M67 60 Q70 60 72 57" fill="none" stroke="#f77986" stroke-width="4" stroke-linecap="round"/>
-  <path class="ink-spark" d="M34 35 Q35 41 41 42 Q35 43 34 49 Q33 43 27 42 Q33 41 34 35Z" fill="#fff"/>${smile(32,55)}<g class="cap">${model('cap'+i,0,-29)}</g></svg>`;
+const STAR=i=>`<svg viewBox="0 0 100 100"><circle class="halo" cx="50" cy="56" r="66" fill="url(#night-halo)"/>${paint('star'+i,4,8,92,87)}<path d="M28 57 Q30 60 33 60 M67 60 Q70 60 72 57" fill="none" stroke="#f77986" stroke-width="4" stroke-linecap="round"/>
+  <path class="ink-spark" d="M34 35 Q35 41 41 42 Q35 43 34 49 Q33 43 27 42 Q33 41 34 35Z" fill="#fff"/>${smile(32,55)}<g class="cap">${cap(i)}</g></svg>`;
 /* idleLife() in core animates _s, which is a number on a caught thing: keep those out of its list */
-const FALL=i=>{later(()=>document.querySelectorAll('.night .cat.actor').forEach(d=>d.classList.remove('actor')),0);return `<svg viewBox="0 0 100 100"><g class="tail"><path d="M36 30 L112 -44 L66 58Z" fill="url(#night-tail)" opacity=".7"/><path d="M52 34 L104 -8 M62 50 L112 14" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/></g><circle cx="50" cy="55" r="56" fill="url(#night-halo)" opacity=".7"/>${model('star'+i%5,-6,-3,112)}${smile(32,56,true)}</svg>`};
+const FALL=i=>{later(()=>document.querySelectorAll('.night .cat.actor').forEach(d=>d.classList.remove('actor')),0);return `<svg viewBox="0 0 100 100"><g class="tail"><path d="M36 30 L112 -44 L66 58Z" fill="url(#night-tail)" opacity=".7"/><path d="M52 34 L104 -8 M62 50 L112 14" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/></g><circle cx="50" cy="55" r="56" fill="url(#night-halo)" opacity=".7"/>${paint('star'+i%5,4,8,92,87)}${smile(32,56,true)}</svg>`};
 const crown=[205,232,335,2,29,56].map((a,i)=>{const r=a*Math.PI/180,x=50+53*Math.cos(r),y=50+53*Math.sin(r);return `<path class="cr" d="${starPath(x,y,8.5,4.3)}" fill="${COL[i%5][0]}" stroke="${COL[i%5][1]}" stroke-width="2.5" stroke-linejoin="round"/>`}).join('');
-const MOON=`<svg viewBox="0 0 100 100"><circle class="mg" cx="50" cy="50" r="92" fill="url(#night-halo)" opacity=".28"/>${model('moon',-10,-10,120)}${smile(31,53)}${crown}<g class="zz"><text class="z" x="2" y="26">z</text><text class="z" x="-8" y="14" style="animation-delay:1.2s">z</text></g></svg>`;
+const MOON=`<svg viewBox="0 0 100 100"><circle class="mg" cx="50" cy="50" r="92" fill="url(#night-halo)" opacity=".28"/>${paint('moon',6,6,88)}${smile(31,53)}${crown}<g class="zz"><text class="z" x="2" y="26">z</text><text class="z" x="-8" y="14" style="animation-delay:1.2s">z</text></g></svg>`;
 
 /* the village: a neighbour sleeps behind every window */
 const HOUSES=[
@@ -26,13 +26,13 @@ const HOUSES=[
 const MEW=[()=>SFX.giggle(1.2),()=>voice(130,{f2:98,d:.5,lp:320,lp2:520,v:.16}),()=>voice(540,{f2:350,d:.5,lp:700,lp2:1900,v:.08}),()=>[0,.12].forEach(t=>tone(1700,{t,f2:2300,d:.09,v:.08})),()=>[0,.2].forEach(t=>voice(180,{t,f2:150,d:.15,lp:800,vib:26,vibf:32,v:.12}))];
 const inner=s=>s.replace(/^<svg[^>]*>|<\/svg>$/g,'');
 const HOUSE=(h,i)=>`<svg viewBox="0 0 100 110"><ellipse cx="50" cy="105" rx="52" ry="6" fill="#17124a" opacity=".23"/>
- <g class="smoke"><circle cx="75" cy="8" r="5"/><circle cx="75" cy="8" r="4"/></g>${model('house'+i,-10,-4,120)}
+ <g class="smoke"><circle cx="75" cy="8" r="5"/><circle cx="75" cy="8" r="4"/></g>${paint(i===4?'ginger':'house'+i,1,5,98,102)}
  <circle class="wg" cx="50" cy="75" r="50" fill="url(#night-halo)"/>
- <rect class="wl" x="28" y="58" width="44" height="36" rx="4" fill="url(#night-win)"/>
- <path class="cur" stroke="#a2b3ff" stroke-width="2.5" opacity=".55" d="M50 58V94M28 75H72"/>
+ <rect class="wl" x="35" y="64" width="31" height="31" rx="4" fill="url(#night-win)"/>
+
  <clipPath id="night-w${i}"><rect x="8" y="20" width="84" height="76"/></clipPath><g clip-path="url(#night-w${i})"><g class="who"><g transform="translate(17 35) scale(.66)">${inner(animal(h.k))}</g></g></g>
  </svg>`;
-const OWL=`<svg viewBox="0 0 100 100">${model('owl')}</svg>`;
+const OWL=`<svg viewBox="0 0 100 100">${paint('owl')}</svg>`;
 
 function village(el){
   el.houses=[];
@@ -116,7 +116,7 @@ function windowStage(el){el.classList.add('town');const L=[];el.houses.forEach((
 
 let tapN=0,tapT=0,tx=0,ty=0;
 ACTS.night={id:'night',name:'Звёздочки',cheer:'Ура!',tint:'#262d80',bg:'radial-gradient(ellipse at 98% 63%,#ff90d569,transparent 46%),radial-gradient(ellipse at 2% 48%,#2578dba6,transparent 51%),linear-gradient(#121244,#242576 31%,#5554bc 58%,#e997d4 79%,#ffc3ac)',
- guide:`<svg viewBox="0 0 100 100"><g fill="#e7edff"><ellipse cx="19" cy="36" rx="19" ry="10" transform="rotate(32 19 36)"/><ellipse cx="81" cy="36" rx="19" ry="10" transform="rotate(-32 81 36)"/></g>${model('star1',0,1)}${face(50,53,28,'#582041',false)}</svg>`,
+ guide:`<svg viewBox="0 0 100 100"><g fill="#e7edff"><ellipse cx="19" cy="36" rx="19" ry="10" transform="rotate(32 19 36)"/><ellipse cx="81" cy="36" rx="19" ry="10" transform="rotate(-32 81 36)"/></g>${paint('star1',9,10,82,79)}${face(50,53,28,'#582041',false)}</svg>`,
  icon:`<svg viewBox="0 0 100 100"><path d="${starPath(50,54,44,20)}" fill="#ffd34d" stroke="#ffc21a" stroke-width="8" stroke-linejoin="round"/></svg>`,
  /* a lullaby: a two-bar question (C, Am) and a two-bar answer (F, G-C) */
  music:{bpm:66,wave:'sine',

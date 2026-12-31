@@ -14,10 +14,29 @@ const shots=process.env.SHOTS;
     await page.waitForFunction(()=>navigator.serviceWorker.controller);
     await page.context().setOffline(true);
     await page.goto(root+'?act=night&mute=1');
+    await page.evaluate(async()=>{
+      for(const [sheet,parts] of Object.entries(paintings)){
+        const img=new Image();
+        img.src='assets/paint/'+sheet+'.webp';
+        await img.decode();
+        if(img.naturalWidth!==1254||img.naturalHeight!==1254)throw Error('Wrong atlas size '+sheet);
+        for(const [name,[x,y,w,h]] of Object.entries(parts)){
+          if(x<0||y<0||w<=0||h<=0||x+w>img.naturalWidth||y+h>img.naturalHeight)
+            throw Error('Invalid sprite bounds '+name);
+        }
+      }
+    });
     const order=await page.evaluate(()=>ORDER);
     for(const [index,id] of order.entries()){
       const urls=await page.evaluate(async index=>{
         build(index);
+        const sprites=SEL.querySelectorAll('svg[viewBox] > image[href^="assets/paint/"]');
+        if(!sprites.length)throw Error('Missing artwork '+SC.id);
+        for(const sprite of sprites){
+          const viewport=sprite.parentElement;
+          if(!viewport.hasAttribute('width')||!viewport.hasAttribute('height')||
+             getComputedStyle(viewport).overflow!=='hidden')throw Error('Unclipped artwork '+SC.id);
+        }
         const layer=SEL.querySelector('.painting');
         const bg=layer.querySelector('.panorama i')||layer;
         const urls=[bg,...layer.querySelectorAll('.cycle')].map(e=>{

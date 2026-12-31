@@ -77,7 +77,6 @@ body.starry #duo.blue{background-color:#2262ac;--avatar:url(../assets/toys/pengu
   background:radial-gradient(ellipse at 50% 35%,transparent 55%,#27124f22 110%)
 }
 .garden .flower .bud,.garden .bloom{filter:drop-shadow(0 3px 1.6px #164c283a)}
-.garden .lawn{filter:saturate(.91)}
 .balloons .bal .k>svg{filter:drop-shadow(0 1.3vmin .89vmin #8b224236)!important}
 .balloons .wheel,.balloons .tent{filter:drop-shadow(0 .6vmin .8vmin #a4424233)}
 .bushes .tree .in{filter:drop-shadow(.6vmin .89vmin .7vmin #103c2b43)}

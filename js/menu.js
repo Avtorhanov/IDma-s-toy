@@ -30,10 +30,10 @@ fb.addEventListener('click',()=>{if(fsEl()||Date.now()-(fb._fired||0)<1500)retur
 
 /* ---------- home ---------- */
 $('#play').innerHTML=`<svg viewBox="0 0 100 100"><path d="M34 22Q27 18 27 28V72Q27 82 35 78L79 55Q86 50 79 45Z" fill="#fffdf3"/></svg>`;
-const covers={garden:'flower',balloons:'balloon0',bushes:'bunny',farm:'cow',sea:'fish',train:'train',winter:'snowman',space:'rocket',party:'cake'};
-[[9,16,14,toySVG('rocket'),''],[91,13,13,toySVG('balloon3'),''],[8,88,14,toySVG('penguin'),' side'],[92,89,13,toySVG('mushroom'),' side'],[9,51,13,toySVG('flower'),' side'],[91,51,14,toySVG('fish'),' side']].forEach(([x,y,w,svg,c],i)=>{const d=mk('div','hdeco'+c,null,`<div class="in" style="animation-delay:${-i*.7}s">${svg}</div>`);$('#home').prepend(d);d.style.cssText=`left:${x}%;top:${y}%;width:${w}vmin`});
+const covers={garden:'sunfl',balloons:'balloon0',bushes:'bunny',farm:'cow',sea:'fish0',train:'train',winter:'snowman',space:'rocket',party:'cake'};
+[[9,16,14,toySVG('rocket'),''],[91,13,13,toySVG('balloon3'),''],[8,88,14,toySVG('penguin'),' side'],[92,89,13,toySVG('mushroom'),' side'],[9,51,13,toySVG('tulip'),' side'],[91,51,14,toySVG('fish0'),' side']].forEach(([x,y,w,svg,c],i)=>{const d=mk('div','hdeco'+c,null,`<div class="in" style="animation-delay:${-i*.7}s">${svg}</div>`);$('#home').prepend(d);d.style.cssText=`left:${x}%;top:${y}%;width:${w}vmin`});
 /* a card opens its act right away */
-function renderChips(){$('#chips').innerHTML=SCENES.map((s,k)=>`<button type="button" class="chip${k===sel?' sel':''}${won.has(s.id)?' won':''}" data-i="${k}" aria-label="${s.name}${won.has(s.id)?', пройдено':''}"><i style="background:${s.bg}">${s.id==='night'?s.guide:toySVG(covers[s.id])}</i><b>${s.name}</b></button>`).join('')}
+function renderChips(){$('#chips').innerHTML=SCENES.map((s,k)=>`<button type="button" class="chip${k===sel?' sel':''}${won.has(s.id)?' won':''}" data-i="${k}" aria-label="${s.name}${won.has(s.id)?', пройдено':''}"><i style="background:${s.bg}">${s.id==='night'?s.guide:s.id==='farm'?s.icon:toySVG(covers[s.id])}</i><b>${s.name}</b></button>`).join('')}
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;sel=+b.dataset.i;renderChips();play()});
 function renderSnd(){
   opt('#snd','<path d="M4 9h4l5-4v14l-5-4H4z" fill="#3b1d5e"/><path d="M17 8.5a5 5 0 0 1 0 7"/>','Звук',!muted);

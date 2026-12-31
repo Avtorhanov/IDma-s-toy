@@ -70,7 +70,7 @@
 .party .gift.on .ani{transform:translateY(6%)}
 .party .paws{position:absolute!important;left:0;top:0;transform:scale(0);transform-origin:50% 60%;transition:transform .3s .5s}
 .party .gift.on .paws{transform:none}
-.party .gift .lid{transform-box:fill-box;transform-origin:50% 50%;transition:none}
+.party .gift .lid{transform-box:view-box;transform-origin:50px 50px;transition:none}
 .party .gift.on .lid{transform:none}
 .party.decor .gift{translate:0 60vmin;opacity:0;pointer-events:none}
 

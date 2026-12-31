@@ -1,8 +1,9 @@
 /* Offline copy: fresh files from the network, the saved copy when there is no connection (or it is very slow). */
-const C='igrushka-5';
+const C='igrushka-6';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const c=await caches.open(C),html=await (await fetch('index.html',{cache:'no-cache'})).text();
   const list=[...html.matchAll(/(?:src|href)="((?!https?:|#|data:)[^"]+)"/g)].map(m=>m[1]);
+  for(const name of ['faces','sky','garden','town','woods','coast','details'])list.push('assets/paint/'+name+'.webp');
   for(const name of 'night garden balloons bushes farm sea train winter space party'.split(' '))list.push('assets/scenes/'+name+'.webp');
   for(const name of ['swallow','fish','leaf','meteor','moth'])list.push('assets/scenes/'+name+'.svg');
   for(const name of ['moon','owl','fir0','fir1','fir2',...['star','house','cap'].flatMap(k=>[0,1,2,3,4].map(i=>k+i))])list.push('assets/night/'+name+'.webp');

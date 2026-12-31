@@ -3,7 +3,7 @@
 @media (orientation:portrait){.farm{--rb:61.5%;--rw:50%}}
 .farm .k{transform-origin:50% 95%}
 .farm .hd,.farm .mo,.farm .tl,.farm .wg,.farm .blades{transform-box:fill-box}
-.farm .hd{transform-origin:50% 85%}
+.farm .hd{transform-box:view-box;transform-origin:0 18px}
 .farm .mo{opacity:0;transform-origin:50% 0}
 .farm .tl{transform-origin:85% 10%;animation:farm-tail 2.8s ease-in-out infinite;animation-delay:var(--bd,0s)}
 .farm .wg{transform-origin:85% 20%}

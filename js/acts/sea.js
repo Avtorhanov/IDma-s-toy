@@ -16,28 +16,12 @@ const CHEEK=(x,y,r=4)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${f1(r*.7)}" 
 const SMILE=(x,y,w=9)=>`<path d="M${x} ${y} q${f1(w*.5)} ${f1(w*.55)} ${w} 0" stroke="${INK}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
 
 /* four fish, four silhouettes: striped clown, tall angel, prickly ball, long veil. All look to the right */
-const FISHES=[
-  (o={})=>`<g class="tail" style="transform-origin:26px 40px"><path d="M28 40 C18 24 8 16 3 20 C-1 26 6 34 6 40 C6 46 -1 54 3 60 C8 64 18 56 28 40Z" fill="#ff7a1a"/><path d="M8 24 Q12 32 11 40 Q12 48 8 56" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></g>
-    <path d="M40 20 Q50 2 70 14Z M44 62 Q52 76 66 66Z" fill="#e65f00"/>
-    <path d="M20 40 C30 14 70 6 94 32 Q100 40 94 48 C70 74 30 66 20 40Z" fill="#ff7a1a"/><path d="M22 45 C36 66 74 70 96 45 C78 58 44 58 22 45Z" fill="#cf5200" opacity=".35"/>
-    <path d="M36 21.5 Q30 40 36 58.5 L46 62 Q38 40 46 17.5Z M64 14.5 Q58 40 64 65.5 L73 63 Q68 40 73 17Z" fill="#fff"/>
-    <g class="fin" style="transform-origin:58px 44px"><path d="M60 42 Q44 44 46 56 Q58 58 62 46Z" fill="#ffb066" stroke="#e65f00" stroke-width="2"/></g>
-    ${EYE(82,33,7.5)}${CHEEK(80,45)}${SMILE(85,44,8)}${o.mum?`<path d="M75.5 27 l-5 -4 M79 24.6 l-3 -5.4 M83.5 24.4 l0 -5.6" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/><g transform="translate(60 11) rotate(-14)"><path d="M0 0 C-6 -12 -20 -12 -18 0 C-20 11 -6 11 0 0Z M0 0 C6 -12 20 -12 18 0 C20 11 6 11 0 0Z" fill="#ff4d8d"/><path d="M-6 0 h-6 M6 0 h6" stroke="#c92a68" stroke-width="2.4" stroke-linecap="round"/><circle r="5" fill="#ff8ab5"/></g>`:''}`,
-  ()=>`<g class="tail" style="transform-origin:32px 40px"><path d="M34 40 L10 22 Q18 40 10 58Z" fill="#ffd84a" stroke="#ffd84a" stroke-width="5" stroke-linejoin="round"/></g>
-    <path d="M72 16 C56 6 42 -8 26 -14 C30 0 34 12 42 24Z M72 64 C56 74 42 88 26 94 C30 80 34 68 42 56Z" fill="#ffd84a" stroke="#ffd84a" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M30 40 C36 14 72 2 92 28 Q100 38 98 41 Q96 46 92 52 C72 78 36 66 30 40Z" fill="#2f6bf5"/><path d="M31 45 C44 68 78 68 95 47 C78 57 48 57 31 45Z" fill="#12308f" opacity=".35"/>
-    <path d="M46 19 Q39 40 46 61 M60 12.5 Q53 40 60 67.5" stroke="#9cc3ff" stroke-width="5.5" fill="none" stroke-linecap="round"/>
-    <g class="fin" style="transform-origin:66px 46px"><path d="M66 43 Q50 46 54 57 Q66 58 69 47Z" fill="#ffd84a"/></g>${EYE(81,34,7.5)}${CHEEK(79,46)}${SMILE(85,45,8)}`,
-  ()=>{let d='';for(let i=0;i<=32;i++){const a=i/32*Math.PI*2,r=i%2?33:38;d+=(i?'L':'M')+f1(56+r*Math.cos(a))+' '+f1(40+r*Math.sin(a))}
-    return `<g class="tail" style="transform-origin:24px 40px"><path d="M26 40 Q12 24 4 30 Q8 40 4 50 Q12 56 26 40Z" fill="#ff9d2e"/></g><path d="${d}Z" fill="#f0a500" stroke="#f0a500" stroke-width="2" stroke-linejoin="round"/>
-    <circle cx="56" cy="40" r="32" fill="#ffd021"/><path d="M25 46 A32 32 0 0 0 87 46 Q56 64 25 46Z" fill="#fff6cf"/><circle cx="40" cy="22" r="3.4" fill="#ffb01f"/><circle cx="50" cy="16" r="2.6" fill="#ffb01f"/><circle cx="34" cy="32" r="2.6" fill="#ffb01f"/><circle cx="48" cy="28" r="3" fill="#ffb01f"/>
-    <g class="fin" style="transform-origin:46px 44px"><path d="M48 40 Q32 40 33 52 Q46 55 50 45Z" fill="#ff9d2e"/></g>${EYE(64,32,8.5)}${EYE(82,32,7)}${CHEEK(62,45,5)}<ellipse cx="77" cy="46" rx="5" ry="3.8" fill="#ff7a5c"/><path d="M73 46 h8" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/>`},
-  ()=>`<g class="tail" style="transform-origin:42px 40px"><path d="M44 40 C30 18 12 8 -2 12 C4 20 0 26 -6 32 C2 36 2 44 -6 50 C0 54 4 62 -2 70 C14 72 30 62 44 40Z" fill="#c07bff"/><path d="M36 40 C24 28 14 22 6 20 M34 40 H2 M36 40 C24 52 14 60 6 62" stroke="#e6cfff" stroke-width="3" fill="none" stroke-linecap="round"/></g>
-    <path d="M46 28 C46 10 66 0 80 6 C76 12 80 18 84 26Z M52 54 C46 66 54 76 64 78 C64 70 72 62 76 54Z" fill="#c07bff"/>
-    <path d="M36 40 C46 22 78 18 100 36 Q104 40 100 45 C78 62 46 58 36 40Z" fill="#ff5aa8"/><path d="M38 44 C52 58 82 58 101 44 C84 50 56 51 38 44Z" fill="#b31f69" opacity=".3"/>
-    <path d="M52 32 q5 4 0 8 M61 30 q5 5 0 10 M52 42 q5 3 1 7 M62 42 q5 3 1 8" stroke="#ffb3d8" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <g class="fin" style="transform-origin:70px 46px"><path d="M72 44 Q56 50 62 62 Q74 58 75 47Z" fill="#e0b8ff"/></g>${EYE(87,34.5,7)}${CHEEK(84,45)}${SMILE(90,43.5,7)}`];
-const FI=(i,o)=>svg(104,80,FISHES[i](o));
+function FI(i,o={}){
+  const key='fish'+i,split=[24,25,22,44][i];
+  const lashes=o.mum?'<path d="M79 34 l-3 -5 M83 32 l-1 -5 M87 32 l2 -5" fill="none" stroke="#42213b" stroke-width="1.8" stroke-linecap="round"/>':'';
+  return svg(104,80,`<g class="tail" style="transform-origin:${split}px 40px">${paint(key,0,0,104,80,[0,0,split/104,1])}</g>
+    ${paint(key,0,0,104,80,[(split-.6)/104,0,1,1])}${lashes}`);
+}
 const BABY=svg(84,70,`<g class="tail" style="transform-origin:22px 36px"><path d="M24 36 C16 24 8 18 4 22 C1 27 6 32 6 36 C6 40 1 45 4 50 C8 54 16 48 24 36Z" fill="#ff7a1a"/></g><path d="M34 14 Q42 0 56 9Z" fill="#e65f00"/><path d="M16 36 C20 8 58 0 76 26 Q82 36 76 46 C58 70 20 64 16 36Z" fill="#ff8f33"/><path d="M18 43 C32 64 62 66 79 42 C62 54 36 54 18 43Z" fill="#cf5200" opacity=".3"/><path d="M29 15.5 Q24 36 29 56.5 L37 61 Q31 36 37 10.5Z" fill="#fff"/><g class="fin" style="transform-origin:46px 42px"><path d="M48 40 Q34 42 36 52 Q47 53 50 43Z" fill="#ffc48f" stroke="#e65f00" stroke-width="1.6"/></g>${EYE(62,30,10.5,3)}${CHEEK(56,45,4.6)}${SMILE(64,44,8)}`);
 
 /* a scallop: closed and asleep, or open with a pearl inside */
@@ -45,9 +29,9 @@ function fan(cx,cy,rx,ry,n,b){const a0=Math.PI*1.06,a1=Math.PI*1.94,P=(a,k=1)=>`
 function ribs(cx,cy,rx,ry,n){const a0=Math.PI*1.06,a1=Math.PI*1.94;let d='';for(let i=1;i<n;i++){const a=a0+(a1-a0)*i/n;d+=`M${f1(cx+rx*.3*Math.cos(a))} ${f1(cy+ry*.3*Math.sin(a))} L${f1(cx+rx*.96*Math.cos(a))} ${f1(cy+ry*.96*Math.sin(a))}`}return d}
 const SHELL=({c,d,l})=>svg(120,110,`<ellipse cx="60" cy="101" rx="52" ry="7" fill="#7a4a10" opacity=".25"/>
   <g class="lo"><path d="${fan(60,78,50,62,7,14)}" fill="${c}"/><path d="${fan(60,78,42,53,7,12)}" fill="${l}"/><path d="${ribs(60,78,42,53,7)}" stroke="${c}" stroke-width="3" stroke-linecap="round" opacity=".55"/></g>
-  <circle class="glow" cx="60" cy="68" r="27" fill="#fff"/><g class="pearl"><circle cx="60" cy="68" r="17" fill="url(#pg)"/><ellipse cx="53" cy="60" rx="4.5" ry="3" fill="#fff"/>${face(60,69,13,'#6b4a8f',false)}</g>
+  <circle class="glow" cx="60" cy="68" r="27" fill="#fff"/><g class="pearl">${paint('pearl',36,44,48)}${face(60,69,13,'#6b4a8f',false)}</g>
   <path d="M8 74 Q12 100 60 102 Q108 100 112 74 Q60 92 8 74Z" fill="${c}"/><path d="M60 88 V100 M38 87 L42 98 M82 87 L78 98 M22 83 L28 93 M98 83 L92 93" stroke="${d}" stroke-width="3.4" stroke-linecap="round" opacity=".6"/><path d="M8 74 Q60 92 112 74" stroke="${l}" stroke-width="4" fill="none" stroke-linecap="round"/>
-  <g class="lc">${toyImage('shell'+FC.findIndex(f=>f.c===c),4,-3,112,111)}<path d="M27 50 Q60 21 93 50" fill="none" stroke="#fff7d4" stroke-width="4.3" stroke-linecap="round" stroke-dasharray=".1 8"/>
+  <g class="lc">${paint('shell'+FC.findIndex(f=>f.c===c),7,8,106,88)}<path d="M27 50 Q60 21 93 50" fill="none" stroke="#fff7d4" stroke-width="4.3" stroke-linecap="round" stroke-dasharray=".1 8"/>
   <path class="ink-spark" d="M58 19 Q59 27 66 28 Q59 29 58 37 Q57 29 50 28 Q57 27 58 19" fill="#fff"/>
   <path d="M41 60 q6 6 12 0 M67 60 q6 6 12 0 M56 70 q4 4 8 0" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round"/><ellipse cx="36" cy="68" rx="5" ry="3.4" fill="#fff" opacity=".45"/><ellipse cx="84" cy="68" rx="5" ry="3.4" fill="#fff" opacity=".45"/></g>`);
 
@@ -91,12 +75,10 @@ const SHIP=`<svg viewBox="0 0 320 240"><g transform="rotate(-9 160 180)"><path d
 const SCHOOL=c=>{let s='';[[14,30],[44,12],[48,46],[78,28],[104,8],[108,50],[138,30]].forEach(([x,y])=>{s+=`<path d="M${x} ${y} l-9 -6 q3 6 0 12Z M${x-2} ${y} q10 -9 20 0 q-10 9 -20 0Z"/>`});return `<svg viewBox="0 0 164 60" fill="${c}">${s}</svg>`};
 
 /* home of the clown family: a pink castle, babies look out of its windows */
-const CASTLE=(()=>{const tower=(x,y,w,c,r)=>`<rect x="${x}" y="${y}" width="${w}" height="${194-y}" rx="6" fill="${c}"/><path d="M${x-7} ${y+4} L${x+w/2} ${y-40} L${x+w+7} ${y+4}Z" fill="${r}" stroke="${r}" stroke-width="6" stroke-linejoin="round"/>`;
-  const flag=(x,y,c)=>`<path d="M${x} ${y} v-22" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M${x+1} ${y-22} l18 7 l-18 7Z" fill="${c}"/>`;
+const CASTLE=(()=>{
   const win=(x,y,i)=>`<g class="win"><circle cx="${x}" cy="${y}" r="15" fill="#6a2f86"/><circle class="lit" cx="${x}" cy="${y}" r="15" fill="#fff3b0"/><g class="peek" style="transform-origin:${x}px ${y+10}px"><path d="M${x-13} ${y+7} A15 15 0 0 0 ${x+13} ${y+7} Q${x+13} ${y-9} ${x} ${y-9} Q${x-13} ${y-9} ${x-13} ${y+7}Z" fill="#ff8f33"/>${EYE(x-5,y,4.2,1.2)}${EYE(x+5,y,4.2,1.2)}<path d="M${x-3} ${y+7} q3 3 6 0" stroke="${INK}" stroke-width="1.8" fill="none" stroke-linecap="round"/></g><circle cx="${x}" cy="${y}" r="15" fill="none" stroke="#fff" stroke-width="4"/></g>`;
-  return svg(220,200,`<ellipse cx="110" cy="193" rx="106" ry="9" fill="#7a4a10" opacity=".2"/>${flag(39,34,'#ffd34d')}${flag(181,34,'#4dd8e6')}${flag(110,16,'#ff4d8d')}
-  ${tower(80,56,60,'#ffa3cb','#9b5de5')}${tower(16,74,46,'#ff8fbd','#ff9f1c')}${tower(158,74,46,'#ff8fbd','#3ec4c0')}<path d="M44 118 h14 v10 h14 v-10 h14 v10 h14 v-10 h20 v10 h14 v-10 h14 v10 h14 v-10 h14 V194 H44Z" fill="#ffb8d8"/>
-  <path d="M16 170 Q110 186 204 170 V194 H16Z" fill="#e06aa5" opacity=".35"/><path d="M70 196 V166 A40 40 0 0 1 150 166 V196Z" fill="#fff"/><path d="M78 196 V167 A32 32 0 0 1 142 167 V196Z" fill="#5a2a78"/><path class="lit door" d="M78 196 V167 A32 32 0 0 1 142 167 V196Z" fill="#fff0a0"/>
+  return svg(220,200,`${paint('castle',0,-2,220,204)}
+  <path class="lit door" d="M82 182 V155 A27 27 0 0 1 136 155 V182Z" fill="#fff0a0"/>
   ${win(39,104,0)}${win(181,104,1)}${win(98,86,2)}${win(125,86,3)}<g fill="#fff" opacity=".7"><circle cx="58" cy="146" r="4"/><circle cx="162" cy="146" r="4"/><circle cx="54" cy="160" r="3"/><circle cx="167" cy="161" r="3"/></g>`)})();
 /* ---------- sounds and small reactions ---------- */
 const peep=(k=0)=>{const f=880*Math.pow(1.122,k*2);tone(f,{f2:f*1.5,d:.09,v:.09,type:'triangle'});tone(f*1.2,{t:.11,f2:f*1.8,d:.1,v:.08,type:'triangle'})};

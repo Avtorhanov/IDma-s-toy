@@ -64,13 +64,14 @@
 @keyframes lantern-flight{0%{opacity:0}15%,70%{opacity:.86}45%{transform:translate(3vw,-23vh) rotate(9deg)}100%{opacity:0;transform:translate(-3vw,-56vh) scale(.4) rotate(-7deg)}}
 /* Short gestures sit inside the moving pieces, keeping their hit areas fixed. */
 @media (prefers-reduced-motion:no-preference){
-  .scene .listen{transform-box:fill-box;transform-origin:55% 85%;animation:ear-flick 5s ease-in-out var(--bd,0s) infinite}
+  .scene .listen{transform-origin:35px 41px;animation:ear-flick 5s ease-in-out var(--bd,0s) infinite}
+  .scene .listen.other{transform-origin:65px 41px;animation-direction:reverse}
   .scene .ink-spark,.garden .dew{transform-box:fill-box;transform-origin:center;animation:glint 3.8s ease-in-out var(--bd,0s) infinite}
   .scene .balloon-string{transform-origin:50px 100px;animation:thread 1.8s ease-in-out var(--bd,0s) infinite alternate}
   .scene .tail-fin{transform-origin:20px 30px;animation:fish-kick .38s ease-in-out infinite alternate}
   .scene .paddle-fin{transform-origin:54px 39px;animation:fin-row .65s ease-in-out infinite alternate}
 }
-@keyframes ear-flick{0%,69%,81%,100%{transform:none}73%{transform:rotate(-17deg)}77%{transform:rotate(8deg)}}
+@keyframes ear-flick{0%,69%,81%,100%{transform:none}73%{transform:rotate(-10deg)}77%{transform:rotate(5deg)}}
 @keyframes glint{0%,35%,100%{transform:scale(.62);opacity:.57}16%{transform:scale(1.13) rotate(14deg);opacity:1}}
 @keyframes thread{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
 @keyframes fish-kick{from{transform:scaleX(.62) rotate(9deg)}to{transform:rotate(-8deg)}}

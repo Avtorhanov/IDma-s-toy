@@ -6,11 +6,9 @@
 .balloons .bunt.r{left:33%;width:68vw}
 /* scenery */
 .balloons .tent{transform:translate(-50%,-100%)}
-.balloons .flag{transform-origin:111px 8px;animation:balloons-flag 1.6s ease-in-out infinite}
 .balloons .peek{transform:translateY(60px)}
 .balloons .wheel .k{aspect-ratio:100/118}
-.balloons .wheel .stand,.balloons .wheel .hub{position:absolute;left:0;top:0}
-.balloons .wheel .hub{width:16%;left:42%;top:35.6%}
+.balloons .wheel .stand{position:absolute;left:0;top:0}
 .balloons .rim{position:absolute;left:0;top:0;width:100%;aspect-ratio:1;animation:spin 48s linear infinite}
 .balloons .cab{position:absolute;width:17%;transform-origin:50% 5%;animation:balloons-cab 48s linear infinite}
 .balloons .drifter{position:absolute;left:0;top:27%;width:0;animation:balloons-drift 95s linear -52s infinite}
@@ -49,9 +47,8 @@
  .balloons .drifter{top:18%}
  .balloons .hab{--w:20vmin}
 }
-@keyframes balloons-flag{0%,100%{transform:scaleX(1) skewY(-4deg)}50%{transform:scaleX(.82) skewY(6deg)}}
 @keyframes balloons-cab{from{transform:translate(-50%,-5%) rotate(0)}to{transform:translate(-50%,-5%) rotate(-360deg)}}
 @keyframes balloons-drift{from{transform:translateX(-20vw)}to{transform:translateX(120vw)}}
 @keyframes balloons-hop{0%,78%,100%{transform:translateY(0)}86%{transform:translateY(-12%)}93%{transform:translateY(0) scale(1.05,.95)}}
 @keyframes balloons-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.02,.975)}}
-@media (prefers-reduced-motion:reduce){.balloons .rim,.balloons .cab,.balloons .drifter,.balloons .flag{animation:none}.balloons .drifter{left:58%}.balloons .cab{transform:translate(-50%,-5%)}}
+@media (prefers-reduced-motion:reduce){.balloons .rim,.balloons .cab,.balloons .drifter{animation:none}.balloons .drifter{left:58%}.balloons .cab{transform:translate(-50%,-5%)}}
