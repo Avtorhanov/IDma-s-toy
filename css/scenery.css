@@ -1,0 +1,82 @@
+/* Painted backdrops stay aligned to the horizon on rotation. */
+.painting,.airflow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.painting{background:var(--landscape) center/100% 100% no-repeat}
+@media (orientation:portrait){
+  .painting{background-size:max(100%,92vh) 100%}
+}
+.train .painting{background:none}
+.panorama{display:flex;height:100%;width:390vmax}
+.panorama i{width:130vmax;background:var(--landscape) center/100% 100%}
+.panorama i:nth-child(2){transform:scaleX(-1)}
+.flight{position:absolute;aspect-ratio:1;animation:linear infinite}
+.flight i{display:block;width:100%;height:100%;position:relative;overflow:hidden}
+.flight .cycle{width:1200%;height:100%;background-size:100% 100%;animation:turn-pages steps(12) infinite}
+@keyframes turn-pages{to{transform:translateX(-100%)}}
+.flight.shoot{animation-name:meteor-shower}
+.flight .streak,.flight .glint{overflow:visible;background:#fffbce;border-radius:100%;box-shadow:0 0 1vmin .3vmin #fff7bf}
+.streak:before{content:"";position:absolute;top:15%;right:40%;height:70%;width:22vmin;background:linear-gradient(90deg,transparent,#ffe6bc);clip-path:polygon(0 50%,100% 0,100% 100%)}
+@keyframes meteor-shower{0%{opacity:0;transform:rotate(26deg)}2%{opacity:1}9%,100%{opacity:0;transform:rotate(26deg) translateX(58vmin)}}
+.flight.flutter{animation-name:garden-loop;animation-timing-function:ease-in-out}
+@keyframes garden-loop{
+  0%,100%{transform:rotate(25deg)}
+  30%{transform:translate(9vw,-12vh) rotate(45deg)}
+  55%{transform:translate(15vw,-7vh) rotate(-12deg)}
+  76%{transform:translate(8vw,3vh) rotate(-52deg)}
+}
+.flight.drift{animation-name:leaf-fall}
+@keyframes leaf-fall{
+  0%{transform:translateY(-6vh);opacity:0}
+  15%{opacity:.9}
+  32%{transform:translate(8vw,20vh) rotate(100deg)}
+  60%{transform:translate(-1vw,39vh) rotate(-20deg)}
+  88%,100%{transform:translate(6vw,67vh) rotate(165deg);opacity:0}
+}
+.flight .streamer{background:#ff668a;border-radius:20%;animation:ribbon-twist 1.8s linear infinite}
+.flight:nth-child(even) .streamer{background:#ffde52}
+.flight:nth-child(3n) .streamer{background:#55c7c7}
+@keyframes ribbon-twist{to{transform:rotateY(360deg) rotate(180deg)}}
+.flight.glimmer{animation-name:river-glow;height:.3vmin}
+@keyframes river-glow{0%,55%,100%{opacity:0;transform:scaleX(.2)}30%{opacity:.94;transform:translateX(4vmin)}}
+.flight.soar{animation-name:swallow-swoop}
+.flight.glide{animation-name:swallow-swoop;animation-direction:reverse;scale:-1 1}
+@keyframes swallow-swoop{
+  0%{transform:translateX(-10vw)}
+  28%{transform:translate(25vw,6vh) rotate(6deg)}
+  53%{transform:translate(51vw,-3vh) rotate(-9deg)}
+  78%{transform:translate(83vw,1vh) rotate(7deg)}
+  100%{transform:translate(110vw,-5vh)}
+}
+.flight.swim{animation-name:reef-current}
+@keyframes reef-current{
+  0%{transform:translateX(-14vw)}
+  35%{transform:translate(28vw,-5vh) rotate(4deg)}
+  70%{transform:translate(70vw,11vh) rotate(13deg)}
+  100%{transform:translate(112vw,4vh) rotate(-12deg)}
+}
+.flight.gleam{animation-name:ice-glow}
+.flight .frost{background:white;clip-path:polygon(50% 0,58% 41%,98% 50%,58% 59%,50% 100%,42% 59%,2% 50%,42% 41%)}
+@keyframes ice-glow{0%,60%,100%{opacity:0;transform:scale(.3)}30%{opacity:1;transform:rotate(90deg)}}
+.flight.orbit{animation-name:asteroid-belt}
+@keyframes asteroid-belt{from{transform:translate(-15vw,32vh) scale(1.6)}to{transform:translate(110vw,-15vh) scale(.5)}}
+.flight.rise{animation-name:lantern-flight}
+.flight .lantern{overflow:visible;border-radius:36% 36% 46% 46%;background:radial-gradient(ellipse at 50% 80%,#fffbd9,#ffb643 48%,#ff6554 80%);box-shadow:0 0 2vmin #ffbc63}
+.lantern:after{content:"";position:absolute;bottom:-5%;left:30%;width:40%;height:12%;border-radius:1vmin;background:#b0384a}
+@keyframes lantern-flight{0%{opacity:0}15%,70%{opacity:.86}45%{transform:translate(3vw,-23vh) rotate(9deg)}100%{opacity:0;transform:translate(-3vw,-56vh) scale(.4) rotate(-7deg)}}
+/* Short gestures sit inside the moving pieces, keeping their hit areas fixed. */
+@media (prefers-reduced-motion:no-preference){
+  .scene .listen{transform-box:fill-box;transform-origin:55% 85%;animation:ear-flick 5s ease-in-out var(--bd,0s) infinite}
+  .scene .ink-spark,.garden .dew{transform-box:fill-box;transform-origin:center;animation:glint 3.8s ease-in-out var(--bd,0s) infinite}
+  .scene .balloon-string{transform-origin:50px 100px;animation:thread 1.8s ease-in-out var(--bd,0s) infinite alternate}
+  .scene .tail-fin{transform-origin:20px 30px;animation:fish-kick .38s ease-in-out infinite alternate}
+  .scene .paddle-fin{transform-origin:54px 39px;animation:fin-row .65s ease-in-out infinite alternate}
+}
+@keyframes ear-flick{0%,69%,81%,100%{transform:none}73%{transform:rotate(-17deg)}77%{transform:rotate(8deg)}}
+@keyframes glint{0%,35%,100%{transform:scale(.62);opacity:.57}16%{transform:scale(1.13) rotate(14deg);opacity:1}}
+@keyframes thread{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@keyframes fish-kick{from{transform:scaleX(.62) rotate(9deg)}to{transform:rotate(-8deg)}}
+@keyframes fin-row{from{transform:rotate(-28deg)}to{transform:rotate(21deg)}}
+/* Keep the ground under the houses and trees in the two-row phone layout. */
+@media (orientation:portrait){
+  .winter .painting,.bushes .painting{background-position:center bottom;background-size:max(100%,108vh) 119%}
+  .garden .painting{background-position:center bottom;background-size:max(100%,102vh) 113%}
+}

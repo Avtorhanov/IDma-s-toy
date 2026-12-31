@@ -7,7 +7,7 @@ const won=new Set((store.get('won')||'').split(',').filter(Boolean));
 function renderDots(fin,sf){$('#dots').innerHTML=SCENES.map((s,k)=>`<i class="${k<cur||(fin&&k===cur)?'d':k===cur?'c':''}"></i>`).join('');
   $('#sub').innerHTML=stages.map((_,k)=>`<i class="${k<stageIx||fin||(sf&&k===stageIx)?'d':k===stageIx?'c':''}"></i>`).join('')}
 function build(i){duo.closeInvite();$('#advance').hidden=true;clearTimers();holdSnd(-1);if(ST&&ST.end)ST.end();ST=null;party=false;busy=false;$('#replay').classList.remove('show');cur=i;targets=[];fx.innerHTML='';stage.innerHTML='';hush();
-  const s=SCENES[i];SC=s;GK.innerHTML=ACTS.night.guide;document.body.classList.add('starry');document.body.dataset.act=s.id;fx.className=s.id;SEL=mk('div','scene '+s.id,stage);SEL.style.background=s.bg;document.querySelector('meta[name=theme-color]').content=s.tint;s.build(SEL);musicPlay(s.music);store.set('last',s.id);
+  const s=SCENES[i];SC=s;GK.innerHTML=ACTS.night.guide;document.body.classList.add('starry');document.body.dataset.act=s.id;fx.className=s.id;SEL=mk('div','scene '+s.id,stage);SEL.style.background=s.bg;document.querySelector('meta[name=theme-color]').content=s.tint;paintScene(SEL,s.id);s.build(SEL);musicPlay(s.music);store.set('last',s.id);
   stages=[null,...(mode==='dev'?s.dev:s.simple)];startStage(0);ghome()}
 /* for tests: finish the first step at once, then open step k */
 function skipTo(k){targets.forEach((t,n)=>{t.done=true;t.p.classList.add(t.cls||'on');const [x,y]=fpt(t);t.tap(x,y,n,t)});busy=true;later(()=>{busy=false;startStage(k)},2600)}

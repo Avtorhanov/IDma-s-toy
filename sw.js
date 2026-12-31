@@ -1,8 +1,10 @@
 /* Offline copy: fresh files from the network, the saved copy when there is no connection (or it is very slow). */
-const C='igrushka-4';
+const C='igrushka-5';
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const c=await caches.open(C),html=await (await fetch('index.html',{cache:'no-cache'})).text();
   const list=[...html.matchAll(/(?:src|href)="((?!https?:|#|data:)[^"]+)"/g)].map(m=>m[1]);
+  for(const name of 'night garden balloons bushes farm sea train winter space party'.split(' '))list.push('assets/scenes/'+name+'.webp');
+  for(const name of ['swallow','fish','leaf','meteor','moth'])list.push('assets/scenes/'+name+'.svg');
   for(const name of ['moon','owl','fir0','fir1','fir2',...['star','house','cap'].flatMap(k=>[0,1,2,3,4].map(i=>k+i))])list.push('assets/night/'+name+'.webp');
   for(const name of 'balloon0 balloon1 balloon2 balloon3 balloon4 balloon5 bud0 bud1 bud2 bud3 shell0 shell1 shell2 shell3 saturn mars earth venus jupiter wagon0 wagon1 wagon2 wheel gift0 gift1 tree0 tree1 mushroom apple hay mill fir penguin bunny sun snowman flower rocket train cow fish cake'.split(' '))list.push('assets/toys/'+name+'.webp');
   /* one missing picture must not cancel the whole offline copy */

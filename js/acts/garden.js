@@ -24,7 +24,7 @@ const HEAD={
 const STEM=`<path class="shd" d="M22 167 a28 4.5 0 1 0 56 0 a28 4.5 0 1 0 -56 0Z" fill="#1d6b1a" opacity=".28"/><g class="stem"><path d="M50 167 C46 140 56 110 50 66" stroke="#3a9a2c" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M50 142 C26 140 14 122 10 106 C32 106 48 118 50 142Z" fill="#4cb83a"/><path d="M46 136 C36 126 26 116 17 111" stroke="#8ede6d" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M50 128 C74 124 86 108 90 92 C68 92 52 104 50 128Z" fill="#5cc948"/><path d="M54 122 C64 112 74 102 83 97" stroke="#a2ea82" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>`;
 const TUFT0=`<path d="M34 169 C33 160 29 155 25 152 C35 153 38 160 39 165 C40 157 43 151 47 147 C46 156 47 162 47 169Z M55 169 C56 162 60 156 66 153 C63 160 63 165 63 169Z" fill="#3fa531"/>`;
 /* a sleeping bud: coloured petals wrapped in green, eyes shut */
-const BUD=C=>`<g class="bud">${toyImage('bud'+COL.indexOf(C),3,3,94,96)}<path d="M36 67 q4.5 4.5 9 0 M55 67 q4.5 4.5 9 0 M46.5 76 q3.5 3 7 0" stroke="#1d5c17" stroke-width="2.8" fill="none" stroke-linecap="round"/><circle cx="33" cy="73" r="3.6" fill="#ff7aa8" opacity=".6"/><circle cx="67" cy="73" r="3.6" fill="#ff7aa8" opacity=".6"/></g>`;
+const BUD=C=>`<g class="bud">${toyImage('bud'+COL.indexOf(C),3,3,94,96)}<g class="dew"><circle cx="31" cy="42" r="5" fill="#bffbff" opacity=".66"/><circle cx="29" cy="40" r="1.8" fill="white"/><circle cx="38" cy="47" r="2" fill="#fff" opacity=".83"/></g><path d="M36 67 q4.5 4.5 9 0 M55 67 q4.5 4.5 9 0 M46.5 76 q3.5 3 7 0" stroke="#1d5c17" stroke-width="2.8" fill="none" stroke-linecap="round"/><circle cx="33" cy="73" r="3.6" fill="#ff7aa8" opacity=".6"/><circle cx="67" cy="73" r="3.6" fill="#ff7aa8" opacity=".6"/></g>`;
 /* a thirsty seedling: round face, two big leaves, a heap of soil */
 const SEED=`<g class="seed"><path d="M50 164 V132" stroke="#3a9a2c" stroke-width="8" stroke-linecap="round"/><path d="M50 128 C40 98 16 92 2 98 C6 118 26 134 50 128Z" fill="#5cc948"/><path d="M42 122 C32 112 22 105 11 102" stroke="#a9ee8b" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M50 128 C60 98 84 92 98 98 C94 118 74 134 50 128Z" fill="#4cb83a"/><path d="M58 122 C68 112 78 105 89 102" stroke="#93e274" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="50" cy="118" r="21" fill="#8be06a"/><path d="M29 118 A21 21 0 0 0 71 118 A21 15 0 0 1 29 118Z" fill="#4cb83a" opacity=".45"/><path d="M50 98 C46 90 50 84 57 83 C58 90 56 95 50 98Z" fill="#4cb83a"/>${face(50,118,22,'#1f5417',false)}</g>`;
 const SOIL=`<g class="soil"><ellipse cx="50" cy="164" rx="42" ry="8" fill="#7d4f2b"/><path d="M12 163 C20 150 36 154 50 151 C64 154 80 150 88 163 Q50 171 12 163Z" fill="#a06a3c"/><circle cx="30" cy="160" r="2.2" fill="#6e4426"/><circle cx="66" cy="162" r="2.6" fill="#6e4426"/><circle cx="74" cy="157" r="1.8" fill="#c08a56"/></g>`;
@@ -53,9 +53,6 @@ const APPLE1=toySVG('apple');
 const TUFT=`<svg viewBox="0 0 60 36"><path d="M8 36 C8 22 4 14 0 9 C12 12 16 24 17 30 C18 16 24 6 32 0 C28 12 28 22 29 30 C32 20 40 13 50 10 C42 18 41 28 42 36Z" fill="#46b037"/></svg>`;
 const PEB=`<svg viewBox="0 0 60 26"><ellipse cx="22" cy="16" rx="18" ry="10" fill="#b8c0d2"/><ellipse cx="18" cy="12" rx="8" ry="3.5" fill="#e4e9f3"/><ellipse cx="46" cy="19" rx="11" ry="6.5" fill="#99a4bb"/></svg>`;
 const MINI=C=>`<svg viewBox="0 0 40 56"><path d="M20 56 V24" stroke="#2f8f24" stroke-width="4" stroke-linecap="round"/><path d="M20 46 C10 46 6 38 5 33 C14 33 19 38 20 46Z" fill="#46b037"/>${ringOf(6,a=>`<ellipse cx="20" cy="9" rx="5.5" ry="8" fill="${C.c}" transform="rotate(${a} 20 19)"/>`)}<circle cx="20" cy="19" r="6" fill="${C.id==='sunfl'?'#c9823f':'#ffd94f'}"/></svg>`;
-const tile=s=>`url("data:image/svg+xml,${encodeURIComponent(s.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))}")`;
-const FENCE=tile(`<svg viewBox="0 0 26 44" width="26" height="44"><rect x="0" y="17" width="26" height="5" fill="#f3e3cf"/><rect x="0" y="32" width="26" height="5" fill="#f3e3cf"/><path d="M5 44 V12 Q13 -2 21 12 V44Z" fill="#fff"/><path d="M17 44 V7 Q20 9 21 12 V44Z" fill="#e6d8ef"/></svg>`);
-const GRASS=tile(`<svg viewBox="0 0 80 24" width="80" height="24"><path d="M0 24 V14 Q5 16 7 20 Q8 8 15 2 Q14 12 17 19 Q21 11 28 9 Q25 16 27 20 Q31 6 40 0 Q37 12 40 19 Q45 11 52 10 Q49 16 51 20 Q56 9 63 4 Q61 14 64 19 Q69 12 80 14 V24Z" fill="#3a9f2f"/></svg>`);
 
 /* ---------- little helpers ---------- */
 /* 0 on a squarish tablet, 1 on a long phone: sizes are in vmin, so a tablet needs smaller ones to fit */
@@ -162,13 +159,9 @@ ACTS.garden={id:'garden',name:'Цветочки',cheer:'Ого!',tint:'#7fd0ff',
   el.rb=piece(el,'rainbow deco',RAINBOW,[50,Z(40,39),Z(100,112)],[50,Z(36,37),98]);
   [[[31,29,26],[68,20,30]],[[74,24,22],[26,32,24]]].forEach(([L,P],i)=>{const c=piece(el,'gcl deco',`<svg viewBox="0 0 124 66">${PUFF('#ffffff','#dcecfb')}</svg>`,L,P);c.style.setProperty('--dl',(-i*9)+'s')});
   el.sun=piece(el,'sun actor on',SUN,...SUNHOME());
-  mk('div','',el,`<svg class="bg hills" viewBox="0 0 1000 400" preserveAspectRatio="none"><path d="M0 60 Q160 -10 360 50 T720 40 T1000 50 V400 H0Z" fill="#b4e78a"/><path d="M0 96 Q240 30 520 90 T1000 70 V400 H0Z" fill="#8fd968"/></svg>`);
   const tree=piece(el,'tree actor',TREE,[4.5,Z(46,46),Z(22,30)],[11,Z(43,45),Z(27,34)]),house=piece(el,'house actor',HOUSE,[Z(92,92.5),Z(44,43),Z(24,32)],[82,Z(43,44.5),Z(28,38)]);
-  mk('div','fence',el).style.backgroundImage=FENCE;
-  mk('div','',el,`<svg class="bg lawn" viewBox="0 0 1000 300" preserveAspectRatio="none"><path d="M0 26 Q250 0 520 22 T1000 14 V300 H0Z" fill="#6fca4c"/><path d="M0 120 Q300 70 620 118 T1000 96 V300 H0Z" fill="#5fbd40"/><path d="M0 214 Q360 170 660 208 T1000 196 V300 H0Z" fill="#50ae35"/></svg>`);
   [[[27,66],[37,55]],[[50,60],[62,79]],[[68,60],[95,95]],[[6,74],[6,82]],[[74,63],[37,69]]].forEach(([L,P],i)=>piece(el,'tuft deco',i%3===2?PEB:TUFT,[...L,8],[...P,9]));
   const snail=piece(el,'snail actor',SNAIL,[Z(6,6.5),91,Z(14,17)],[12,Z(74,73),Z(16,19)]),bug=piece(el,'bug actor',LADYBUG,[94,90,Z(14,17)],[90,Z(73,72.5),Z(15,18)]),bee=piece(el,'bee actor',BEE,[25,Z(47,49),Z(11,13)],[50,Z(45,46),Z(12,15)]);
-  mk('div','fgrass',el).style.backgroundImage=GRASS;
 
   /* toys that always answer */
   toy(el.sun,()=>{const [x,y]=box(el.sun._k);spinK(el.sun._k);burst(x,y,{colors:GOLD,shapes:['star','dot'],n:14,r:26,g:.1});SFX.giggle(.9);say('Солнышко',{soft:true})});

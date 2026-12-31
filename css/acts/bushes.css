@@ -1,8 +1,4 @@
 /* bushes */
-.bushes .wd{height:100%}
-.bushes .bwp{display:none}
-@media (orientation:portrait){.bushes .bwl{display:none}.bushes .bwp{display:block}}
-.bushes .fl{animation:bushes-flow 4s ease-in-out infinite}
 .bushes .tree{transform:translate(-50%,-100%);width:min(var(--w),24vh)}
 .bushes .tree .in{animation:bushes-tree 7s ease-in-out infinite;animation-delay:var(--bd);transform-origin:50% 100%}
 .bushes .owl{pointer-events:auto;cursor:pointer}
@@ -72,7 +68,6 @@
 .bushes .trv{width:min(var(--w),15vh)}
 .bushes .cloth{width:min(var(--w),70vh)}
 }
-@keyframes bushes-flow{0%,100%{transform:translateX(-14px);opacity:.45}50%{transform:translateX(18px);opacity:.85}}
 @keyframes bushes-tree{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(.8deg)}}
 @keyframes bushes-flapl{from{transform:rotate(0)}to{transform:rotate(55deg)}}
 @keyframes bushes-flapr{from{transform:rotate(0)}to{transform:rotate(-55deg)}}

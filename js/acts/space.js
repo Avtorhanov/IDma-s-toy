@@ -27,7 +27,7 @@ const UFO=(k,c='#ff6fb5')=>`<svg viewBox="0 0 100 100"><path d="M22 54 A28 30 0 
 const BUB=(g,s=.72,y=14)=>`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#bff6ff" opacity=".22"/><g transform="translate(${50-50*s} ${y}) scale(${s})">${g}</g><circle cx="50" cy="50" r="46" fill="none" stroke="#fff" stroke-width="3" opacity=".9"/><ellipse cx="29" cy="27" rx="11" ry="6" fill="#fff" opacity=".75" transform="rotate(-38 29 27)"/></svg>`;
 
 /* planets: 100x100, the ball is r 36 in the middle */
-const ball=(name,mid,fc)=>`${toyImage(name,6,6,88)}<g clip-path="url(#spBall)" opacity=".64">${mid}</g><circle class="shade" cx="50" cy="50" r="36.4" fill="#152457"/>${fc}`;
+const ball=(name,mid,fc)=>`${toyImage(name,6,6,88)}<g clip-path="url(#spBall)" opacity=".64">${mid}</g><path d="M20 34 A34 34 0 0 1 46 16 M51 16 L53 16" stroke="#fff" stroke-width="2.5" opacity=".47" stroke-linecap="round" fill="none"/><circle class="shade" cx="50" cy="50" r="36.4" fill="#152457"/>${fc}`;
 const RING=`<g class="rs"><circle r="53" fill="none" stroke="#ffeab5" stroke-width="13"/><circle r="53" fill="none" stroke="#ff9fc0" stroke-width="13" stroke-dasharray="34 21.5"/><circle r="42" fill="none" stroke="#c58bff" stroke-width="5" stroke-dasharray="40 4"/></g>`;
 const ringHalf=s=>`<g transform="translate(50 54) rotate(-14) scale(1 .3)" clip-path="url(#${s})">${RING}</g>`;
 const crater=(x,y,r,c)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${(r*.8).toFixed(1)}" fill="${c}"/>`;
@@ -78,7 +78,7 @@ function show(e,on,d=600,from='scale(.9)'){if(!e||e._off===!on)return;e._off=!on
 function mkLand(el,k){const d=mk('div','land '+k,el.ground,LANDS[k]());
   const who=(html,L,P,snd)=>{const p=piece(d,'who toy actor',html,L,P);p._toy=()=>{hop(p._k,0,'-22%');snd?snd():SFX.giggle(R(.9,1.4))};return p};
   d._who=k==='home'?[]:k==='moon'?[who(ASTRO('mouse'),[27,18,17],[16,24,20]),who(ASTRO('cat'),[85,44,17],[86,76,20])]:[who(ALIEN(2),[25,20,17],[15,26,20]),who(ALIEN(3),[75,18,17],[85,24,20]),who(ALIEN(1),[90,52,15],[72,72,17])];
-  if(k==='home'){const b=piece(d,'base toy actor',BASE,[14.8,14,31],[16.5,13,30]);b._toy=()=>{b.querySelector('.res').animate([{transform:'translateY(0)'},{transform:'translateY(-34px)',offset:.35},{transform:'translateY(0)',offset:.7},{transform:'translateY(-12px)',offset:.85},{transform:'none'}],{duration:1100,easing:'ease-out'});SFX.giggle(1.2);say('Привет!',{soft:true})};d._who.push(b)}
+  if(k==='home'){const b=piece(d,'base toy actor',BASE,[14.8,14,31],[16.5,39,30]);b._toy=()=>{b.querySelector('.res').animate([{transform:'translateY(0)'},{transform:'translateY(-34px)',offset:.35},{transform:'translateY(0)',offset:.7},{transform:'translateY(-12px)',offset:.85},{transform:'none'}],{duration:1100,easing:'ease-out'});SFX.giggle(1.2);say('Привет!',{soft:true})};d._who.push(b)}
   return d}
 /* one rocket for the whole act: outlines to fill, or ready to fly */
 function mkRocket(el,ready){let p=el.rk;
@@ -130,6 +130,8 @@ function launchStage(el){let leg=0,v=0,h=null,raf=0,rg=null,said=0;const D=2300;
   function fly(){st.lock=true;const [id,nm,,pass]=LEGS[leg],from=el.land,to=el.lands[id]||(el.lands[id]=mkLand(el,id)),[x,y]=box(rk._k,.5,1);
     say('Пуск!');buzz(60);SFX.whoosh();tone(110,{f2:440,d:1.6,v:.2,type:'triangle'});smoke(x,y,26);flame(rk,1.15);rumble(1);
     for(let a=0;a<12;a++)later(()=>shake(a<11?.9-a*.07:0),a*55);
+    el.classList.add('aloft');
+    if(id==='home')later(()=>el.classList.remove('aloft'),2050);
     to.style.display='none';from.animate([{transform:'none'},{transform:'translateY(135%)'}],{duration:1100,easing:'cubic-bezier(.6,0,.9,.6)'}).onfinish=()=>{from.style.display='none'};
     rk._in.animate(EZ([{transform:'none'},{transform:'translateY(-7vh) scale(.94)',offset:.2},{transform:'translate(1.5vmin,-9vh) scale(.88) rotate(3deg)',offset:.4},{transform:'translate(-1.5vmin,-9vh) scale(.88) rotate(-3deg)',offset:.6},{transform:'translateY(-7vh) scale(.94)',offset:.8},{transform:'none'}]),{duration:3300});
     streaks(el);pass.forEach((k,i)=>later(()=>passBy(el,k,i),350+i*650));
@@ -144,7 +146,7 @@ function passBy(el,k,i){const d=mk('div','pass on',el,PSVG(k));el.insertBefore(d
 
 /* ---------- dev 3: big, middle, small ---------- */
 const SZ=[{k:'mars',w:22,nm:'Маленькая планета!',L:[36,43],P:[24,39],c:'#ff9f8a'},{k:'earth',w:31,nm:'Средняя планета!',L:[56,43],P:[74,39],c:'#8fd8ff'},{k:'jupiter',w:43,nm:'Большая планета!',L:[82,43],P:[40,59],c:'#ffe2b8'}];
-function sizeStage(el){show(el.sky,false);if(el.rk)el.rk._in.animate([{transform:'none'},{transform:'translateY(-130vh)'}],{duration:900,easing:'ease-in'}).onfinish=()=>{el.rk.style.display='none'};
+function sizeStage(el){el.classList.add('aloft');show(el.sky,false);if(el.rk)el.rk._in.animate([{transform:'none'},{transform:'translateY(-130vh)'}],{duration:900,easing:'ease-in'}).onfinish=()=>{el.rk.style.display='none'};
   if(el.land)el.land.animate([{transform:'none'},{transform:'translateY(135%)'}],{duration:900,easing:'ease-in'}).onfinish=()=>{el.land.style.display='none'};
   const S=el.solar=mk('div','layer solar',el),orb=mk('div','orb',S);const sun=el.sun=piece(S,'sun toy actor',SUN,[13,43,34],[21,19,33]);sun._toy=(x,y)=>{spinK(sun._k);burst(x,y,{colors:GOLD,shapes:['star','dot'],n:14,r:20});SFX.chime(6)};
   sun._s.animate([{transform:'scale(0)'},{transform:'scale(1.12)',offset:.7},{transform:'none'}],{duration:800,easing:'ease-out'});

@@ -27,12 +27,13 @@ const FIR=(()=>{const L=[[60,46],[49,58],[72,62],[40,83],[60,88],[82,86],[30,116
   ${L.map(([x,y],i)=>`<g class="lp" style="--i:${i}"><g class="lpg" style="--i:${i}"><circle cx="${x}" cy="${y}" r="8" fill="${NEON[i%6]}" opacity=".35"/><circle cx="${x}" cy="${y}" r="4.6" fill="${NEON[i%6]}"/><circle cx="${x-1.3}" cy="${y-1.5}" r="1.3" fill="#fff"/></g></g>`).join('')}
   <g class="lp" style="--i:11"><circle cx="60" cy="12" r="19" fill="url(#win-y)"/><path d="${starPath(60,12,11,5)}" fill="#ffd34d" stroke="#ffd34d" stroke-width="3" stroke-linejoin="round"/></g>
   <g>${heap(74,48,54,'cap c3')}${heap(44,37,46,'cap c2')}${heap(14,26,40,'cap')}</g></svg>`})();
-const FARFIR=`<svg viewBox="0 0 120 150">${toyImage('fir',-16,-4,152,157)}</svg>`;
 const HUT=`<svg viewBox="0 0 130 120">${mound(66,113,58)}
   <rect x="88" y="14" width="15" height="34" rx="3" fill="#a8503c"/><path d="M85 14 q0 -7 10 -7 q11 0 11 7 q0 4 -5 3 q-5 4 -8 0 q-8 3 -8 -3Z" fill="#fff"/>
   ${[0,1,2].map(i=>`<circle class="smk" style="--i:${i}" cx="95" cy="4" r="7" fill="#eef3ff"/>`).join('')}
   <rect x="18" y="54" width="94" height="58" rx="5" fill="#b0653a"/>${[63,74,85,96,106].map(y=>`<path d="M18 ${y} H112" stroke="#8c4a28" stroke-width="2.4"/>`).join('')}
   <path d="M65 18 L122 60 Q124 66 116 66 H14 Q6 66 8 60Z" fill="#7c2f5b" stroke="#7c2f5b" stroke-width="5" stroke-linejoin="round"/><path d="M65 18 L122 60 Q124 66 116 66 H90Z" fill="#5f2147" opacity=".6"/>
+  <path d="M14 66 Q40 76 65 66 Q89 76 116 66" fill="none" stroke="#593353" stroke-width="2"/>
+  ${[20,32,44,55,66,77,88,100,111].map((x,i)=>`<circle class="eave" style="--bulb:${i}" cx="${x}" cy="${i%4?71:69}" r="2.6" fill="${['#ff606e','#ffdc6b','#77fbe4'][i%3]}"/>`).join('')}
   <path d="M55 112 V86 Q55 74 66 74 Q77 74 77 86 V112Z" fill="#5f2f18"/><path d="M58 112 V87 Q58 77 66 77 Q74 77 74 87 V112Z" fill="#d9822b"/><circle cx="70.5" cy="96" r="2" fill="#5f2f18"/>
   ${[36,95].map(x=>`<circle class="lit" cx="${x}" cy="85" r="24" fill="url(#win-y)"/><circle cx="${x}" cy="85" r="13" fill="#f3d9b0"/><circle cx="${x}" cy="85" r="10" fill="#5a6cb5"/><circle class="lit" cx="${x}" cy="85" r="10" fill="#ffd34d"/><path d="M${x} 75 V95 M${x-10} 85 H${x+10}" stroke="#f3d9b0" stroke-width="2.6"/><path d="M${x-14} 98 q7 -5 14 -2 q8 -4 14 2Z" fill="#fff"/>`).join('')}
   <path d="M61 82 a7 7 0 1 0 10 0" fill="none" stroke="#2f9a5f" stroke-width="3.4"/><circle cx="66" cy="93.5" r="2" fill="#ff4d6d"/>
@@ -231,8 +232,7 @@ ACTS.winter={id:'winter',name:'Зима',cheer:'Красота!',tint:'#6257c8',
   /* a curtain of light: thin rays, each fades out at both ends */
   const A=(g,f)=>`<svg viewBox="0 0 1000 300" preserveAspectRatio="none">${Array.from({length:56},(_,i)=>{const t=i/56,h=120+46*Math.sin(t*23+f)+26*Math.sin(t*57+f),y=190+44*Math.sin(t*7+f)+16*Math.sin(t*15);return `<rect x="${(t*1000).toFixed(1)}" y="${(y-h).toFixed(1)}" width="18.4" height="${h.toFixed(1)}" fill="url(#${g})" opacity="${(.62+.3*Math.sin(t*41+f*2)).toFixed(2)}"/>`}).join('')}</svg>`;
   mk('div','aur',el,A('win-a',0));mk('div','aur b',el,A('win-c',2.2)).style.top='-5%';
-  mk('div','',el,`<svg class="bg" viewBox="0 0 1000 300" preserveAspectRatio="none" style="height:53%">${DEFS}<path d="M0 70 Q150 10 330 52 T700 40 T1000 60 V300 H0Z" fill="#bcd9f5"/><path d="M0 92 Q240 40 520 84 T1000 74 V300 H0Z" fill="url(#win-g)"/><path d="M0 176 Q300 128 620 170 T1000 158 V300 H0Z" fill="#f4f9ff"/></svg>`);
-  [[2,57,15,4,53.5,15],[26,55,13,50,52,17],[54,56,16,62,52.5,13],[87,57,20,95,54,19],[78,56,13,96,53,12]].forEach(([a,b,w,c,d,v])=>piece(el,'far bt deco',FARFIR,[a,b,w],[c,d,v]));
+  mk("div","",el,`<svg width="0" height="0">${DEFS}</svg>`);
   const W=el.W;W.hut=piece(el,'bt',HUT,...YARD.hut);W.fir=piece(el,'bt',FIR,...YARD.fir);W.bush=piece(el,'bt actor',ROWAN,...YARD.bush);W.pond=piece(el,'deco',POND,...YARD.pond);W.peng=piece(el,'bt drift actor',DRIFT(PENG,26),...YARD.peng);W.bun=piece(el,'bt drift actor',DRIFT(BUNNY,24),...YARD.bun);
   const shake=(t,x,y,n)=>{wiggle(t.k,700);slide();snowPuff(x,y,{n:22,r:22});later(()=>{const [a,b]=box(t.k,.5,.9);snowPuff(a,b,{n:10,r:14,g:.2})},600);bell(n,.3)};
   T(W.hut,[.5,.42],(x,y,n,t)=>{shake(t,x,y,n);say('Домик',{soft:true});later(()=>{[.28,.73].forEach(q=>{const [a,b]=box(t.k,q,.7);ring(a,b,'#ffd34d',14)})},450)},(x,y,t)=>{hopS(t.p._s,0,'-6%');tone(180,{d:.12,v:.2,type:'triangle'});tone(180,{t:.16,d:.12,v:.2,type:'triangle'});for(let k=0;k<4;k++){const [a,b]=box(t.k,.73,.02),q=R(3,5)*U();part(a+R(-2,2)*U(),b,q,'dot','#eef3ff',[{transform:'scale(.4)',opacity:.9},{transform:`translate(${R(0,8)*U()}px,${-R(10,18)*U()}px) scale(1.8)`,opacity:0}],1500,k*130)}});

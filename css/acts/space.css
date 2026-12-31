@@ -79,3 +79,15 @@
 @keyframes space-flk{from{transform:scale(1.05,.94)}to{transform:scale(.94,1.06)}}
 @keyframes space-gl{0%,100%{opacity:.35;transform:scale(1.05)}50%{opacity:.7;transform:scale(1.22)}}
 @media (prefers-reduced-motion:reduce){.space .gsp,.space .rays,.space .stars i{animation:none}}
+.space .neb{opacity:.22}
+.space .home .grd{opacity:0}
+/* Move the painted horizon below the viewport as the landing pad drops away. */
+.space .painting{background:none}
+.space .painting::before{content:"";position:absolute;inset:0;background:var(--landscape) center/100% 100% no-repeat;transform-origin:50% 0}
+.space.aloft .painting::before{transform:scale(1.62)}
+@media (orientation:portrait){
+  .space .painting::before{background-size:max(100%,92vh) 100%}
+}
+@media (prefers-reduced-motion:no-preference){
+  .space .painting::before{transition:transform 1.15s ease-in-out}
+}

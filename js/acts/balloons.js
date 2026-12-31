@@ -133,15 +133,10 @@ const FLOWER=(x,y,c)=>`<g transform="translate(${x},${y})"><g fill="${c}"><circl
 
 function scenery(el){
   mk('div','sun',el);
-  [[13,90,24,30],[27,115,17,80]].forEach(([top,dur,w,o])=>{const c=mk('div','cloud',el,CLOUD);c.style.cssText=`top:${top}%;width:${w}vmin;opacity:.9;animation-duration:${dur}s;animation-delay:${-dur*o/100}s`});
   const hb=mk('div','drifter',el),h=piece(hb,'hab toy',AIR,'');h._toy=()=>{hop(h._k,0,'-22%');hiss({d:.7,v:.25,f:500,q:.5,a:.05});h._k.querySelector('.fire').animate([{transform:'scale(1)'},{transform:'scale(2.2)'},{transform:'scale(1)'}],{duration:700});const [x,y]=box(h._k,.5,.75);burst(x,y,{colors:HEARTS,shapes:['heart'],n:6,r:12,g:-.4});say('Зайка летит!',{soft:true})};
-  mk('div','hills',el,'<svg viewBox="0 0 1000 120" preserveAspectRatio="none"><path d="M0 70 Q160 0 330 52 T640 40 T1000 46 V120 H0Z" fill="#b9e4b4"/><path d="M0 92 Q240 34 480 78 T1000 70 V120 H0Z" fill="#8fd3a0"/></svg>');
   mk('div','bunt l',el,BUNT);mk('div','bunt r',el,BUNT);
   const w=el.wheel=piece(el,'wheel toy',WHEEL_IN,[82,43,56],[78,53,56]),rim=w._k.querySelector('.rim');w._toy=(x,y)=>{SFX.whoosh();sparkleAt(x,y);const sp=v=>rim.getAnimations({subtree:true}).forEach(a=>{a.playbackRate=v});sp(9);clearTimeout(w._tm);w._tm=later(()=>sp(1),1800)};
   const t=el.tent=piece(el,'tent toy',TENT,[33,83,62],[33,72,66]);t._toy=()=>{jelly(t._s);SFX.boing(1.1);const p=t._k.querySelector('.peek');p.animate(EZ([{transform:'translateY(60px)'},{transform:'translateY(0)',offset:.2},{transform:'translateY(0)',offset:.8},{transform:'translateY(60px)'}]),{duration:1900});say('Ку-ку!',{soft:true})};
-  mk('div','ground',el,'<svg viewBox="0 0 1000 200" preserveAspectRatio="none"><path d="M0 26 Q500 -20 1000 26 V200 H0Z" fill="#46b685"/><path d="M0 74 Q500 26 1000 74 V200 H0Z" fill="#33a273"/><path d="M-40 176 Q500 84 1040 176 V200 H-40Z" fill="#ffe3b0" opacity=".9"/></svg>');
-  [[4,82,'#fff'],[17,90,'#ffc2dc'],[60,80,'#fff'],[95,86,'#ffe27a'],[72,91,'#ffc2dc'],[40,80,'#ffe27a']].forEach(([x,y,c])=>piece(el,'flw deco',`<svg viewBox="-9 -9 18 18">${FLOWER(0,0,c)}</svg>`,[x,y,4.4],[x,y-5,5]));
-  [[11,78],[29,86],[49,85],[67,77],[86,81],[78,90],[54,93]].forEach(([x,y],i)=>piece(el,'tuft deco',`<svg viewBox="0 0 30 18"><path d="M4 17 Q4 8 0 4 M11 17 Q11 6 9 0 M18 17 Q18 7 22 1 M25 17 Q25 10 30 6" stroke="${i%2?'#7fd49a':'#23875f'}" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg>`,[x,y,4.5],[x,y-4,6]));
 }
 
 /* where friends stand: feet at x%, y%; in portrait they make two rows */

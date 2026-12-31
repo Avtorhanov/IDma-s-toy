@@ -1,8 +1,5 @@
 /* party: a garden at night. Places live here, not in the js: portrait, wide and squarish landscape differ a lot */
 .party .moon{--x:66.6%;--y:36%;--w:15vmin;z-index:0}
-.party .hills{position:absolute;left:0;right:0;bottom:20%;height:36%;pointer-events:none}
-.party .hills svg{display:block;width:100%;height:100%}
-.party .tree{z-index:0;transform:translate(-50%,-100%)}
 .party .lamp{animation:party-lamp 1.8s ease-in-out infinite}
 .party .sky{position:absolute;inset:0;pointer-events:none;z-index:0}
 .party .rider{position:absolute;top:0}
@@ -88,7 +85,6 @@
 /* wide landscape: phone */
 @media (orientation:landscape){
  .party .table{height:29%}
- .party .hills{bottom:22%}
  .party .cake{--w:min(74vmin,44vw);bottom:6%}
  .party .halo{top:48%}
  .party .guest{--w:min(30vmin,15vw);--y:77%}
@@ -97,8 +93,6 @@
  .party .gift0{--x:17.5%}.party .gift1{--x:82.5%}
  .party .bal{--w:10vmin;--y:44%}
  .party .bal0{--x:17.3%}.party .bal1{--x:82.7%}
- .party .tree{--w:44vmin;--y:80%}
- .party .tree0{--x:2%}.party .tree1{--x:98%}
  .party .tray{--gp:1.6vmin;--tw:18.5vmin;bottom:4vmin}
  .party .tray0{left:calc(16.3% - 31vmin)}.party .tray1{right:calc(16.3% - 31vmin)}
  .party.fin .cake{scale:.86}
@@ -119,7 +113,6 @@
 @media (orientation:portrait){
  .party .moon{--x:50%;--y:23%;--w:16vmin}
  .party .table{height:45%}
- .party .hills{bottom:38%;height:22%}
  .party .cake{--w:min(90vmin,44vh);bottom:29%}
  .party .halo{top:36%}
  .party .guest{--w:min(28vmin,15vh)}
@@ -130,8 +123,6 @@
  .party .gift0{--x:26%}.party .gift1{--x:74%}
  .party .bal{--w:min(14vmin,8vh);--y:20%}
  .party .bal0{--x:9%}.party .bal1{--x:91%}
- .party .tree{--w:52vmin;--y:58%}
- .party .tree0{--x:0%}.party .tree1{--x:100%}
  .party .flag:nth-of-type(4n+1),.party .bulb:nth-of-type(4n+2){display:none}
  .party .tray{--gp:min(2.4vmin,1.2vh);--tw:min(23vmin,10.4vh);left:50%;transform:translateX(-50%);flex-wrap:nowrap}
  .party .tray0{bottom:calc(min(23vmin,10.4vh) + min(2.4vmin,1.2vh)*2 + 5vmin)}.party .tray1{bottom:2.6vmin}

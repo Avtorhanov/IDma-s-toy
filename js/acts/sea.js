@@ -47,7 +47,9 @@ const SHELL=({c,d,l})=>svg(120,110,`<ellipse cx="60" cy="101" rx="52" ry="7" fil
   <g class="lo"><path d="${fan(60,78,50,62,7,14)}" fill="${c}"/><path d="${fan(60,78,42,53,7,12)}" fill="${l}"/><path d="${ribs(60,78,42,53,7)}" stroke="${c}" stroke-width="3" stroke-linecap="round" opacity=".55"/></g>
   <circle class="glow" cx="60" cy="68" r="27" fill="#fff"/><g class="pearl"><circle cx="60" cy="68" r="17" fill="url(#pg)"/><ellipse cx="53" cy="60" rx="4.5" ry="3" fill="#fff"/>${face(60,69,13,'#6b4a8f',false)}</g>
   <path d="M8 74 Q12 100 60 102 Q108 100 112 74 Q60 92 8 74Z" fill="${c}"/><path d="M60 88 V100 M38 87 L42 98 M82 87 L78 98 M22 83 L28 93 M98 83 L92 93" stroke="${d}" stroke-width="3.4" stroke-linecap="round" opacity=".6"/><path d="M8 74 Q60 92 112 74" stroke="${l}" stroke-width="4" fill="none" stroke-linecap="round"/>
-  <g class="lc">${toyImage('shell'+FC.findIndex(f=>f.c===c),4,-3,112,111)}<path d="M41 60 q6 6 12 0 M67 60 q6 6 12 0 M56 70 q4 4 8 0" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round"/><ellipse cx="36" cy="68" rx="5" ry="3.4" fill="#fff" opacity=".45"/><ellipse cx="84" cy="68" rx="5" ry="3.4" fill="#fff" opacity=".45"/></g>`);
+  <g class="lc">${toyImage('shell'+FC.findIndex(f=>f.c===c),4,-3,112,111)}<path d="M27 50 Q60 21 93 50" fill="none" stroke="#fff7d4" stroke-width="4.3" stroke-linecap="round" stroke-dasharray=".1 8"/>
+  <path class="ink-spark" d="M58 19 Q59 27 66 28 Q59 29 58 37 Q57 29 50 28 Q57 27 58 19" fill="#fff"/>
+  <path d="M41 60 q6 6 12 0 M67 60 q6 6 12 0 M56 70 q4 4 8 0" stroke="${INK}" stroke-width="3.2" fill="none" stroke-linecap="round"/><ellipse cx="36" cy="68" rx="5" ry="3.4" fill="#fff" opacity=".45"/><ellipse cx="84" cy="68" rx="5" ry="3.4" fill="#fff" opacity=".45"/></g>`);
 
 /* sea friends, each with its own trick */
 const OCTO=()=>{const arm=(x,d,i)=>`<g class="arm" style="transform-origin:${x}px 84px;animation-delay:${-i*.37}s"><path d="${d}" stroke="currentColor" stroke-width="13" fill="none" stroke-linecap="round"/></g>`;
@@ -248,10 +250,8 @@ ACTS.sea={id:'sea',name:'Море',cheer:'Класс!',tint:'#1e88d6',bg:'linear
  tell:{dev:['Открой ракушки!','Отведи рыбок домой!','Какая ракушка подходит?','Мама-рыбка ищет малышей!'],simple:['Открой ракушки!','Лопни пузыри!','Поиграй с морскими друзьями!']},
  build(el){
   [6,34,66].forEach((x,i)=>{const r=mk('div','ray',el);r.style.left=x+'%';r.style.animationDelay=(-i*1.7)+'s'});
-  mk('div','',el,`<svg class="surf" viewBox="0 0 1000 60" preserveAspectRatio="none"><path d="M0 0 H1000 V26 Q960 44 910 28 T810 30 T700 26 T600 32 T490 26 T390 32 T280 26 T180 32 T80 28 Q30 40 0 28Z" fill="#fff" opacity=".22"/></svg>`);
   [[38,'rgba(16,86,170,.5)',30,46,0],[52,'rgba(16,86,170,.38)',24,38,1],[22,'rgba(255,255,255,.28)',20,58,0]].forEach(([y,c,w,d,b],i)=>{const s=mk('div','school'+(b?' back':''),el,SCHOOL(c));s.style.cssText=`top:${y}%;width:${w}vmin;animation-duration:${d}s;animation-delay:${-d*(.2+i*.27)}s`});
   piece(el,'deco ship',SHIP,[33,50,58],[36,52,74]);
-  mk('div','',el,`<svg class="bg hills" viewBox="0 0 1000 200" preserveAspectRatio="none"><path d="M0 60 Q60 10 130 44 Q190 6 250 60 Q330 96 420 78 Q520 40 600 74 Q690 100 760 46 Q830 0 900 40 Q950 20 1000 50 V200 H0Z" fill="#1667b3" opacity=".7"/><path d="M0 104 Q90 60 190 96 T420 104 T640 92 T840 88 T1000 84 V200 H0Z" fill="#1b7fb8" opacity=".75"/></svg>`);
   const weed=(L,P,c,i)=>{const p=piece(el,'deco weed',WEED(c),L,P);p.style.setProperty('--dl',(-i*.9)+'s')};
   weed([25,64,11],[22,64,15],'#1f9a78',0);weed([72,62,12],[82,62.5,17],'#1f9a78',1);
   /* corals ring like bells */
@@ -260,7 +260,6 @@ ACTS.sea={id:'sea',name:'Море',cheer:'Класс!',tint:'#1e88d6',bg:'linear
   coral(CORAL('#ff6fa5','#ffc2dc'),[4,65,22],[7,64.5,27],0);coral(TUBES('#ffb84d','#b85c00','#ffe0a0'),[96,69,19],[95,67,22],5);
   coral(BRAIN('#4fd1a5','#1f8f6c'),[11,71.5,13],[27,66.6,18],2);coral(ANEM('#ff8a5c','#ffd9bd'),[77,70,15],[74,66.4,18],3);
   weed([1,88,11],[-1,84,15],'#2fb36b',2);weed([99,88,11],[101,84,15],'#2fb36b',3);
-  mk('div','',el,`<svg class="bg sand" viewBox="0 0 1000 200" preserveAspectRatio="none"><path d="M0 34 C120 18 220 20 320 32 S520 42 640 30 S880 18 1000 30 V200 H0Z" fill="#f9dc9a"/><path d="M0 96 C160 78 300 80 460 94 S800 96 1000 80 V200 H0Z" fill="#f1c878"/><path d="M0 158 C200 138 380 140 560 152 S860 150 1000 140 V200 H0Z" fill="#e8b861"/><path d="M90 66 q40 -10 80 0 M330 72 q36 -9 72 0 M640 62 q40 -10 80 0 M200 128 q40 -9 80 0 M560 122 q36 -9 72 0 M820 116 q40 -9 80 0" stroke="#dba94f" stroke-width="3" fill="none" stroke-linecap="round" opacity=".5"/></svg>`);
   el.walker=friend(el,'crab',[20,74,12],[42,69,15],'walker');el.sstar=friend(el,'star',[50.5,92,10],[50,80,13]);
   el.rest=[[[16,32],[28,20]],[[40,45],[71,29]],[[62,30],[29,39]],[[85,44],[71,49]]];el.fish=[];el.shells=[];
   every(()=>{if(Math.random()<.7)bubble(R(.05,.95)*innerWidth,innerHeight*.8,R(1.5,3.5)*U(),R(2600,4200),innerHeight*R(.4,.7))},900);

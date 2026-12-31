@@ -20,6 +20,8 @@ ${wheel(222,214,20,'sm')}
 <rect x="126" y="92" width="9" height="80" fill="${GLD}"/><rect x="168" y="92" width="9" height="80" fill="${GLD}"/>
 <path d="M26 64 H108 V172 H26 Q22 172 22 166 V70Z" fill="${TEAL}"/><path d="M22 140 H108 V172 H26 Q22 172 22 166Z" fill="${TEAL2}"/>
 <rect x="36" y="78" width="58" height="50" rx="10" fill="#fff3c9" stroke="${GLD}" stroke-width="6"/><path d="M46 118 L66 86 M62 120 L82 88" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+<path d="M32 55 H96 M31 161 H99 M115 153 H176" stroke="#ffebae" stroke-width="4" stroke-dasharray="1 11" stroke-linecap="round"/>
+<path d="M139 126 H165 M141 133 H162" stroke="#166d76" stroke-width="4" stroke-linecap="round"/>
 <rect x="36" y="146" width="58" height="8" rx="4" fill="${GLD}"/>
 <path d="M8 66 Q10 44 34 42 H98 Q122 44 122 66Z" fill="${RED}"/><path d="M8 60 H122 V68 Q122 72 118 72 H12 Q8 72 8 68Z" fill="#c42a47"/>
 <circle cx="236" cy="130" r="55" fill="${INK}"/><circle cx="236" cy="130" r="48" fill="${GLD}"/><circle cx="236" cy="130" r="43" fill="#fff0d9"/>
@@ -85,7 +87,7 @@ function motor(el){const m={v:0,to:0,pos:0,raf:0,last:0,acc:0,beat:0,scroll:true
   m.go=to=>{m.to=to;if(!m.raf){m.last=performance.now();m.raf=requestAnimationFrame(tick)}};
   function tick(now){m.raf=0;if(!el.isConnected||!started)return;const dt=Math.min(.05,(now-m.last)/1000);m.last=now;m.v+=(m.to-m.v)*Math.min(1,dt*2.4);if(!m.to&&m.v<.015)m.v=0;
     const d=m.v*dt*95;m.pos+=d;const a=(m.wa=(m.wa||0)+d/8.5);roll(el.E,a);el.W.forEach(w=>roll(w,a*1.5));
-    if(m.scroll){const u=U(),tile=1.3*Math.max(innerWidth,innerHeight);m.sc=(m.sc||0)+d*u;el.par.forEach(([e,k])=>{e.style.transform=`translateX(${(-(m.sc*k)%tile).toFixed(1)}px)`});const sl=6*u;el.rails.forEach(r=>{r.style.transform=`translateX(${(-m.sc%sl).toFixed(1)}px)`});el.tl.style.transform=`translateX(${(-m.sc%(.3*innerWidth)).toFixed(1)}px)`}
+    if(m.scroll){const u=U(),tile=1.3*Math.max(innerWidth,innerHeight);m.sc=(m.sc||0)+d*u;el.par.forEach(([e,k])=>{e.style.transform=`translateX(${(-(m.sc*k)%(e===el.panorama?2*tile:tile)).toFixed(1)}px)`});const sl=6*u;el.rails.forEach(r=>{r.style.transform=`translateX(${(-m.sc%sl).toFixed(1)}px)`});el.tl.style.transform=`translateX(${(-m.sc%(.3*innerWidth)).toFixed(1)}px)`}
     m.acc+=d;if(m.acc>15){m.acc=0;m.beat++;puff(el.E,{s:.9,dx:m.scroll?-10-14*m.v:-6,heart:m.hearts&&m.beat%2});chuff(.35+.3*m.v,m.beat%2)}
     if(m.v||m.to)m.raf=requestAnimationFrame(tick)}
   return m}
@@ -210,9 +212,6 @@ function signalStage(el){duck(el);ensure(el);modeCls(el,'ride');el.E.classList.a
 
 /* ---------- landscape tiles, 1000 wide, drawn twice so they can scroll for ever ---------- */
 const tile=(cls,h,s)=>`<svg class="${cls}" viewBox="0 0 2000 ${h}"><g>${s}</g><g transform="translate(1000 0)">${s}</g></svg>`;
-const peak=(x,w,h,c,c2,H)=>`<path d="M${x-w} ${H} L${x} ${H-h} L${x+w} ${H}Z" fill="${c}" stroke="${c}" stroke-width="16" stroke-linejoin="round"/><path d="M${x} ${H-h} L${x+w} ${H} H${x+w*.15}Z" fill="${c2}" opacity=".55"/><path d="M${x} ${H-h} L${x-w*.26} ${H-h*.74} L${x-w*.09} ${H-h*.8} L${x+w*.05} ${H-h*.7} L${x+w*.26} ${H-h*.74}Z" fill="#fff3e4" stroke="#fff3e4" stroke-width="7" stroke-linejoin="round"/>`;
-const FAR=peak(170,150,190,'#f2a68c','#e08a7c',260)+peak(500,190,235,'#ee9b86','#d97f78',260)+peak(820,165,180,'#f2a68c','#e08a7c',260)+peak(330,110,120,'#f6b697','#ea9d88',260)+peak(670,100,115,'#f6b697','#ea9d88',260);
-const HILLS=`<path d="M0 60 Q120 0 260 50 T520 44 T780 40 T1000 60 V150 H0Z" fill="#e7a95c"/><path d="M0 100 Q160 50 330 92 T660 84 T1000 100 V150 H0Z" fill="#d9b55a"/>`;
 const svgIn=(s,x,y,w)=>`<g transform="translate(${x} ${y}) scale(${w/60})">${s.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>`;
 const NEAR=svgIn(TREES[1],40,10,58)+svgIn(TREES[0],230,0,66)+svgIn(TREES[2],420,22,50)+svgIn(TREES[3],600,4,62)+svgIn(TREES[1],690,26,44)+svgIn(TREES[2],880,8,60);
 
@@ -224,15 +223,18 @@ ACTS.train={id:'train',name:'Паровозик',cheer:'Ту-ту!',tint:'#f58a5
  tell:{dev:['Разбуди паровозик!','Положи фигурки в вагончики!','Веди паровозик по рельсам!','Нажми и держи!'],simple:['Разбуди паровозик!','Посади зверят в вагончики!','Зажги зелёный свет!']},
  build(el){
   el.sun=piece(el,'tsun deco actor',SUN,'');
-  [[12,80,24,20],[22,110,17,62]].forEach(([top,dur,w,o])=>{const c=mk('div','cloud',el,CLOUD);c.style.cssText=`top:${top}%;width:${w}vmin;animation-duration:${dur}s;animation-delay:${-dur*o/100}s;opacity:.75`});
-  const l1=mk('div','par p1',el,tile('',260,FAR)),l2=mk('div','par p2',el,tile('',150,HILLS));mk('div','grd',el);const l3=mk('div','par p3',el,tile('',90,NEAR));
-  el.par=[[l1,.06],[l2,.2],[l3,.62]];
+  const near=mk("div","par p3",el,tile("",90,NEAR));
+  el.par=[[el.panorama,.09],[near,.62]];
   el.house=piece(el,'house deco',HOUSE,'');
   /* tunnel: rock and dark hall behind the train, stone arches in front of it */
   el.tun=mk('div','tun',el,`<svg class="rock" viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0 100 L18 62 L34 48 L48 12 L70 -5 H930 L952 14 L968 46 L984 60 L1000 100Z" fill="#a9606f"/><path d="M18 62 L34 48 L48 12 L60 30 L46 66 L30 80Z M930 -5 L952 14 L968 46 L950 40Z" fill="#c27a7c"/><path d="M30 44 Q200 34 400 42 T760 38 T970 44 V52 Q760 45 560 50 T200 46 T24 54Z M52 14 Q240 6 460 13 T950 12 V17 Q700 12 480 18 T50 20Z" fill="#fff" opacity=".08"/></svg><div class="den" style="left:40%;top:23%">${animal('hedgehog')}</div><div class="den" style="left:60%;top:27%">${animal('fox')}</div><div class="hall"></div>`);el.tl=mk('div','tlights',el.tun.querySelector('.hall'));for(let k=0;k<11;k++){const g=mk('i','',el.tl);g.style.left=(k*30+4)+'vw'}
   [[14,22,8,'#ffd23f'],[24,34,6,'#7fe0e6'],[38,14,9,'#ff9ec4'],[47,30,7,'#ffd23f'],[58,18,6,'#7fe0e6'],[66,35,8,'#b9a2ff'],[78,16,8,'#ff9ec4'],[88,30,6,'#ffd23f']].forEach(([x,y,w,c])=>{const g=mk('div','gem',el.tun,GEM(c));g.style.cssText=`left:${x}%;top:${y*.8}%;width:${w}vmin`});
   /* flowers on the meadow between the two tracks (portrait) */
   [[9,51,'#ff6f7d'],[30,58,'#fff'],[93,50,'#ffd23f'],[66,49.5,'#fff'],[12,97.5,'#ffd23f'],[88,97,'#ff6f7d'],[93,63,'#ff6f7d'],[7,64,'#ffd23f']].forEach(([x,y,c])=>{const t=mk('div','tuft',el,TUFT(c));t.style.cssText=`left:${x-4}%;top:${y-2}%;width:8vmin`});
+  mk('div','viaduct',el,`<svg viewBox="0 0 400 70" preserveAspectRatio="none">${[0,100,200,300].map(x=>`<g transform="translate(${x} 0)">
+    <path d="M0 0 H100 V68 H92 V54 A42 42 0 0 0 8 54 V68 H0Z" fill="#984e48"/>
+    <path d="M5 64 V54 A45 45 0 0 1 95 54 V64" fill="none" stroke="#df9471" stroke-width="8" stroke-dasharray="12 2"/>
+    <path d="M0 3 H100" stroke="#ffc687" stroke-width="6"/></g>`).join('')}</svg>`);
   mk('div','rail up',el,'<i></i>');mk('div','rail lo',el,'<i></i>');el.rails=[...el.querySelectorAll('.rail i')];
   mk('div','plat',el);
   el.tr=mk('div','layer tr',el);

@@ -1,9 +1,5 @@
 /* balloons: a fair in the park */
 .balloons .sun{position:absolute;left:57%;top:46%;width:52vmin;height:52vmin;border-radius:50%;background:radial-gradient(circle,#fff6d0 0 34%,rgba(255,246,208,.45) 36% 48%,rgba(255,246,208,.18) 50% 68%,rgba(255,246,208,0) 70%);transform:translate(-50%,-50%);pointer-events:none}
-.balloons .hills,.balloons .ground{position:absolute;left:0;width:100%;pointer-events:none}
-.balloons .hills{bottom:20%;height:20%}
-.balloons .ground{bottom:0;height:27%}
-.balloons .hills svg,.balloons .ground svg{display:block;width:100%;height:100%}
 .balloons .bunt{position:absolute;top:33%;width:46vw;pointer-events:none}
 .balloons .bunt svg{display:block;width:100%;height:auto;overflow:visible}
 .balloons .bunt.l{right:67%;transform:scaleX(-1)}
@@ -49,8 +45,6 @@
 .balloons .near>.in>.sq{transform:scale(1.05)}
 @media (orientation:portrait){
  .balloons .sun{left:48%;top:45%;width:62vmin;height:62vmin}
- .balloons .hills{bottom:27%;height:14%}
- .balloons .ground{height:32%}
  .balloons .bunt{top:52%}
  .balloons .drifter{top:18%}
  .balloons .hab{--w:20vmin}

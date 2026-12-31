@@ -7,7 +7,7 @@
       (the hint hand and the automatic test both follow it),
     hint() optional, own hint instead of demoGesture(gesture()),
     lock,miss,selfHint,dragging(),holding(),relayout()} */
-function stageDone(){if(busy)return;busy=true;
+function stageDone(){if(busy)return;busy=true;sceneryCheer(SEL);
   if(stageIx>=stages.length-1){later(complete,1100);return}
   later(()=>{rain(36);SFX.tada();gCheer();renderDots(false,true);say(pick(PRAISE))},700);
   later(()=>{busy=false;startStage(stageIx+1)},2700)}

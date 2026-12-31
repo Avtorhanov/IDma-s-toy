@@ -1,6 +1,6 @@
 /* farm */
-.farm{--hh:62%;--gh:50%;--rb:46%;--rw:25%}
-@media (orientation:portrait){.farm{--hh:74%;--gh:64%;--rb:61.5%;--rw:50%}}
+.farm{--rb:46%;--rw:25%}
+@media (orientation:portrait){.farm{--rb:61.5%;--rw:50%}}
 .farm .k{transform-origin:50% 95%}
 .farm .hd,.farm .mo,.farm .tl,.farm .wg,.farm .blades{transform-box:fill-box}
 .farm .hd{transform-origin:50% 85%}

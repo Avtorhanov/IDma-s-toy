@@ -50,6 +50,7 @@ const GUESTS=[
  {k:'bear',n:'Мишка',i:'drum',c:'#3a86ff',d:'#2563cf',h:['#ffd23f','#ff4d6d',50,34,8,1],p:.72}];
 function guestSvg(g){const F=AN[g.k].fur,I=INS[g.i],arm=m=>`<g class="arm ${m?'ar':'al'}"><g ${m?'transform="matrix(-1 0 0 1 100 0)"':''}><path d="M29 102 L21 124" stroke="${g.d}" stroke-width="13" stroke-linecap="round"/><circle cx="20.5" cy="127" r="8.5" fill="${F}"/></g></g>`;
   return `<svg viewBox="0 0 100 140"><path d="M22 230 V114 Q22 86 50 86 Q78 86 78 114 V230Z" fill="${g.c}"/><path d="M36 87 Q50 104 64 87 Q50 82 36 87Z" fill="${F}"/><circle cx="50" cy="106" r="2.6" fill="#fff" opacity=".9"/><circle cx="50" cy="118" r="2.6" fill="#fff" opacity=".9"/><circle cx="50" cy="130" r="2.6" fill="#fff" opacity=".9"/>
+   <path d="M37 89 L50 94 L63 89 V102 L50 97 L37 102Z" fill="${g.d}" stroke="#fff4cc" stroke-width="1.6" stroke-linejoin="round"/><circle cx="50" cy="96" r="4" fill="#ffce55"/>
    ${arm(0)}${arm(1)}<g class="hd">${HEADIN(g.k)}${HAT(...g.h)}</g><g class="ins">${I.s}${I.a(F,g.d)}</g></svg>`}
 /* friends from the gifts: head, shoulders and paws that hold the edge of the box */
 const palSvg=(k,c,h)=>`<svg viewBox="0 0 100 100"><path d="M24 150 V108 Q24 86 50 86 Q76 86 76 108 V150Z" fill="${c}"/>${HEADIN(k)}${HAT(...h)}</svg>`;
@@ -59,7 +60,6 @@ const HEDGE=(()=>{let s='<svg viewBox="0 0 200 90"><g fill="#1f6b62">',f='',l=''
   return s+`<rect y="22" width="200" height="140"/></g><g fill="#2a8272">${l}</g>${f}</svg>`})();
 const PAL2=['#ffd23f','#4dd8e6','#ff6fb5','#5fd068','#ff9f1c','#b48bff'];
 const NOTE=c=>`<svg viewBox="0 0 30 40"><g stroke="#fff" stroke-width="4" paint-order="stroke" stroke-linejoin="round"><path d="M12 32 V6 L27 2 V11 L16 14 V32Z" fill="${c}"/><ellipse cx="10" cy="32" rx="7.5" ry="6" fill="${c}"/></g></svg>`;
-const TREE=`<svg viewBox="0 0 120 170"><rect x="53" y="90" width="14" height="80" rx="5" fill="#2a1450"/><g fill="#3c1f73"><circle cx="60" cy="52" r="42"/><circle cx="30" cy="78" r="29"/><circle cx="90" cy="78" r="29"/></g><g fill="#4d2a8c"><circle cx="50" cy="42" r="26"/><circle cx="84" cy="66" r="15"/><circle cx="26" cy="70" r="14"/></g>${[[30,60],[52,34],[78,48],[64,72],[94,82],[38,88],[72,22],[16,84]].map(([x,y],i)=>`<circle class="lamp" cx="${x}" cy="${y}" r="3.6" fill="${PAL2[i%6]}" style="animation-delay:${-(i*.37).toFixed(2)}s"/>`).join('')}</svg>`;
 const MOON=`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="#fff3c4" opacity=".14"/><circle cx="50" cy="50" r="38" fill="#ffeeb0"/><circle cx="68" cy="34" r="5" fill="#f3d67e" opacity=".7"/><circle cx="32" cy="72" r="4" fill="#f3d67e" opacity=".7"/>${face(50,50,27,'#8a5b1c',false)}</svg>`;
 
 /* ---------- music: an own tune in C, question in bars 1-2, answer in bars 3-4 ---------- */
@@ -171,8 +171,6 @@ ACTS.party={id:'party',name:'Праздник',cheer:'Ура-а-а!',tint:'#5a2a
  build(el){el.decs=[];el.air=[];el.candles=[];el.guests=[];el.pals=[];bi=0;
   for(let i=0;i<22;i++){const s=R(2,4);mk('i','tw',el).style.cssText=`left:${q(R(0,100))}%;top:${q(R(9,48))}%;width:${s}px;height:${s}px;background:${pick(['#fff','#ffe27a','#ffc2d6'])};animation-delay:${-R(0,3)}s`}
   const moon=piece(el,'moon toy',MOON,'');moon._toy=(x,y)=>{hop(moon._k,0,'-14%');SFX.giggle(.8);burst(x,y,{colors:GOLD,shapes:['star'],n:8,r:14});say('Луна',{soft:true})};
-  mk('div','hills',el,`<svg viewBox="0 0 1000 200" preserveAspectRatio="none"><path d="M0 90 Q170 10 380 80 T760 60 T1000 80 V200 H0Z" fill="#7c3390"/><path d="M0 130 Q250 70 500 120 T1000 110 V200 H0Z" fill="#5d2a86"/></svg>`);
-  piece(el,'tree tree0 deco',TREE,'');piece(el,'tree tree1 deco',TREE,'');
   el.sky=mk('div','sky',el);
   /* lights and flags hang below the buttons */
   const gl=mk('div','garland',el,`<svg viewBox="0 0 100 10" preserveAspectRatio="none"><path d="M0 0 Q25 20 50 0 Q75 20 100 0" vector-effect="non-scaling-stroke"/></svg>`);

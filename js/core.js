@@ -28,7 +28,7 @@ function starPath(cx,cy,r1,r2){let d='';for(let i=0;i<10;i++){const r=i%2?r2:r1,
 function face(cx,cy,r,ink,sleepy=true){const e=r*.32,w=(r*.1).toFixed(2),q=(v)=>v.toFixed(1);
   let s='<g>';
   if(sleepy)s+=`<g class="sl"><path d="M${q(cx-e-r*.17)} ${q(cy)} q${q(r*.17)} ${q(r*.17)} ${q(r*.34)} 0 M${q(cx+e-r*.17)} ${q(cy)} q${q(r*.17)} ${q(r*.17)} ${q(r*.34)} 0" stroke="${ink}" stroke-width="${w}" fill="none" stroke-linecap="round"/><path d="M${q(cx-r*.1)} ${q(cy+r*.4)} h${q(r*.2)}" stroke="${ink}" stroke-width="${w}" stroke-linecap="round"/></g>`;
-  const ey=x=>`<g class="eye" data-m="${q(r*.09)}"><g class="bl"><circle cx="${q(x)}" cy="${q(cy)}" r="${q(r*.13)}" fill="${ink}"/><circle cx="${q(x+r*.05)}" cy="${q(cy-r*.05)}" r="${q(r*.045)}" fill="#fff"/></g></g>`;
+  const ey=x=>`<g class="eye" data-m="${q(r*.09)}"><g class="bl"><circle cx="${q(x)}" cy="${q(cy)}" r="${q(r*.154)}" fill="${ink}"/><circle cx="${q(x-r*.05)}" cy="${q(cy+r*.062)}" r="${q(r*.032)}" fill="#ffc5ac"/><circle cx="${q(x+r*.05)}" cy="${q(cy-r*.05)}" r="${q(r*.056)}" fill="#fff"/></g></g>`;
   s+=`<g class="${sleepy?'aw':''}">${ey(cx-e)}${ey(cx+e)}<circle cx="${q(cx-r*.6)}" cy="${q(cy+r*.28)}" r="${q(r*.14)}" fill="#ff7aa8" opacity=".55"/><circle cx="${q(cx+r*.6)}" cy="${q(cy+r*.28)}" r="${q(r*.14)}" fill="#ff7aa8" opacity=".55"/><path d="M${q(cx-r*.24)} ${q(cy+r*.3)} q${q(r*.24)} ${q(r*.28)} ${q(r*.48)} 0" stroke="${ink}" stroke-width="${w}" fill="none" stroke-linecap="round"/></g></g>`;
   return s}
 

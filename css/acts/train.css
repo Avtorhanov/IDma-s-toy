@@ -4,10 +4,7 @@
 .train .p svg{overflow:visible}
 .train .par{position:absolute;left:0;width:260vmax;pointer-events:none;will-change:transform}
 .train .par svg{display:block;width:100%;height:auto;overflow:visible}
-.train .p1{bottom:calc(100% - var(--hz))}
-.train .p2{bottom:calc(98% - var(--hz))}
 .train .p3{bottom:calc(98.5% - var(--hz))}
-.train .grd{position:absolute;left:0;right:0;bottom:0;top:calc(var(--hz) - 3%);background:linear-gradient(#d9b55a,#c39444);pointer-events:none}
 .train .tsun{--x:37%;--y:33%;--w:36vmin}
 .train .house{--x:16%;--w:calc(52*var(--u));--y:calc(var(--wl) - 25*var(--u))}
 .train .flag{transform-origin:97px 10px;animation:train-flag 1.6s ease-in-out infinite alternate}
@@ -146,3 +143,8 @@
 @keyframes train-bob{from{transform:rotate(-5deg)}to{transform:rotate(5deg) translateY(-6%)}}
 @keyframes train-shake{0%,100%{transform:translate(0,0)}25%{transform:translate(.5vmin,-.3vmin)}75%{transform:translate(-.5vmin,.3vmin)}}
 @keyframes train-call{0%,60%,100%{transform:scale(1)}75%{transform:scale(1.07) rotate(-3deg)}88%{transform:scale(1.04) rotate(3deg)}}
+.train .viaduct{display:none;pointer-events:none}
+@media (orientation:portrait){
+  .train:not(.ride):not(.fin) .viaduct{display:block;position:absolute;left:0;top:calc(var(--wl) + 2.8vmin);width:100%;height:13vmin}
+  .train .viaduct svg{width:100%;height:100%}
+}

@@ -9,7 +9,8 @@ const DEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="tru
  <linearGradient id="night-tail" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#fff3b0" stop-opacity=".95"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></linearGradient></defs></svg>`;
 const model=(name,x=0,y=0,w=100)=>`<image href="assets/night/${name}.webp" x="${x}" y="${y}" width="${w}" height="${w}"/>`;
 const smile=(r,cy,awake=false)=>`<g class="expression">${face(50,cy,r,'#422137',!awake)}${awake?'':`<path class="sl" d="M46 ${cy+7} q4 4 8 0" fill="none" stroke="#542137" stroke-width="2.1" stroke-linecap="round"/>`}</g>`;
-const STAR=i=>`<svg viewBox="0 0 100 100"><circle class="halo" cx="50" cy="56" r="66" fill="url(#night-halo)"/>${model('star'+i,-8,-6,116)}${smile(32,55)}<g class="cap">${model('cap'+i,0,-29)}</g></svg>`;
+const STAR=i=>`<svg viewBox="0 0 100 100"><circle class="halo" cx="50" cy="56" r="66" fill="url(#night-halo)"/>${model('star'+i,-8,-6,116)}<path d="M28 57 Q30 60 33 60 M67 60 Q70 60 72 57" fill="none" stroke="#f77986" stroke-width="4" stroke-linecap="round"/>
+  <path class="ink-spark" d="M34 35 Q35 41 41 42 Q35 43 34 49 Q33 43 27 42 Q33 41 34 35Z" fill="#fff"/>${smile(32,55)}<g class="cap">${model('cap'+i,0,-29)}</g></svg>`;
 /* idleLife() in core animates _s, which is a number on a caught thing: keep those out of its list */
 const FALL=i=>{later(()=>document.querySelectorAll('.night .cat.actor').forEach(d=>d.classList.remove('actor')),0);return `<svg viewBox="0 0 100 100"><g class="tail"><path d="M36 30 L112 -44 L66 58Z" fill="url(#night-tail)" opacity=".7"/><path d="M52 34 L104 -8 M62 50 L112 14" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/></g><circle cx="50" cy="55" r="56" fill="url(#night-halo)" opacity=".7"/>${model('star'+i%5,-6,-3,112)}${smile(32,56,true)}</svg>`};
 const crown=[205,232,335,2,29,56].map((a,i)=>{const r=a*Math.PI/180,x=50+53*Math.cos(r),y=50+53*Math.sin(r);return `<path class="cr" d="${starPath(x,y,8.5,4.3)}" fill="${COL[i%5][0]}" stroke="${COL[i%5][1]}" stroke-width="2.5" stroke-linejoin="round"/>`}).join('');
@@ -34,14 +35,6 @@ const HOUSE=(h,i)=>`<svg viewBox="0 0 100 110"><ellipse cx="50" cy="105" rx="52"
 const OWL=`<svg viewBox="0 0 100 100">${model('owl')}</svg>`;
 
 function village(el){
-  const hill=(name,d,top,base)=>mk('div','',el,`<svg class="bg ${name}" viewBox="0 0 1000 200" preserveAspectRatio="none">
-    <linearGradient id="hill-${name}" x2="0" y2="1"><stop stop-color="${top}"/><stop offset="1" stop-color="${base}"/></linearGradient>
-    <path d="${d} V201H0Z" fill="url(#hill-${name})"/><path d="${d}" stroke="#fff" stroke-opacity=".46" stroke-width="4" fill="none"/></svg>`);
-  const fir=(x,y,w,i)=>{const a=mk('img','fir',el);a.src='assets/night/fir'+i+'.webp';a.style.cssText=`left:${x}%;bottom:${y}%;width:${w}vmin`};
-  hill('ridge','M0 64 Q97 -12 230 62 T500 72 T790 64 T1000 24','#b498fc','#504ebc');
-  for(let i=0;i<36;i++)fir(i*2.9,14+2*sinWave(i),7+4*sinWave(4*i)+3,2);
-  hill('far','M0 32 Q120 20 290 59 T624 51 T1000 38','#b7d3ff','#6263d2');
-  [[0,7,33],[8,8,24],[19,10,19],[32,9,24],[36,8,15],[50,8,20],[68,9,26],[72,9,17],[83,9,19],[99,8,33]].forEach(([x,y,w],i)=>fir(x,y,w,i%2));
   el.houses=[];
   const add=i=>{
     const h=HOUSES[i],p=piece(el,'house toy actor',HOUSE(h,i),[...h.at[0],20],[...h.at[1],22]);
@@ -49,13 +42,10 @@ function village(el){
     p._toy=()=>{peek(p);const [x,y]=win(p);ring(x,y,'#ffe27a',18);MEW[i]();say(h.n,{soft:true})};
   };
   [0,2,4].forEach(add);
-  hill('near','M0 54 Q180 10 420 55 T760 48 T1000 72','#dbebff','#8896ec');
   [1,3].forEach(add);
-  [[1,-6,23],[6,-4,16],[96,-6,16],[100,-5,24]].forEach(([x,y,w],i)=>fir(x,y,w,i%2));
   el.owl=piece(el,'owl toy actor',OWL,[13,88,16],[15,88,23]);
   el.owl._toy=()=>{hoot();flap(el.owl);say('Сова',{soft:true})};
 }
-const sinWave=i=>Math.sin(i*1.94);
 /* pictures that hide in the stars: points are in a 100x100 frame, the last one closes the line */
 const EYE=(x,y,r,m=2)=>`<g class="bl"><g class="eye" data-m="${m}"><circle cx="${x}" cy="${y}" r="${r}" fill="#2b2140"/><circle cx="${x+r*.33}" cy="${y-r*.35}" r="${r*.36}" fill="#fff"/></g></g>`;
 const PIX=[

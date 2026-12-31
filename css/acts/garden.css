@@ -1,13 +1,4 @@
 /* garden */
-.garden .hills{height:58%}
-.garden .lawn{height:47%}
-.garden .fence{position:absolute;left:0;right:0;bottom:42%;height:13vmin;background-repeat:repeat-x;background-size:auto 100%;pointer-events:none}
-.garden .fgrass{position:absolute;left:0;right:0;bottom:-1px;height:4.5vmin;z-index:3;background-repeat:repeat-x;background-size:auto 100%;background-position:0 100%;pointer-events:none}
-@media (orientation:portrait){
-  .garden .hills{height:60%}
-  .garden .lawn{height:51%}
-  .garden .fence{bottom:48.5%;height:14vmin}
-}
 .garden .toy{z-index:1;cursor:pointer}
 .garden .toy::before{content:"";position:absolute;inset:-2vmin}
 .garden .sun{z-index:0}
