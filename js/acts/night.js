@@ -1,47 +1,61 @@
 'use strict';
 (()=>{
 /* ---------- drawings ---------- */
-const COL=[['#ffd34d','#ffbe1a','#ff6f91','Жёлтая'],['#ff9fcb','#ff7db6','#7d6bf0','Розовая'],['#8fe3ff','#5fcdf5','#ff8a5c','Голубая'],['#ffb066','#ff9440','#3fb6a8','Оранжевая'],['#b8ee8c','#93dc5f','#ff7db6','Зелёная']];
+const COL=[['#ffd34d','#ffbe1a','Жёлтая'],['#ff9fcb','#ff7db6','Розовая'],['#8fe3ff','#5fcdf5','Голубая'],['#ffb066','#ff9440','Оранжевая'],['#b8ee8c','#93dc5f','Зелёная']];
 const NUM=['Один','Два','Три','Четыре','Пять','Шесть'];
 const DEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <radialGradient id="night-halo"><stop offset="0" stop-color="#fff3b0" stop-opacity=".95"/><stop offset=".45" stop-color="#ffe27a" stop-opacity=".5"/><stop offset="1" stop-color="#ffe27a" stop-opacity="0"/></radialGradient>
- <radialGradient id="night-moon" cx=".38" cy=".34" r=".75"><stop offset="0" stop-color="#fffbe2"/><stop offset=".6" stop-color="#ffeeac"/><stop offset="1" stop-color="#eecb6c"/></radialGradient>
  <radialGradient id="night-win" cx=".5" cy=".6" r=".7"><stop offset="0" stop-color="#fff6c4"/><stop offset="1" stop-color="#ffc94a"/></radialGradient>
- <linearGradient id="night-h1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a469f"/><stop offset="1" stop-color="#3a2f82"/></linearGradient>
- <linearGradient id="night-h2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d3488"/><stop offset="1" stop-color="#231d62"/></linearGradient>
  <linearGradient id="night-tail" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#fff3b0" stop-opacity=".95"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></linearGradient></defs></svg>`;
-const CAP=(c,s)=>`<g class="cap"><g transform="${s}"><path d="M-15 0 C-12 -18 0 -30 14 -28 C28 -26 34 -14 32 0 C27 -9 21 -10 15 0Z" fill="${c}"/><path d="M-7 -14 L16 -8 M2 -25 L24 -16" stroke="#fff" stroke-width="3.6" opacity=".55" stroke-linecap="round"/><circle cx="32" cy="4" r="6" fill="#fff"/><rect x="-19" y="-5" width="38" height="10" rx="5" fill="#fff"/></g></g>`;
-const STAR=c=>`<svg viewBox="0 0 100 100"><circle class="halo" cx="50" cy="56" r="66" fill="url(#night-halo)"/><path class="sb" d="${starPath(50,57,42,23)}" stroke-width="13" stroke-linejoin="round"/><path d="${starPath(49,55,31,17)}" fill="#fff" opacity=".2" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><ellipse cx="43" cy="33" rx="3.4" ry="7" fill="#fff" opacity=".6" transform="rotate(22 43 33)"/>${face(50,60,23,'#33265c')}${CAP(c,'translate(50 25) rotate(-8) scale(.8)')}</svg>`;
+const model=(name,x=0,y=0,w=100)=>`<image href="assets/night/${name}.webp" x="${x}" y="${y}" width="${w}" height="${w}"/>`;
+const smile=(r,cy,awake=false)=>`<g class="expression">${face(50,cy,r,'#422137',!awake)}${awake?'':`<path class="sl" d="M46 ${cy+7} q4 4 8 0" fill="none" stroke="#542137" stroke-width="2.1" stroke-linecap="round"/>`}</g>`;
+const STAR=i=>`<svg viewBox="0 0 100 100"><circle class="halo" cx="50" cy="56" r="66" fill="url(#night-halo)"/>${model('star'+i,-8,-6,116)}${smile(32,55)}<g class="cap">${model('cap'+i,0,-29)}</g></svg>`;
 /* idleLife() in core animates _s, which is a number on a caught thing: keep those out of its list */
-const FALL=i=>{later(()=>document.querySelectorAll('.night .cat.actor').forEach(d=>d.classList.remove('actor')),0);const [f,s]=COL[i%COL.length];return `<svg viewBox="0 0 100 100"><g class="tail"><path d="M36 30 L112 -44 L66 58Z" fill="url(#night-tail)" opacity=".7"/><path d="M52 34 L104 -8 M62 50 L112 14" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/></g><circle cx="50" cy="55" r="56" fill="url(#night-halo)" opacity=".7"/><path d="${starPath(50,55,38,21)}" fill="${f}" stroke="${s}" stroke-width="12" stroke-linejoin="round"/><path d="${starPath(49,53,26,15)}" fill="#fff" opacity=".25" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>${face(50,58,22,'#33265c',false)}</svg>`};
+const FALL=i=>{later(()=>document.querySelectorAll('.night .cat.actor').forEach(d=>d.classList.remove('actor')),0);return `<svg viewBox="0 0 100 100"><g class="tail"><path d="M36 30 L112 -44 L66 58Z" fill="url(#night-tail)" opacity=".7"/><path d="M52 34 L104 -8 M62 50 L112 14" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/></g><circle cx="50" cy="55" r="56" fill="url(#night-halo)" opacity=".7"/>${model('star'+i%5,-6,-3,112)}${smile(32,56,true)}</svg>`};
 const crown=[205,232,335,2,29,56].map((a,i)=>{const r=a*Math.PI/180,x=50+53*Math.cos(r),y=50+53*Math.sin(r);return `<path class="cr" d="${starPath(x,y,8.5,4.3)}" fill="${COL[i%5][0]}" stroke="${COL[i%5][1]}" stroke-width="2.5" stroke-linejoin="round"/>`}).join('');
-const MOON=`<svg viewBox="0 0 100 100"><circle class="mg" cx="50" cy="50" r="92" fill="url(#night-halo)" opacity=".28"/><circle cx="50" cy="50" r="42" fill="url(#night-moon)"/><g fill="#e9c873" opacity=".55"><circle cx="24" cy="62" r="5"/><circle cx="72" cy="74" r="6"/><circle cx="34" cy="80" r="3"/><circle cx="80" cy="54" r="3.4"/></g>${face(48,55,29,'#5a4320')}${CAP('#7d6bf0','translate(46 18) rotate(-6) scale(1.35)')}${crown}<g class="zz"><text class="z" x="2" y="26">z</text><text class="z" x="-8" y="14" style="animation-delay:1.2s">z</text></g></svg>`;
+const MOON=`<svg viewBox="0 0 100 100"><circle class="mg" cx="50" cy="50" r="92" fill="url(#night-halo)" opacity=".28"/>${model('moon',-10,-10,120)}${smile(31,53)}${crown}<g class="zz"><text class="z" x="2" y="26">z</text><text class="z" x="-8" y="14" style="animation-delay:1.2s">z</text></g></svg>`;
 
 /* the village: a neighbour sleeps behind every window */
 const HOUSES=[
- {k:'bunny',n:'Зайка',w:'#7a6ad0',r:'#e2607f',at:[[25,91],[33,88]]},
- {k:'bear',n:'Мишка',w:'#4f7fc9',r:'#f08a4b',at:[[42,98],[46.5,99]]},
- {k:'cat',n:'Котик',w:'#a067b8',r:'#4fb0a8',at:[[59,91],[60,88]]},
- {k:'mouse',n:'Мышка',w:'#4c97a8',r:'#c75d9c',at:[[76,98],[75,99]]},
- {k:'frog',n:'Лягушка',w:'#8b72c9',r:'#d8a13c',at:[[91.5,91],[87,88]]}];
+ {k:'bunny',n:'Зайка',at:[[25,91],[33,88]]},
+ {k:'bear',n:'Мишка',at:[[42,98],[46.5,99]]},
+ {k:'cat',n:'Котик',at:[[59,91],[60,88]]},
+ {k:'mouse',n:'Мышка',at:[[76,98],[75,99]]},
+ {k:'frog',n:'Лягушка',at:[[91.5,91],[87,88]]}];
 const MEW=[()=>SFX.giggle(1.2),()=>voice(130,{f2:98,d:.5,lp:320,lp2:520,v:.16}),()=>voice(540,{f2:350,d:.5,lp:700,lp2:1900,v:.08}),()=>[0,.12].forEach(t=>tone(1700,{t,f2:2300,d:.09,v:.08})),()=>[0,.2].forEach(t=>voice(180,{t,f2:150,d:.15,lp:800,vib:26,vibf:32,v:.12}))];
 const inner=s=>s.replace(/^<svg[^>]*>|<\/svg>$/g,'');
-const HOUSE=(h,i)=>`<svg viewBox="0 0 100 110"><ellipse cx="50" cy="105" rx="52" ry="6" fill="#17124a" opacity=".45"/>
- <g class="smoke"><circle cx="75" cy="8" r="5"/><circle cx="75" cy="8" r="4"/></g><rect x="69" y="14" width="13" height="26" rx="2" fill="${h.r}"/><rect x="67" y="12" width="17" height="6" rx="3" fill="#fff" opacity=".5"/>
- <rect x="13" y="42" width="74" height="63" rx="7" fill="${h.w}"/><path d="M70 42 H80 Q87 42 87 49 V98 Q87 105 80 105 H70Z" fill="#120c45" opacity=".16"/>
- <path d="M50 11 L95 47 H5Z" fill="${h.r}" stroke="${h.r}" stroke-width="9" stroke-linejoin="round"/><path d="M50 11 L95 47 H64Z" fill="#120c45" opacity=".14"/><path d="M8 50 q7 8 14 0 q7 8 14 0 q7 8 14 0 q7 8 14 0 q7 8 14 0 q7 8 14 0" fill="${h.r}"/><path d="M50 12 L10 44" stroke="#fff" stroke-width="3" opacity=".35" stroke-linecap="round"/>
+const HOUSE=(h,i)=>`<svg viewBox="0 0 100 110"><ellipse cx="50" cy="105" rx="52" ry="6" fill="#17124a" opacity=".23"/>
+ <g class="smoke"><circle cx="75" cy="8" r="5"/><circle cx="75" cy="8" r="4"/></g>${model('house'+i,-10,-4,120)}
  <circle class="wg" cx="50" cy="75" r="50" fill="url(#night-halo)"/>
- <path d="M26 96 V74 A24 20 0 0 1 74 74 V96Z" fill="#211b63" stroke="#fff" stroke-opacity=".75" stroke-width="4.5" stroke-linejoin="round"/><path class="wl" d="M26 96 V74 A24 20 0 0 1 74 74 V96Z" fill="url(#night-win)" stroke="#fff" stroke-width="4.5" stroke-linejoin="round"/>
- <g class="cur" stroke="#fff" stroke-opacity=".3" stroke-width="3"><path d="M50 56 V96 M28 78 H72"/></g>
+ <rect class="wl" x="28" y="58" width="44" height="36" rx="4" fill="url(#night-win)"/>
+ <path class="cur" stroke="#a2b3ff" stroke-width="2.5" opacity=".55" d="M50 58V94M28 75H72"/>
  <clipPath id="night-w${i}"><rect x="8" y="20" width="84" height="76"/></clipPath><g clip-path="url(#night-w${i})"><g class="who"><g transform="translate(17 35) scale(.66)">${inner(animal(h.k))}</g></g></g>
- <rect x="20" y="93" width="60" height="8" rx="4" fill="#fff" opacity=".9"/>${[27,39,50,61,73].map((x,j)=>`<circle cx="${x}" cy="93" r="4.2" fill="${['#ff8fc0','#ffd34d','#fff'][j%3]}"/>`).join('')}</svg>`;
+ </svg>`;
+const OWL=`<svg viewBox="0 0 100 100">${model('owl')}</svg>`;
 
-const TREE=`<svg viewBox="0 0 100 120"><path d="M6 420 C10 160 10 90 4 12 L20 10 C24 70 26 160 36 420Z" fill="#1b1552"/><path d="M14 64 C36 58 60 62 92 55" stroke="#1b1552" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M17 61 C36 55 60 59 90 52.5" stroke="#7a66c4" stroke-width="1.8" stroke-linecap="round" fill="none"/>
- <g fill="#2b2470"><circle cx="0" cy="-2" r="27"/><circle cx="25" cy="-20" r="19"/><circle cx="-4" cy="-34" r="23"/><circle cx="88" cy="50" r="7"/><circle cx="97" cy="56" r="6"/><circle cx="4" cy="112" r="15"/></g><g fill="#43399a"><circle cx="-4" cy="-9" r="19"/><circle cx="23" cy="-24" r="12"/><circle cx="-5" cy="-39" r="15"/><circle cx="2" cy="108" r="9"/></g></svg>`;
-const OWL=(()=>{const eye=x=>`<circle cx="${x}" cy="41" r="17" fill="#f7e3bd"/><circle cx="${x}" cy="41" r="12.5" fill="#ffc93a"/><g class="bl"><g class="eye" data-m="3.2"><circle cx="${x}" cy="41" r="8" fill="#2b2140"/><circle cx="${x+2.6}" cy="38" r="2.8" fill="#fff"/></g></g>`;
- return `<svg viewBox="0 0 100 110"><g class="wing l"><path d="M20 54 C2 62 2 88 16 96 C26 88 28 68 24 54Z" fill="#8a5a3c"/></g><g class="wing r"><path d="M80 54 C98 62 98 88 84 96 C74 88 72 68 76 54Z" fill="#8a5a3c"/></g><path d="M40 101 v6 M60 101 v6" stroke="#ff9f3a" stroke-width="7" stroke-linecap="round"/><path d="M50 14 C78 14 86 38 84 66 C82 92 68 103 50 103 C32 103 18 92 16 66 C14 38 22 14 50 14Z" fill="#b07a50"/><ellipse cx="50" cy="78" rx="22" ry="22" fill="#f3dcb4"/><path d="M36 70 q4.7 6 9.3 0 q4.7 6 9.3 0 q4.7 6 9.3 0 M40 82 q5 6 10 0 q5 6 10 0" stroke="#c99462" stroke-width="3" fill="none" stroke-linecap="round"/>
- <path d="M18 32 C14 20 14 10 18 4 C26 14 38 16 50 24 C62 16 74 14 82 4 C86 10 86 20 82 32 C70 22 60 24 50 32 C40 24 30 22 18 32Z" fill="#8a5a3c"/>${eye(33)}${eye(67)}<path d="M44 48 H56 L50 60Z" fill="#ff9f3a" stroke="#ff9f3a" stroke-width="3" stroke-linejoin="round"/></svg>`})();
-
+function village(el){
+  const hill=(name,d,top,base)=>mk('div','',el,`<svg class="bg ${name}" viewBox="0 0 1000 200" preserveAspectRatio="none">
+    <linearGradient id="hill-${name}" x2="0" y2="1"><stop stop-color="${top}"/><stop offset="1" stop-color="${base}"/></linearGradient>
+    <path d="${d} V201H0Z" fill="url(#hill-${name})"/><path d="${d}" stroke="#fff" stroke-opacity=".46" stroke-width="4" fill="none"/></svg>`);
+  const fir=(x,y,w,i)=>{const a=mk('img','fir',el);a.src='assets/night/fir'+i+'.webp';a.style.cssText=`left:${x}%;bottom:${y}%;width:${w}vmin`};
+  hill('ridge','M0 64 Q97 -12 230 62 T500 72 T790 64 T1000 24','#b498fc','#504ebc');
+  for(let i=0;i<36;i++)fir(i*2.9,14+2*sinWave(i),7+4*sinWave(4*i)+3,2);
+  hill('far','M0 32 Q120 20 290 59 T624 51 T1000 38','#b7d3ff','#6263d2');
+  [[0,7,33],[8,8,24],[19,10,19],[32,9,24],[36,8,15],[50,8,20],[68,9,26],[72,9,17],[83,9,19],[99,8,33]].forEach(([x,y,w],i)=>fir(x,y,w,i%2));
+  el.houses=[];
+  const add=i=>{
+    const h=HOUSES[i],p=piece(el,'house toy actor',HOUSE(h,i),[...h.at[0],20],[...h.at[1],22]);
+    el.houses[i]=p;
+    p._toy=()=>{peek(p);const [x,y]=win(p);ring(x,y,'#ffe27a',18);MEW[i]();say(h.n,{soft:true})};
+  };
+  [0,2,4].forEach(add);
+  hill('near','M0 54 Q180 10 420 55 T760 48 T1000 72','#dbebff','#8896ec');
+  [1,3].forEach(add);
+  [[1,-6,23],[6,-4,16],[96,-6,16],[100,-5,24]].forEach(([x,y,w],i)=>fir(x,y,w,i%2));
+  el.owl=piece(el,'owl toy actor',OWL,[13,88,16],[15,88,23]);
+  el.owl._toy=()=>{hoot();flap(el.owl);say('Сова',{soft:true})};
+}
+const sinWave=i=>Math.sin(i*1.94);
 /* pictures that hide in the stars: points are in a 100x100 frame, the last one closes the line */
 const EYE=(x,y,r,m=2)=>`<g class="bl"><g class="eye" data-m="${m}"><circle cx="${x}" cy="${y}" r="${r}" fill="#2b2140"/><circle cx="${x+r*.33}" cy="${y-r*.35}" r="${r*.36}" fill="#fff"/></g></g>`;
 const PIX=[
@@ -57,10 +71,19 @@ function fly(x0,y0,x1,y1,c,cb,dur=700){const mx=(x0+x1)/2,my=Math.min(y0,y1)-8*U
   part(x0,y0,5*U(),'star',c,kf,dur,0,'ease-in');later(cb,dur)}
 function wink(p){const b=p._k.querySelectorAll('.aw .bl');if(b[1])b[1].animate([{transform:'scaleY(1)'},{transform:'scaleY(.08)',offset:.2},{transform:'scaleY(.08)',offset:.7},{transform:'scaleY(1)'}],{duration:900})}
 function hoot(){tone(430,{f2:370,d:.24,a:.05,v:.16});tone(410,{t:.32,f2:330,d:.5,a:.06,v:.18})}
-function flap(o,n=1){o.classList.remove('flap');void o.offsetWidth;o.classList.add('flap');for(let k=0;k<n;k++)hopS(o._s,k*560,'-16%');clearTimeout(o._ft);o._ft=later(()=>o.classList.remove('flap'),560*n+100)}
+function flap(o,n=1){for(let k=0;k<n;k++)hopS(o._s,k*560,'-16%')}
 /* a neighbour looks out of the window, then goes back to sleep unless the light has to stay */
 function peek(h,keep){if(keep)h._keep=true;h.classList.add('on');clearTimeout(h._off);if(!h._keep)h._off=later(()=>{if(!h._keep)h.classList.remove('on')},2800)}
 const win=h=>box(h._k,.5,.66);
+
+// Separate flight paths in normalized coordinates for differently sized screens.
+function flight(i){
+  const [x,y]=[[.18,.34],[.32,.56],[.49,.28],[.65,.53],[.81,.39]][i];
+  return Array.from({length:73},(_,j)=>{
+    const t=j*Math.PI/36+i*1.6;
+    return [x+.088*Math.sin(2*t),y+.104*Math.cos(3*t),8*Math.sin(t)];
+  });
+}
 
 /* ---------- a caught star flies to the moon and stays there ---------- */
 const catchStar=el=>(d,x,y,i)=>{const c=COL[d._i%5];burst(x,y,{colors:[c[0],c[1],'#fff'],shapes:['star','dot'],n:18,r:20});ring(x,y,c[0],20);SFX.chime(i+3);numPop(x,y-11*U(),i+1);say(NUM[i],{soft:true});
@@ -76,7 +99,7 @@ function skyPicture(el,ix,done){const P=PIX[ix],n=P.pts.length,p=piece(el,'cst d
   const pts=()=>{const r=p._k.getBoundingClientRect();return P.pts.map(([x,y])=>[r.left+r.width*x/100,r.top+r.height*y/100])};
   show();nx.setAttribute('d',D(P.pts));
   const T0=traceStage({R:10,pts,
-    onReach(i,x,y){got=i+1;show();SFX.chime(i+(ix?1:2));burst(x,y,{colors:GOLD,shapes:['star','dot'],n:12,r:14});ring(x,y,'#ffe27a',18);const d=dots[i%(n-1)];if(d)d.animate([{transform:'scale(1)'},{transform:'scale(1.9) rotate(70deg)',offset:.4},{transform:'scale(1) rotate(144deg)'}],{duration:600,easing:'ease-out'})},
+    onReach(i,x,y){got=i+1;nightUI.progress(ix+(got===n?1:0));show();SFX.chime(i+(ix?1:2));burst(x,y,{colors:GOLD,shapes:['star','dot'],n:12,r:14});ring(x,y,'#ffe27a',18);const d=dots[i%(n-1)];if(d)d.animate([{transform:'scale(1)'},{transform:'scale(1.9) rotate(70deg)',offset:.4},{transform:'scale(1) rotate(144deg)'}],{duration:600,easing:'ease-out'})},
     onLine(a,f){const L=P.pts.slice(0,a.length);nx.setAttribute('d',D(P.pts.slice(Math.max(0,L.length-1))));
       if(f&&L.length&&L.length<n){const r=p._k.getBoundingClientRect();L.push([(f[0]-r.left)/r.width*100,(f[1]-r.top)/r.height*100])}ln.forEach(l=>l.setAttribute('d',D(L)))},
     /* busy keeps traceStage from closing the step: the picture has to come alive first */
@@ -111,7 +134,8 @@ function windowStage(el){el.classList.add('town');const L=[];el.houses.forEach((
     ()=>{hop(h.querySelector('.who'),0,'-16%');MEW[i]();say(HOUSES[i].n,{soft:true})},L)});return tapStage(L)}
 
 let tapN=0,tapT=0,tx=0,ty=0;
-ACTS.night={id:'night',name:'Звёздочки',cheer:'Ура!',tint:'#262d80',bg:'linear-gradient(#080c36,#161c62 32%,#33308c 58%,#6a4aa4 80%,#a0669f)',
+ACTS.night={id:'night',progress:n=>nightUI.progress(n),name:'Звёздочки',cheer:'Ура!',tint:'#262d80',bg:'radial-gradient(ellipse at 98% 63%,#ff90d569,transparent 46%),radial-gradient(ellipse at 2% 48%,#2578dba6,transparent 51%),linear-gradient(#121244,#242576 31%,#5554bc 58%,#e997d4 79%,#ffc3ac)',
+ guide:`<svg viewBox="0 0 100 100"><g fill="#e7edff"><ellipse cx="19" cy="36" rx="19" ry="10" transform="rotate(32 19 36)"/><ellipse cx="81" cy="36" rx="19" ry="10" transform="rotate(-32 81 36)"/></g>${model('star1',0,1)}${face(50,53,28,'#582041',false)}</svg>`,
  icon:`<svg viewBox="0 0 100 100"><path d="${starPath(50,54,44,20)}" fill="#ffd34d" stroke="#ffc21a" stroke-width="8" stroke-linejoin="round"/></svg>`,
  /* a lullaby: a two-bar question (C, Am) and a two-bar answer (F, G-C) */
  music:{bpm:66,wave:'sine',
@@ -120,25 +144,26 @@ ACTS.night={id:'night',name:'Звёздочки',cheer:'Ура!',tint:'#262d80',
  tell:{dev:['Разбуди звёздочки!','Кто подмигивает?','Лови звёздочки!','Соедини звёздочки!'],simple:['Разбуди звёздочки!','Лови звёздочки!','Зажги окошки!']},
  build(el){
   mk('div','',el,DEFS);
-  let dust='';for(let i=0;i<150;i++){const x=R(0,1000),y=100+(R(-1,1)+R(-1,1)+R(-1,1))*34;dust+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${R(.6,2.1).toFixed(1)}" fill="${pick(['#fff','#fff','#ffd9f2','#cfe4ff'])}" opacity="${R(.3,.9).toFixed(2)}"/>`}
+  // Curved, fading stardust trails behind the toys
+  mk('div','ribbons',el,`<svg viewBox="0 0 1000 800" preserveAspectRatio="none">
+    <defs><linearGradient id="veil"><stop stop-color="#6ce2ff" stop-opacity=".04"/><stop offset=".5" stop-color="#99e2ff" stop-opacity=".55"/><stop offset="1" stop-color="#f8a6ff" stop-opacity=".04"/></linearGradient></defs>
+    <g fill="none" stroke="url(#veil)" stroke-linecap="round">
+      <path d="M-50 260 Q300 690 1050 20" stroke-width="2.8" stroke-dasharray=".1 12"/>
+      <path d="M-50 258 Q300 697 1050 20" stroke-width="1" opacity=".53"/>
+      <path d="M-80 142 Q440 772 1040 175" stroke-dasharray=".1 15" stroke-width="3" opacity=".62"/>
+    </g></svg>`);
+  let dust='';for(let i=0;i<220;i++){const x=R(0,1000),y=100+(R(-1,1)+R(-1,1)+R(-1,1))*34;dust+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${R(.35,1.1).toFixed(1)}" fill="${pick(['#fff','#fff','#ffd9f2','#cfe4ff'])}" opacity="${R(.3,.9).toFixed(2)}"/>`}
   mk('div','mw',el,`<svg viewBox="0 0 1000 200">${dust}</svg>`);
-  for(let i=0;i<46;i++){const big=i<9,s=big?R(9,15):R(2,4.2);mk('i','tw'+(big?' tw4':''),el).style.cssText=`left:${R(1,99)}%;top:${R(1,74)}%;width:${s}px;height:${s}px;animation-duration:${R(1.8,4)}s;animation-delay:${-R(0,4)}s`}
-  [[8,38,30,70],[24,26,42,95]].forEach(([t,w,op,s])=>{const c=mk('div','cloud',el,CLOUD);c.style.cssText=`top:${t}%;width:${w}vmin;opacity:.${op<40?10:13};animation-duration:${s}s;animation-delay:${-R(10,60)}s`});
-  el.moon=piece(el,'moon toy actor',MOON,[83.5,24,25],[69,19,29]);
+  for(let i=0;i<78;i++){const big=i<14,s=big?R(10,21):R(1,3.8);mk('i','tw'+(big?' tw4':''),el).style.cssText=`left:${R(1,99)}%;top:${R(1,74)}%;width:${s}px;height:${s}px;animation-duration:${R(1.8,4)}s;animation-delay:${-R(0,4)}s`}
+  el.moon=piece(el,'moon toy actor',MOON,[86,25,20],[76,20,28]);
   el.moon._toy=()=>{const m=el.moon;SFX.boing(.7);wiggle(m._k,700);m.classList.add('on');later(()=>{if(!el.fin)m.classList.remove('on')},2400);const [x,y]=box(m._k);burst(x,y,{colors:GOLD,shapes:['star'],n:10,r:22});say('Луна',{soft:true})};
-  mk('div','',el,`<svg class="bg far" viewBox="0 0 1000 200" preserveAspectRatio="none"><path d="M0 90 Q120 18 290 66 T600 48 T1000 40 V200 H0Z" fill="url(#night-h1)"/><path d="M0 88 Q120 16 290 64 T600 46 T1000 38" fill="none" stroke="#b58fd0" stroke-width="3" opacity=".35"/></svg>`);
-  const front=mk('div','',null,`<svg class="bg near" viewBox="0 0 1000 200" preserveAspectRatio="none"><path d="M0 60 Q180 10 420 62 T760 44 T1000 70 V200 H0Z" fill="url(#night-h2)"/></svg>`);
-  el.houses=[];const add=i=>{const h=HOUSES[i],p=piece(el,'house toy actor',HOUSE(h,i),[...h.at[0],19],[...h.at[1],21]);el.houses[i]=p;
-    p._toy=()=>{peek(p);const [x,y]=win(p);ring(x,y,'#ffe27a',18);MEW[i]();say(h.n,{soft:true})}};
-  [0,2,4].forEach(add);el.appendChild(front);[1,3].forEach(add);
-  const tree=piece(el,'tree deco',TREE,[7,62,29],[12,76.5,40]);
-  el.owl=piece(tree._k,'owl toy actor',OWL,'left:61%;top:24.5%;width:50%');el.owl._toy=()=>{hoot();flap(el.owl);say('Сова',{soft:true})};
+  village(el);
   for(let i=0;i<7;i++){const f=mk('i','ff',el);f.style.cssText=`left:${R(6,96)}%;top:${R(78,97)}%;animation-duration:${R(6,11)}s;animation-delay:${-R(0,9)}s`}
-  const pos=[[[13,32],[23,29]],[[30,51],[73,36.5]],[[50,29],[29,47]],[[66,53],[74,55]],[[88,59],[47,67]]];
+  const pos=[[[14,35],[23,28]],[[31,56],[71,39]],[[47,32],[29,48]],[[64,50],[75,59]],[[84,56],[42,64]]];
   el.stars=[];
-  pos.forEach(([L,P],i)=>{const c=COL[i],p=piece(el,'nstar actor',STAR(c[2]),[...L,18],[...P,24]);p.style.setProperty('--dl',(-i*.7)+'s');p.style.setProperty('--sf',c[0]);p.style.setProperty('--ss',c[1]);p._c=c;el.stars.push(p);
+  pos.forEach(([L,P],i)=>{const c=COL[i],p=piece(el,'nstar actor',STAR(i),[...L,22],[...P,31]);p.style.setProperty('--dl',(-i*.7)+'s');p._c=c;el.stars.push(p);
    T(p,[.5,.56],(x,y,n,t)=>{t.k.animate([{transform:'scale(1) rotate(0)'},{transform:'scale(.8,.7) rotate(0)',offset:.12},{transform:'scale(1.5) rotate(180deg)',offset:.45},{transform:'scale(.9) rotate(340deg)',offset:.75},{transform:'scale(1) rotate(360deg)'}],{duration:950,easing:'ease-out'});burst(x,y,{colors:[c[0],c[1],'#fff'],shapes:['star','star','dot'],n:26,r:25});ring(x,y,c[0],24);ring(x,y,'#fff',18,700,140);SFX.chime(n);numPop(x,y-12*U(),n+1);say(NUM[n],{soft:true});flap(el.owl);later(()=>wink(p),1300)},
-    (x,y,t)=>{spinK(t.k);burst(x,y,{colors:[c[0],'#fff'],shapes:['star'],n:10,r:15});SFX.chime(Math.floor(R(0,10)));say(c[3],{soft:true})})});
+    (x,y,t)=>{spinK(t.k);burst(x,y,{colors:[c[0],'#fff'],shapes:['star'],n:10,r:15});SFX.chime(Math.floor(R(0,10)));say(c[2],{soft:true})})});
  },
  /* the sky: a new little star, joined to the last one by a thin line; the ground: fireflies */
  ambient(x,y){const el=SEL,now=Date.now();if(y>innerHeight*.84){SFX.rustle();[0,.07,.14].forEach(t=>tone(3100,{t:t+.1,d:.05,v:.025}));
@@ -147,12 +172,12 @@ ACTS.night={id:'night',name:'Звёздочки',cheer:'Ура!',tint:'#262d80',
   m.animate([{transform:'scale(0) rotate(0)'},{transform:'scale(1.9) rotate(90deg)',offset:.5},{transform:'scale(1) rotate(144deg)'}],{duration:550,easing:'ease-out'});const all=el.querySelectorAll('.mini');if(all.length>24)all[0].remove();
   if(now-tapT<4000){const d=Math.hypot(x-tx,y-ty);if(d>s&&d<70*U()){const l=mk('i','pt night-ln',fx);l.style.cssText=`left:${tx}px;top:${ty-.25*U()}px;width:${d}px;height:${.5*U()}px`;const a=Math.atan2(y-ty,x-tx);l.animate([{transform:`rotate(${a}rad) scaleX(0)`,opacity:.9},{transform:`rotate(${a}rad) scaleX(1)`,opacity:.9,offset:.2},{transform:`rotate(${a}rad) scaleX(1)`,opacity:0}],{duration:2200,easing:'ease-out'}).onfinish=()=>l.remove()}else tapN=0}else tapN=0;
   tapT=now;tx=x;ty=y;ring(x,y,c,9,500);burst(x,y,{colors:[c,'#fff'],shapes:['dot'],n:5,r:8,size:1.4,d:600});SFX.chime(tapN%10);tapN++;if(tapN%5===0){comet();SFX.whoosh()}},
- g:[[27,13],[36,14]],
- simple:[el=>{el.classList.add('dim');return catchStage({n:5,svg:FALL,size:[17,22],speed:19,area:[.1,.17,.9,.7],onCatch:catchStar(el)})},
+ g:[[27,18],[47,18]],
+ simple:[el=>{el.classList.add('dim');return catchStage({n:5,flight:nightUI.connected()?flight:null,svg:FALL,size:[17,22],speed:19,area:[.1,.17,.9,.7],onCatch:catchStar(el)})},
   el=>{el.classList.remove('dim');return windowStage(el)}],
  dev:[el=>{el.classList.add('winky');return orderStage({list:el.stars,count:6,f:[.5,.56],
    onActive:p=>{const [x,y]=box(p._k,.5,.56);wink(p);later(()=>wink(p),1100);ring(x,y,'#fff',22,900);ring(x,y,p._c[0],22,900,300);SFX.sparkle()},
-   onRight:(p,x,y,i)=>{spinK(p._k);burst(x,y,{colors:[p._c[0],p._c[1],'#fff'],shapes:['star'],n:22,r:22});ring(x,y,p._c[0],24);SFX.chime(i+2);say(p._c[3],{soft:true});
+   onRight:(p,x,y,i)=>{spinK(p._k);burst(x,y,{colors:[p._c[0],p._c[1],'#fff'],shapes:['star'],n:22,r:22});ring(x,y,p._c[0],24);SFX.chime(i+2);say(p._c[2],{soft:true});
      const h=el.houses[[1,3,0,4,2,1][i%6]],[hx,hy]=win(h);fly(x,y,hx,hy,p._c[0],()=>{peek(h);const [a,b]=win(h);ring(a,b,'#ffe27a',18);MEW[el.houses.indexOf(h)]()})},
    onWrong:(p,x,y)=>{wiggle(p._k,500);SFX.giggle(.8);burst(x,y,{colors:[p._c[0],'#fff'],shapes:['dot'],n:7,r:12})}})},
   el=>{el.classList.remove('winky');el.classList.add('dim');return catchStage({n:6,svg:FALL,size:[14.5,19],speed:12,area:[.07,.16,.93,.72],onCatch:catchStar(el)})},

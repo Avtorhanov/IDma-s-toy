@@ -63,6 +63,10 @@ function start(){const q=new URLSearchParams(location.search);
   mode=(q.get('mode')||store.get('mode'))==='simple'?'simple':'dev';kid=(store.get('name')||'').slice(0,24);muted=q.has('mute')||store.get('sound')==='0';musicOn=store.get('music')!=='0';voiceOn=store.get('voice')!=='0';
   sel=Math.max(0,SCENES.findIndex(s=>s.id===(q.get('act')||store.get('last'))));
   renderChips();renderSnd();renderModes();renderFs();renderName();
+  const room=location.hash.match(/^#room=([a-f0-9]{32})$/);
+  if(room&&document.documentElement.hasAttribute('data-rooms')){
+    mode='simple';sel=0;play();nightUI.join(room[1]);return;
+  }
   if(q.has('act')){play();const k=Math.min(stages.length-1,+q.get('step')||0);if(k>0){clearTimers();skipTo(k)}}}
 start();
 /* works without the internet after the first visit */

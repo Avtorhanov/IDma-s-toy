@@ -14,16 +14,18 @@ function stageDone(){if(busy)return;busy=true;
 function hintNow(){if(!ST)return;if(ST.hint)ST.hint();else if(ST.gesture)demoGesture(ST.gesture())}
 /* act.tell={dev:[...],simple:[...]}: what the voice asks for at the start of each step */
 function tell(k){const t=SC&&SC.tell&&SC.tell[mode];if(t&&t[k])later(()=>say(t[k]),k?500:900)}
-function startStage(k){if(ST&&ST.end)ST.end();stageIx=k;ST=k?stages[k](SEL):tapStage(targets);renderDots();lastAct=Date.now();if(ST.begin)ST.begin();tell(k);
+function startStage(k){if(ST&&ST.end)ST.end();stageIx=k;ST=k?stages[k](SEL):tapStage(targets);renderDots();lastAct=Date.now();if(ST.begin)ST.begin();tell(k);SC.progress?.(0);
   if(!k){lastAct=Date.now()-4600;return}
   gHop('-30%');
   if(!ST.selfHint){const s0=ST;later(()=>{if(ST===s0&&!busy&&!s0.lock){hintNow();lastAct=Date.now()}},1500)}}
 
 /* tap everything, any order */
 function tapStage(list){let n=0;return{kind:'tap',miss:0,
+  targetAt:i=>list[i]?.p,
+  targetIndex:e=>list.findIndex(t=>t.p===e.target.closest('.t')&&!t.done),
   down(e){const el=e.target.closest('.t'),t=el&&el._t;if(!t||!list.includes(t))return false;press(t.p._s);const [x,y]=fpt(t);
     if(t.done){t.again&&t.again(x,y,t);return true}
-    t.done=true;t.p.classList.add(t.cls||'on');buzz(18);t.tap(x,y,n,t);n++;
+    t.done=true;t.p.classList.add(t.cls||'on');buzz(18);t.tap(x,y,n,t);n++;SC.progress?.(n);
     list.forEach((o,j)=>{if(o.done&&o!==t)later(()=>hopS(o.p._s,0,'-8%'),160+j*70)});
     if(n===list.length){gDance();stageDone()}else gHop(n%2?'-20%':'-30%');return true},
   gesture(){const t=list.find(t=>!t.done);if(!t)return null;const [x,y]=fpt(t);return {t:'tap',x,y}},
@@ -34,7 +36,7 @@ function orderStage(c){let i=0,act=null,prev=null;const fp=p=>box(p._k,c.f[0],c.
   const st={kind:'order',miss:0,
     begin(){later(next,500);every(()=>{if(ST===st&&act&&!busy)c.onActive(act)},3200)},
     down(e){const p=e.target.closest('.p');if(!p||!c.list.includes(p))return false;press(p._s);if(!act)return true;const [x,y]=fp(p);
-      if(p===act){p.classList.remove('act');act=null;c.onRight(p,x,y,i);i++;buzz(18);gHop();if(i>=c.count)stageDone();else later(next,750)}
+      if(p===act){p.classList.remove('act');act=null;c.onRight(p,x,y,i);i++;SC.progress?.(i);buzz(18);gHop();if(i>=c.count)stageDone();else later(next,750)}
       else{st.miss++;c.onWrong(p,x,y);later(()=>{if(act){wiggle(act._k,600);c.onActive(act)}},350)}return true},
     gesture(){if(!act)return null;const [x,y]=fp(act);return {t:'tap',x,y}},
     hint(){if(!act)return;const [x,y]=fp(act);demoTap(x,y);gPoint(x,y)},
@@ -96,10 +98,12 @@ function dragStage(c){let ci=0,cur=null,dr=null,cands=[];const won=[];const RR=(
 /* catch things that float around */
 function catchStage(c){let n=0;const L=mk('div','layer',SEL),items=[];
   const st={kind:'catch',miss:0,selfHint:true,
+    targetAt:i=>items[i],
+    targetIndex:e=>items.findIndex(d=>d===e.target.closest('.cat')&&!d._got),
     begin(){for(let i=0;i<c.n;i++)later(()=>spawn(i),i*500)},
     down(e){const d=e.target.closest('.cat');if(!d||!items.includes(d))return false;if(d._got)return true;d._got=true;d.style.pointerEvents='none';const r=d.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*(c.fy||.5);
       if(d._a){d._a.cancel();d._a=null}d.style.transform=`translate(${(cx-d._s/2).toFixed(1)}px,${(r.top+r.height/2-d._s*d._ar/2).toFixed(1)}px)`;
-      press(d._sq);buzz(18);gHop();c.onCatch(d,cx,cy,n);n++;if(n===c.n)stageDone();return true},
+      press(d._sq);buzz(18);gHop();c.onCatch(d,cx,cy,n);n++;SC.progress?.(n);if(n===c.n)stageDone();return true},
     gesture(){const d=items.find(d=>!d._got&&d._a);if(!d)return null;const r=d.getBoundingClientRect();return {t:'tap',x:r.left+r.width/2,y:r.top+r.height*(c.fy||.5)}},
     hint(){const left=items.filter(d=>!d._got&&d._a);if(!left.length)return;const d=pick(left);d._a.playbackRate=.15;later(()=>{if(d._a)d._a.playbackRate=1},3200);
       const r=d.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height*(c.fy||.5);demoTap(x,y);gPoint(x,y)},
@@ -108,7 +112,13 @@ function catchStage(c){let n=0;const L=mk('div','layer',SEL),items=[];
     d.animate([{opacity:0},{opacity:1}],{duration:600});if(i===0)later(()=>{if(ST===st&&!n)st.hint()},1300)}
   /* of a few random places take the one farthest from the others, so targets don't pile up */
   function spread(d,rnd){let best=null,bd=-1;for(let k=0;k<10;k++){const q=rnd(),m=Math.min(1e9,...items.filter(o=>o!==d&&!o._got&&o._c).map(o=>Math.hypot(o._c[0]-q[0],o._c[1]-q[1])));if(m>bd){bd=m;best=q}}return d._c=best}
-  function path(d){const W=innerWidth,H=innerHeight,s=d._s,h=s*d._ar,[x0,y0,x1,y1]=c.area,ax=R(.1,.2)*W,ay=R(.06,.13)*H,
+  function path(d){
+    if(c.flight){
+      const points=c.flight(d._i).map(([x,y,a])=>({transform:`translate(${x*innerWidth-d._s/2}px,${y*innerHeight-d._s/2}px) rotate(${a}deg)`}));
+      d._a=d.animate(points,{duration:c.speed*1000,iterations:Infinity});
+      return;
+    }
+    const W=innerWidth,H=innerHeight,s=d._s,h=s*d._ar,[x0,y0,x1,y1]=c.area,ax=R(.1,.2)*W,ay=R(.06,.13)*H,
       [cx,cy]=spread(d,()=>[R(x0*W+ax,Math.max(x0*W+ax,x1*W-ax)),R(y0*H+ay,Math.max(y0*H+ay,y1*H-ay))]),f1=pick([1,2]),f2=pick([1,2,3]),p1=R(0,6.28),p2=R(0,6.28),kf=[];
     for(let k=0;k<=36;k++){const t=k/36*Math.PI*2,x=cx+ax*Math.sin(f1*t+p1),y=cy+ay*Math.sin(f2*t+p2);kf.push({transform:`translate(${(x-s/2).toFixed(1)}px,${(y-h/2).toFixed(1)}px) rotate(${(Math.sin(t*3+p1)*7).toFixed(1)}deg)`})}
     d._a=d.animate(kf,{duration:c.speed*1000*R(.85,1.2),iterations:Infinity})}

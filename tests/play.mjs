@@ -13,7 +13,7 @@ const only=args.filter(a=>!a.startsWith('--')),modes=opt('mode','dev,simple').sp
 const T={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2','.webmanifest':'application/json'};
 const srv=http.createServer((q,r)=>{const f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]).replace(/\/$/,'/index.html'));if(!f.startsWith(ROOT)||!fs.existsSync(f)){r.writeHead(404);r.end();return}r.writeHead(200,{'content-type':T[path.extname(f)]||'text/plain'});fs.createReadStream(f).pipe(r)}).listen(0);
 const URL0=`http://localhost:${srv.address().port}/`;
-const br=await pw.chromium.launch();let bad=0;const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const br=await pw.chromium.launch(process.env.CHROMIUM?{executablePath:process.env.CHROMIUM}:{});let bad=0;const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function act(id,mode,view){const [width,height]=VIEWS[view],tag=`${id} ${mode} ${view}`,errs=[];
   const pg=await br.newPage({viewport:{width,height},serviceWorkers:'block'});pg.on('pageerror',e=>errs.push(e.message));
   pg.on('console',m=>{if(m.type()==='error'&&!/404/.test(m.text()))errs.push(m.text())});

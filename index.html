@@ -33,6 +33,17 @@
 <div id="fx"></div>
 <div id="iris"></div>
 <div id="ui">
+  <div id="nightHud"><div id="nightGoal"></div><div id="nightCount"></div></div>
+  <button id="duo" type="button" aria-label="Играть вдвоём">
+    <svg viewBox="0 0 32 28" fill="currentColor"><circle cx="11" cy="8" r="5"/><circle cx="23" cy="9" r="4"/><path d="M1 22a10 8 0 0 1 20 0q0 3-3 3H4q-3 0-3-3M20 15q10-2 11 7 0 2-2 2h-6q1-5-3-9"/></svg><span>Вдвоём</span>
+  </button>
+  <dialog id="invite">
+    <h2>Звёздочки вдвоём</h2>
+    <p id="duoNote" role="status"></p>
+    <input id="roomLink" aria-label="Ссылка на игру" readonly hidden>
+    <button id="duoAction"></button>
+    <button id="duoClose">Закрыть</button>
+  </dialog>
   <button id="fsbtn" class="cbtn" aria-label="Полный экран"><svg viewBox="0 0 48 48"><circle class="rg" cx="24" cy="24" r="22" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" transform="rotate(-90 24 24)"/><path class="fx1" d="M13 20V13h7M35 20V13h-7M13 28v7h7M35 28v7h-7" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path class="fx2" d="M20 13v7h-7M28 13v7h7M20 35v-7h-7M28 35v-7h7" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <div id="sub"></div>
   <button id="homebtn" class="cbtn" aria-label="В меню: удерживайте секунду"><svg viewBox="0 0 48 48"><circle class="rg" cx="24" cy="24" r="22" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" transform="rotate(-90 24 24)"/><path d="M14 23 L24 14 L34 23 V34 H27 V27 H21 V34 H14Z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></button>
@@ -79,6 +90,7 @@
 <script src="js/acts/space.js"></script>
 <script src="js/acts/party.js"></script>
 <script src="js/engine.js"></script>
+<script src="js/duo.js"></script>
 <script src="js/menu.js"></script>
 </body>
 </html>
